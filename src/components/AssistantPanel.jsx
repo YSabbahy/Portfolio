@@ -175,7 +175,132 @@ const QA = [
     ar: ["الـ GitHub و LinkedIn؟", "دول الاتنين."],
     actions: [link("github"), link("linkedin")],
   },
+  {
+    cat: "about",
+    en: ["What is he learning now?", "He studies Computer Science and is going further into React, interaction design and polish."],
+    ar: ["بيتعلم ايه دلوقتي؟", "بيدرس علوم حاسب وبيتعمق في React وتصميم التفاعل وتظبيط التفاصيل."],
+    actions: [toSection("journey")],
+  },
+  {
+    cat: "about",
+    en: ["How did he start?", "With HTML, CSS and JavaScript, then React and Tailwind, then real projects."],
+    ar: ["بدأ ازاي؟", "بدأ بـ HTML و CSS و JavaScript، وبعدها React و Tailwind، وبعدها مشاريع كاملة."],
+    actions: [toSection("journey")],
+  },
+  {
+    cat: "about",
+    en: ["When does he graduate?", "The site does not list a graduation date. Ask him directly."],
+    ar: ["هيتخرج امتى؟", "ميعاد التخرج مش مكتوب في الموقع. اسأله مباشرة."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "skills",
+    en: ["Does he know JavaScript?", "Yes, ES6+. Essence and Kemet Protocol are built with it without a framework."],
+    ar: ["يعرف JavaScript؟", "أيوه، ES6+. و Essence و Kemet Protocol معمولين بيها من غير framework."],
+    actions: [project("essence"), project("kemet-protocol")],
+  },
+  {
+    cat: "skills",
+    en: ["Does he know Tailwind?", "Yes. RaceCore and OrbitaX use Tailwind CSS."],
+    ar: ["يعرف Tailwind؟", "أيوه، RaceCore و OrbitaX معمولين بـ Tailwind CSS."],
+    actions: [project("orbitax")],
+  },
+  {
+    cat: "skills",
+    en: ["Does he know TypeScript or Next.js?", "Neither is listed in his skills. Ask him directly."],
+    ar: ["يعرف TypeScript أو Next.js؟", "الاتنين مش مذكورين في مهاراته. اسأله مباشرة."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "skills",
+    en: ["Does he use Git?", "Yes, Git and GitHub. His project code is public."],
+    ar: ["بيستخدم Git؟", "أيوه، Git و GitHub، وكود مشاريعه متاح."],
+    actions: [link("github")],
+  },
+  {
+    cat: "projects",
+    en: ["Which project uses no framework?", "Essence and Kemet Protocol."],
+    ar: ["أنهي مشروع من غير framework؟", "Essence و Kemet Protocol."],
+    actions: [project("essence"), project("kemet-protocol")],
+  },
+  {
+    cat: "projects",
+    en: ["Can I see the code?", "Yes, it is on his GitHub."],
+    ar: ["ممكن أشوف الكود؟", "أيوه، موجود على GitHub بتاعه."],
+    actions: [link("github")],
+  },
+  {
+    cat: "projects",
+    en: ["Can I try them live?", "Yes, all four have live demos."],
+    ar: ["ينفع أجربهم؟", "أيوه، الأربعة ليهم ديمو شغال."],
+    actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
+  },
+  {
+    cat: "hire",
+    en: ["Can he build a portfolio site?", "This site is his own portfolio, built with React. Send him what you need."],
+    ar: ["يعمل موقع بورتفوليو؟", "الموقع ده البورتفوليو بتاعه ومعمول بـ React. ابعتله طلبك."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "hire",
+    en: ["Can he build a mobile app?", "No mobile app work is listed. His work shown here is for the web."],
+    ar: ["يعمل تطبيق موبايل؟", "مفيش شغل تطبيقات موبايل مذكور. الشغل المعروض هنا ويب."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "hire",
+    en: ["Remote or on-site?", "The site does not say. He is based in Fayoum; ask him."],
+    ar: ["بيشتغل remote ولا من المكتب؟", "مش مكتوب في الموقع. هو في الفيوم، اسأله."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "hire",
+    en: ["Internship opportunities?", "He is open to freelance and full-time roles. Ask him about internships."],
+    ar: ["متاح لـ internship؟", "المذكور فريلانس ووظايف دائمة. اسأله عن التدريب."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "hire",
+    en: ["What should I send him?", "A short description of the project, the pages you need, your deadline and your budget."],
+    ar: ["أبعتله ايه؟", "وصف قصير للمشروع، والصفحات المطلوبة، والميعاد، والميزانية."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "contact",
+    en: ["What is his email?", "yh1410@fayoum.edu.eg"],
+    ar: ["ايميله ايه؟", "yh1410@fayoum.edu.eg"],
+    actions: [email],
+  },
+  {
+    cat: "contact",
+    en: ["What is his phone number?", "+20 101 515 5161"],
+    ar: ["رقمه كام؟", "+20 101 515 5161"],
+    actions: [whatsapp],
+  },
 ];
+
+// Ignore case, punctuation and common Arabic spelling differences.
+const normalize = (t) =>
+  t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[?؟!.,،]/g, " ").trim();
+
+// Common words that would match almost every question.
+const STOP = new Set("ايه هو هي في من عن علي مع ده دي is he his the to of in do does what can how are".split(" "));
+
+// Arabic spellings of the tech names visitors are likely to type.
+const ALIASES = [["جافا سكريبت", "javascript"], ["جافاسكريبت", "javascript"], ["رياكت", "react"], ["ريأكت", "react"], ["تايلويند", "tailwind"], ["تايب سكريبت", "typescript"], ["جيت هاب", "github"]];
+
+const search = (query) => {
+  const aliased = ALIASES.reduce((t, [ar, en]) => t.replaceAll(normalize(ar), en), normalize(query));
+  const words = aliased.split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
+  return QA.map((item) => {
+    const text = normalize([...item.en, ...item.ar].join(" "));
+    return { item, score: words.filter((w) => text.includes(w)).length };
+  })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map((r) => r.item);
+};
 
 const GREETING = {
   role: "assistant",
@@ -203,6 +328,7 @@ export default function AssistantPanel({ open, onClose }) {
   const [copied, setCopied] = useState(null);
   const [lang, setLang] = useState("en");
   const [cat, setCat] = useState("about");
+  const [query, setQuery] = useState("");
   const listRef = useRef(null);
 
   // Keep the newest message in view.
@@ -222,6 +348,9 @@ export default function AssistantPanel({ open, onClose }) {
     const [question, answer] = item[lang];
     setMessages((m) => [...m, { role: "user", content: question, lang }, { role: "assistant", content: answer, actions: item.actions, lang }]);
   };
+
+  const typed = query.trim();
+  const shown = typed ? search(typed) : QA.filter((item) => item.cat === cat);
 
   const afterNav = () => {
     if (window.matchMedia("(max-width: 640px)").matches) onClose();
@@ -345,7 +474,7 @@ export default function AssistantPanel({ open, onClose }) {
       <div className="ai-menu">
         <div className="ai-tabs">
           {CATEGORIES.map((c) => (
-            <button type="button" className={`ai-tab${cat === c.id ? " is-active" : ""}`} aria-pressed={cat === c.id} key={c.id} onClick={() => setCat(c.id)}>
+            <button type="button" className={`ai-tab${cat === c.id ? " is-active" : ""}`} aria-pressed={cat === c.id} key={c.id} onClick={() => { setCat(c.id); setQuery(""); }}>
               {c[lang]}
             </button>
           ))}
@@ -353,12 +482,25 @@ export default function AssistantPanel({ open, onClose }) {
             {lang === "en" ? "عربي" : "English"}
           </button>
         </div>
+        <input
+          type="search"
+          className="ai-search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={lang === "ar" ? "دوّر على سؤالك..." : "Search your question..."}
+          aria-label={lang === "ar" ? "دوّر على سؤال" : "Search questions"}
+        />
         <div className="ai-questions">
-          {QA.filter((item) => item.cat === cat).map((item) => (
+          {shown.map((item) => (
             <button type="button" className="ai-chip" key={item.en[0]} onClick={() => ask(item)}>
               {item[lang][0]}
             </button>
           ))}
+          {typed && shown.length === 0 && (
+            <a className="ai-chip" href={wa(typed)} target="_blank" rel="noopener noreferrer">
+              {lang === "ar" ? "ابعت سؤالك ليوسف على واتساب" : "Send your question to Youssef on WhatsApp"}
+            </a>
+          )}
         </div>
       </div>
       <p className="ai-foot">

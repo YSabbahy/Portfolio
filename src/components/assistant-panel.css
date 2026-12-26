@@ -54,3 +54,16 @@
 .ai-tab.is-active{color:var(--text);background:rgba(var(--red-rgb),.2)}
 .ai-lang{margin-inline-start:auto;text-decoration:underline}
 .ai-questions{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;max-height:118px;overflow-y:auto}
+
+.ai-search {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 10px;
+}

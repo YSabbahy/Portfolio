@@ -11,7 +11,7 @@ export const JOURNEY = [
   },
   {
     phase: "Phase 03 — Real Projects",
-    title: "Essence, OrbitaX, RaceCore, Kemet Protocol",
+    title: "RaceCore, Kemet Protocol, Essence, OrbitaX",
     desc: "Applied everything to four full, deployed builds — from multi-page e-commerce sites to a fully-routed React storefront and a sci-fi interactive experience.",
   },
   {
