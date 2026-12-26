@@ -17,7 +17,7 @@ export default function CommandPalette() {
   const listRef = useRef(null);
 
   const goHome = useCallback(
-    (hash) => {
+    (hash?: string) => {
       navigate(hash ? `/${hash}` : "/");
     },
     [navigate]

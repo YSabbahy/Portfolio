@@ -17,7 +17,7 @@ import { prefersReducedMotion } from "./mediaFlags";
 export function useViewTransitionNav() {
   const navigate = useNavigate();
 
-  return function navigateWithTransition(to, options) {
+  return function navigateWithTransition(to: string, options?: { replace?: boolean; state?: unknown }) {
     if (typeof document === "undefined" || !document.startViewTransition || prefersReducedMotion) {
       navigate(to, options);
       return;

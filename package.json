@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "lint": "oxlint src",
     "preview": "vite preview --port 4173 --strictPort",
     "test:e2e:run": "python3 tests/e2e.py && python3 tests/e2e2.py",
-    "test:e2e": "start-server-and-test preview http://localhost:4173/Portfolio/ test:e2e:run"
+    "test:e2e": "start-server-and-test preview http://localhost:4173/Portfolio/ test:e2e:run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "prism-react-renderer": "^2.4.1",
@@ -18,11 +19,12 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.0",
     "oxlint": "^1.79.0",
     "start-server-and-test": "^2.1.2",
+    "typescript": "^5.6.3",
     "vite": "^8.2.2"
   }
 }

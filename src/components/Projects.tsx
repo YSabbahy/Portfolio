@@ -60,7 +60,7 @@ export default function Projects() {
           {otherProjects.length > 0 && (
             <div
               className="project-others"
-              style={{ "--cols": Math.min(otherProjects.length, 3) }}
+              style={{ "--cols": Math.min(otherProjects.length, 3) } as React.CSSProperties}
             >
               {otherProjects.map((project) => (
                 <ProjectCard key={project.id} project={project} />

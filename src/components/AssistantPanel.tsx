@@ -105,8 +105,8 @@ const QA = [
   },
   {
     cat: "projects",
-    en: ["What is Essence?", "A luxury fragrance store built with HTML, CSS and JavaScript. Front-end only."],
-    ar: ["ايه هو Essence؟", "متجر عطور فاخرة معمول بـ HTML و CSS و JavaScript، front-end بس."],
+    en: ["What is Essence?", "A luxury fragrance store with its home page rebuilt in React and TypeScript, and a .NET API in the repo."],
+    ar: ["ايه هو Essence؟", "متجر عطور فاخرة الصفحة الرئيسية فيه اتبنت من جديد بـ React و TypeScript، والـ repo فيه API بـ .NET."],
     actions: [project("essence")],
   },
   {
@@ -195,9 +195,9 @@ const QA = [
   },
   {
     cat: "skills",
-    en: ["Does he know JavaScript?", "Yes, ES6+. Essence and Kemet Protocol are built with it without a framework."],
-    ar: ["يعرف JavaScript؟", "أيوه، ES6+. و Essence و Kemet Protocol معمولين بيها من غير framework."],
-    actions: [project("essence"), project("kemet-protocol")],
+    en: ["Does he know JavaScript?", "Yes, ES6+. Kemet Protocol is built with it without a framework."],
+    ar: ["يعرف JavaScript؟", "أيوه، ES6+. و Kemet Protocol معمول بيها من غير framework."],
+    actions: [project("kemet-protocol")],
   },
   {
     cat: "skills",
@@ -207,8 +207,8 @@ const QA = [
   },
   {
     cat: "skills",
-    en: ["Does he know TypeScript or Next.js?", "Neither is listed in his skills. Ask him directly."],
-    ar: ["يعرف TypeScript أو Next.js؟", "الاتنين مش مذكورين في مهاراته. اسأله مباشرة."],
+    en: ["Does he know TypeScript or Next.js?", "Neither is in his skills list; the Essence home page is written in TypeScript. Ask him about his level."],
+    ar: ["يعرف TypeScript أو Next.js؟", "الاتنين مش في قايمة المهارات، بس الصفحة الرئيسية لـ Essence مكتوبة بـ TypeScript. اسأله عن مستواه."],
     actions: [email, whatsapp],
   },
   {
@@ -219,9 +219,9 @@ const QA = [
   },
   {
     cat: "projects",
-    en: ["Which project uses no framework?", "Essence and Kemet Protocol."],
-    ar: ["أنهي مشروع من غير framework؟", "Essence و Kemet Protocol."],
-    actions: [project("essence"), project("kemet-protocol")],
+    en: ["Which project uses no framework?", "Kemet Protocol."],
+    ar: ["أنهي مشروع من غير framework؟", "Kemet Protocol."],
+    actions: [project("kemet-protocol")],
   },
   {
     cat: "projects",
@@ -285,6 +285,8 @@ const QA = [
   },
 ];
 
+type Message = { role: string; content: string; lang?: string; error?: boolean; actions?: { label: string; run: () => void; name?: string; input?: { subject: string; body: string } }[] };
+
 const GREETING = {
   role: "assistant",
   content: "Hi! Pick a question below to learn about Youssef.",
@@ -303,11 +305,11 @@ const SECTION_LABELS = {
 
 const mailto = (subject, body) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-const wa = (text) => `https://wa.me/${WHATSAPP}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+const wa = (text?: string) => `https://wa.me/${WHATSAPP}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 export default function AssistantPanel({ open, onClose }) {
   const navigate = useNavigate();
-  const [messages, setMessages] = useState([GREETING]);
+  const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [copied, setCopied] = useState(null);
   const [lang, setLang] = useState("en");
   const [cat, setCat] = useState("about");

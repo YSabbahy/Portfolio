@@ -20,14 +20,14 @@ import { useEffect, useRef } from "react";
  *    multi-second deck animation on every click.
  */
 export function useProjectGridStagger(resetKey) {
-  const gridRef = useRef(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const hasPlayedRef = useRef(false);
 
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return undefined;
 
-    const getCards = () => Array.from(grid.querySelectorAll(".project-card"));
+    const getCards = () => Array.from(grid.querySelectorAll<HTMLElement>(".project-card"));
 
     const revealCards = () => {
       const cards = getCards();

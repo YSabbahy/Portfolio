@@ -6,7 +6,7 @@ import { Component } from "react";
  * inside event handlers or async code are NOT caught by React error
  * boundaries by design — only errors thrown during rendering are.
  */
-export default class ErrorBoundary extends Component {
+export default class ErrorBoundary extends Component<{ children?: React.ReactNode }, { hasError: boolean }> {
   constructor(props) {
     super(props);
     this.state = { hasError: false };

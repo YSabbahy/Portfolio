@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Highlight, themes } from "prism-react-renderer";
 import Reveal from "./Reveal";
-import cardTiltSource from "../hooks/useCardTilt.js?raw";
-import revealSource from "../hooks/useReveal.js?raw";
-import countUpSource from "../hooks/useCountUp.js?raw";
+import cardTiltSource from "../hooks/useCardTilt.ts?raw";
+import revealSource from "../hooks/useReveal.ts?raw";
+import countUpSource from "../hooks/useCountUp.ts?raw";
 
 // Real source, pulled straight from the hooks these effects actually run —
 // via Vite's `?raw` import, so this can never drift out of sync with the code.
 const SNIPPETS = [
   {
     id: "useCardTilt",
-    file: "useCardTilt.js",
+    file: "useCardTilt.ts",
     tagline: "The pointer-tracked 3D tilt + spotlight glow on every project card above.",
     code: cardTiltSource,
     notes: [
@@ -21,7 +21,7 @@ const SNIPPETS = [
   },
   {
     id: "useReveal",
-    file: "useReveal.js",
+    file: "useReveal.ts",
     tagline: "The fade-and-rise animation you've seen on every section of this page.",
     code: revealSource,
     notes: [
@@ -32,7 +32,7 @@ const SNIPPETS = [
   },
   {
     id: "useCountUp",
-    file: "useCountUp.js",
+    file: "useCountUp.ts",
     tagline: "The animated stat counters near the top of this page.",
     code: countUpSource,
     notes: [

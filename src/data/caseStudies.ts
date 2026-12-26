@@ -67,7 +67,7 @@ export const CASE_STUDIES = {
     overview:
       "Essence is a full luxury fragrance storefront — a cohesive, multi-page e-commerce experience covering the whole shopping flow from product catalog to checkout.",
     type: "E-commerce",
-    technologies: ["HTML5", "CSS3", "JavaScript"],
+    technologies: ["React", "TypeScript", "Vite", ".NET API (not hosted)"],
     experience: [
       "A product catalog styled for a luxury fragrance brand",
       "Dark mode",
@@ -84,9 +84,9 @@ export const CASE_STUDIES = {
       "Auth pages (frontend only)",
     ],
     technicalImplementation:
-      "Built with HTML5, CSS3 and JavaScript as a multi-page static site — no backend, no framework. Cart, checkout and auth are frontend flows rather than being wired to a real payment processor, database or user system.",
+      "The home page is built with React, TypeScript and Vite; the other pages are still static HTML. The repository includes a .NET API for products, orders and accounts, which is not hosted, so the live demo shows a built-in product list. There is no payment processing.",
     challenges:
-      "Keeping a multi-page static site visually and structurally consistent across the catalog, cart, checkout and auth pages without a component framework to share layout logic.",
+      "Moving the home page from plain JavaScript to typed React components while the remaining static pages keep working alongside it.",
     result:
       "A complete, browsable luxury e-commerce front end — every core page in the shopping flow exists and is styled, not just the homepage.",
   },

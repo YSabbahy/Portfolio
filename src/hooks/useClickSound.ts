@@ -12,7 +12,7 @@ export function useClickSound() {
     if (prefersReducedMotion) return;
     try {
       audioCtxRef.current =
-        audioCtxRef.current || new (window.AudioContext || window.webkitAudioContext)();
+        audioCtxRef.current || new (window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)();
       const ctx = audioCtxRef.current;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();

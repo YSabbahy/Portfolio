@@ -105,8 +105,8 @@ export default function CaseStudy() {
               height={project.height}
             />
           ) : (
-            <div className={`project-media-glyph-wrap ${project.placeholderClass ?? ""}`}>
-              <span className="project-media-glyph">{project.placeholderGlyph ?? "◆"}</span>
+            <div className={`project-media-glyph-wrap ${(project as { placeholderClass?: string }).placeholderClass ?? ""}`}>
+              <span className="project-media-glyph">{(project as { placeholderGlyph?: string }).placeholderGlyph ?? "◆"}</span>
             </div>
           )}
         </div>
