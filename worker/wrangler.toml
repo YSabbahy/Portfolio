@@ -1,0 +1,16 @@
+name = "portfolio-assistant"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://ysabbahy.github.io,http://localhost:5173,http://localhost:4173"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GROQ_MODEL = "openai/gpt-oss-20b"
+DAILY_CAP = "100"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "11b5df25ef2a4277b3842a059dafb667"

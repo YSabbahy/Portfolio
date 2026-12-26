@@ -2,15 +2,12 @@ import { lazy, Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Hero from "../components/Hero";
 import ScrollCue from "../components/ScrollCue";
-import StatsStrip from "../components/StatsStrip";
-import TechMarquee from "../components/TechMarquee";
 import About from "../components/About";
 import Projects from "../components/Projects";
 import Skills from "../components/Skills";
 import Journey from "../components/Journey";
 import Process from "../components/Process";
 import BuildLog from "../components/BuildLog";
-import FAQ from "../components/FAQ";
 import Contact from "../components/Contact";
 
 // CodeShowcase pulls in prism-react-renderer just to syntax-highlight a few
@@ -45,8 +42,6 @@ export default function Home() {
     <>
       <Hero />
       <ScrollCue />
-      <StatsStrip />
-      <TechMarquee />
       <About />
       <Projects />
       <Skills />
@@ -56,7 +51,6 @@ export default function Home() {
         <CodeShowcase />
       </Suspense>
       <BuildLog />
-      <FAQ />
       <Contact />
     </>
   );

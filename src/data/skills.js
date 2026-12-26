@@ -12,7 +12,7 @@ export const SKILL_GROUPS = [
   {
     id: "programming",
     title: "Programming",
-    items: ["C++"],
+    items: ["C++", "OOP", "Data Structures", "Algorithms", "Problem Solving"],
   },
 ];
 

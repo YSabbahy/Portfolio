@@ -32,7 +32,12 @@ export default function CommandPalette() {
       { id: "journey", label: "Journey", hint: "Section", action: () => goHome("#journey") },
       { id: "process", label: "Process", hint: "Section", action: () => goHome("#process") },
       { id: "code", label: "Code", hint: "Section", action: () => goHome("#code") },
-      { id: "faq", label: "FAQ", hint: "Section", action: () => goHome("#faq") },
+      {
+        id: "ask-ai",
+        label: "Ask Youssef's AI",
+        hint: "Assistant",
+        action: () => window.dispatchEvent(new Event("open-assistant")),
+      },
       { id: "resume-page", label: "Interactive Resume", hint: "Page", action: () => navigate("/resume") },
       { id: "contact", label: "Contact", hint: "Section", action: () => goHome("#contact") },
       ...PROJECTS.map((p) => ({

@@ -12,7 +12,7 @@ export default function Contact() {
         <div className="max-w-2xl">
           <span className="section-eyebrow">Get in touch</span>
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mt-3 leading-tight">
-            Let's build something premium.
+            Let's build your next interface.
           </h2>
           <p className="text-gray-400 mt-4 max-w-lg">
             Open to freelance work and full-time roles. The fastest way to reach me is email or
@@ -55,6 +55,10 @@ export default function Contact() {
           >
             <span className="contact-link-label">LinkedIn</span>
             <span className="contact-link-value">/in/youssef-sabbahy-cs</span>
+          </a>
+          <a className="contact-link" href="https://codeforces.com/profile/YSabbahy" target="_blank" rel="noopener noreferrer">
+            <span className="contact-link-label">Codeforces</span>
+            <span className="contact-link-value">Pupil · max 1356</span>
           </a>
           <a
             className="contact-link"

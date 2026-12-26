@@ -98,6 +98,10 @@ export default function Resume() {
             <span className="contact-link-label">LinkedIn</span>
             <span className="contact-link-value">/in/youssef-sabbahy-cs</span>
           </a>
+          <a className="contact-link" href="https://codeforces.com/profile/YSabbahy" target="_blank" rel="noopener noreferrer">
+            <span className="contact-link-label">Codeforces</span>
+            <span className="contact-link-value">Pupil · max 1356</span>
+          </a>
           <a
             className="contact-link"
             href="https://github.com/YSabbahy"
