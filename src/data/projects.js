@@ -32,7 +32,7 @@ export const PROJECTS = [
     name: "Essence",
     liveUrl: "https://ysabbahy.github.io/Essence-project/",
     codeUrl: "https://github.com/YSabbahy/Essence-project",
-    image: `${BASE}images/essence-thumb.webp`,
+    image: `${BASE}images/essence-thumb-v2.webp`,
     imageAlt: "Essence — luxury fragrance e-commerce site",
     width: 1400,
     height: 819,
