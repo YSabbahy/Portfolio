@@ -277,6 +277,12 @@ const QA = [
     ar: ["رقمه كام؟", "+20 101 515 5161"],
     actions: [whatsapp],
   },
+  {
+    cat: "contact",
+    en: ["Instagram and Facebook?", "Here are both."],
+    ar: ["الإنستا والفيسبوك؟", "دول الاتنين."],
+    actions: [link("instagram"), link("facebook")],
+  },
 ];
 
 const GREETING = {
@@ -356,6 +362,8 @@ export default function AssistantPanel({ open, onClose }) {
             label: "LinkedIn ↗",
             run: () => window.open("https://www.linkedin.com/in/youssef-sabbahy-cs", "_blank", "noopener"),
           },
+          instagram: { label: lang === "ar" ? "إنستجرام ↗" : "Instagram ↗", run: () => window.open("https://www.instagram.com/_youssef_sabbahy_/", "_blank", "noopener") },
+          facebook: { label: lang === "ar" ? "فيسبوك ↗" : "Facebook ↗", run: () => window.open("https://www.facebook.com/share/1KKToiyJa3/", "_blank", "noopener") },
           whatsapp: { label: lang === "ar" ? "واتساب ↗" : "WhatsApp ↗", run: () => window.open(wa(), "_blank", "noopener") },
           email: { label: lang === "ar" ? "ابعت إيميل" : "Email Youssef", run: () => (window.location.href = `mailto:${EMAIL}`) },
         };

@@ -69,6 +69,14 @@ export default function Contact() {
             <span className="contact-link-label">GitHub</span>
             <span className="contact-link-value">/YSabbahy</span>
           </a>
+          <a className="contact-link" href="https://www.instagram.com/_youssef_sabbahy_/" target="_blank" rel="noopener noreferrer">
+            <span className="contact-link-label">Instagram</span>
+            <span className="contact-link-value">@_youssef_sabbahy_</span>
+          </a>
+          <a className="contact-link" href="https://www.facebook.com/share/1KKToiyJa3/" target="_blank" rel="noopener noreferrer">
+            <span className="contact-link-label">Facebook</span>
+            <span className="contact-link-value">Youssef Sabbahy</span>
+          </a>
         </div>
       </Reveal>
     </section>

@@ -57,6 +57,7 @@ export default function ProjectCard({ project, featured = false }) {
         </div>
       </a>
       <div className="project-body">
+        {featured && <span className="project-badge">Featured project</span>}
         <div className="flex items-start justify-between gap-3">
           <h3
             className={
