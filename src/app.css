@@ -326,3 +326,25 @@ html[data-mode=light] .shader-field { display: none; }
 html[data-mode=light] .bg-red-600.text-white { color: #fff; }
 /* The pale highlight in the name disappears on a light page. */
 html[data-mode=light] { --name-highlight: var(--color-red-600); }
+
+/* Softer mouse-following light */
+.dot-grid{opacity:.45}
+.project-card::before{background:radial-gradient(320px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(var(--red-rgb),.07),transparent 70%)}
+
+/* Visual polish: quieter ambience, projects and portrait first */
+.dot-grid{opacity:.4;-webkit-mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000,transparent 75%);mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000,transparent 75%)}
+.project-card::before{background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(var(--red-rgb),.06),transparent 70%)}
+.red-circle-1,.red-circle-2{opacity:.6;animation:none}
+.hero-particles.is-active{opacity:.45}
+.portrait-media{animation:none}
+.reveal{transform:translateY(18px)}
+.floating-nav::before{opacity:.45}
+.project-media img{filter:none!important}
+.project-media{height:270px}
+@media (max-width:640px){.project-media{height:auto}}
+h2{letter-spacing:-.025em}
+.project-featured-row .project-media{height:100%;min-height:270px}
+@media (max-width:640px){.project-featured-row .project-media{height:auto;min-height:0}}
+@media (min-width:1024px){.project-featured-row .project-media-link{height:100%}}
+@media (min-width:1024px){.project-featured-row .project-media img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;object-position:left top}}
+@media (min-width:1024px){.project-featured-row .project-media-link{display:flex;flex-direction:column}.project-featured-row .project-media-link .project-media{flex:1;height:auto}}

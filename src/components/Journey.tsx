@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 import { JOURNEY } from "../data/journey";
 
 // Fills the timeline line as the page scrolls, and lights each dot it reaches.
-function useLineFill() {
+export function useLineFill() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

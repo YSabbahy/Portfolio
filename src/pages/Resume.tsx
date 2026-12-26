@@ -1,3 +1,4 @@
+import { useLineFill } from "../components/Journey";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { JOURNEY } from "../data/journey";
@@ -6,6 +7,7 @@ import { SKILL_GROUPS } from "../data/skills";
 import Reveal from "../components/Reveal";
 
 export default function Resume() {
+  const trackRef = useLineFill();
   useEffect(() => {
     document.title = "Resume — Youssef Sabbahy";
     return () => {
@@ -82,7 +84,8 @@ export default function Resume() {
 
       <div className="cs-section">
         <h2 className="cs-heading">Timeline</h2>
-        <div className="journey-track" style={{ marginTop: "24px" }}>
+        <div className="journey-track" ref={trackRef} style={{ marginTop: "24px" }}>
+          <span className="journey-fill" aria-hidden="true" />
           {JOURNEY.map((step) => (
             <div className="journey-item" key={step.phase}>
               <span className="journey-dot" aria-hidden="true" />
