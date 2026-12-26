@@ -6,6 +6,7 @@
 export const KNOWLEDGE = `
 # WHO
 Name: Youssef Sabbahy
+Arabic spelling of his name (always use exactly this): يوسف صباحي
 Role: Front-end developer / front-end engineer (portfolio headline: "Front-end Engineer Portfolio").
 Studying: B.Sc. Computer Science at Fayoum University, Egypt.
 Based in: Fayoum, Egypt.

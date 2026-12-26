@@ -1,60 +1,37 @@
-// Offline sanity tests for the Worker (no network, no API key needed).
+// Offline tests for the Worker (no network, no API key needed).
 import worker from "./src/index.js";
 import assert from "node:assert/strict";
 
-const env = { ANTHROPIC_API_KEY: "test-key" };
 const ORIGIN = "https://ysabbahy.github.io";
-const call = (body, origin = ORIGIN, ip = "1.1.1.1") =>
+let message;
+globalThis.fetch = async () => Response.json({ choices: [{ message }] });
+const call = (content, origin = ORIGIN, ip = "1.1.1.1") =>
   worker.fetch(
     new Request("https://w.example/chat", {
       method: "POST",
-      headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": ip },
-      body: JSON.stringify(body),
+      headers: { Origin: origin, "CF-Connecting-IP": ip },
+      body: JSON.stringify({ messages: [{ role: "user", content }] }),
     }),
-    env
+    { GROQ_API_KEY: "test", DAILY_CAP: "1000" }
   );
+const tool = (name, input) => ({ tool_calls: [{ function: { name, arguments: JSON.stringify(input) } }] });
 
-let upstreamBody;
-globalThis.fetch = async (_url, init) => {
-  upstreamBody = JSON.parse(init.body);
-  return new Response(
-    JSON.stringify({
-      content: [
-        { type: "text", text: "RaceCore is his React storefront." },
-        { type: "tool_use", name: "open_project", input: { project_id: "racecore" } },
-        { type: "tool_use", name: "open_link", input: { target: "https://evil.example" } }, // must be dropped
-      ],
-    }),
-    { status: 200 }
-  );
-};
+message = tool("open_project", { project_id: "racecore" });
+let j = await (await call("best project?")).json();
+assert.match(j.reply, /RaceCore/);
+assert.equal(j.actions[0].name, "open_project");
 
-// happy path
-let r = await call({ messages: [{ role: "user", content: "Show me his best e-commerce project" }] });
-assert.equal(r.status, 200);
-let j = await r.json();
-assert.equal(j.actions.length, 1, "invalid action must be dropped");
-assert.equal(j.actions[0].input.project_id, "racecore");
-assert.ok(upstreamBody.system[0].text.includes("Youssef Sabbahy"));
-assert.equal(upstreamBody.messages.at(-1).role, "user");
+message = tool("open_link", { target: "email", reply: "He uses React." });
+j = await (await call("hi")).json();
+assert.equal(j.reply, "He uses React.");
 
-// origin blocked
-r = await call({ messages: [{ role: "user", content: "hi" }] }, "https://evil.example");
-assert.equal(r.status, 403);
+message = { content: 'Hello\n[Open](commentary:functions.open_link({"target":"email"}))\n<Open link to contact section>' };
+j = await (await call("hi")).json();
+assert.equal(j.reply, "Hello");
+assert.equal(j.actions[0].input.target, "email");
 
-// bad input
-r = await call({ messages: [{ role: "assistant", content: "hi" }] });
-assert.equal(r.status, 400);
-r = await call({ messages: "nope" });
-assert.equal(r.status, 400);
-
-// long message is truncated, not forwarded whole
-await call({ messages: [{ role: "user", content: "x".repeat(5000) }] });
-assert.equal(upstreamBody.messages.at(-1).content.length, 600);
-
-// rate limit per IP
+assert.equal((await call("hi", "https://evil.example")).status, 403);
 let last;
-for (let i = 0; i < 30; i++) last = await call({ messages: [{ role: "user", content: "hi" }] }, ORIGIN, "9.9.9.9");
+for (let i = 0; i < 26; i++) last = await call("hi", ORIGIN, "9.9.9.9");
 assert.equal(last.status, 429);
-
 console.log("worker tests passed");

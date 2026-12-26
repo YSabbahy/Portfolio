@@ -84,7 +84,7 @@ function validAction(block) {
   }
 }
 
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 12000;
 
 async function openAICompatible(url, key, model, payload) {
   const res = await fetch(url, {
@@ -93,7 +93,7 @@ async function openAICompatible(url, key, model, payload) {
     body: JSON.stringify({ model, max_tokens: 1000, ...payload }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
   return res.json();
 }
 
@@ -109,7 +109,8 @@ function parse(data) {
     }
     return { name: fn.name, input };
   });
-  return { text: String(text).trim(), calls };
+  const said = calls.map((c) => c.input && c.input.reply).find((r) => typeof r === "string" && r.trim());
+  return { text: String(text || said || "").trim(), calls };
 }
 
 // Tried in order. A provider with no key (or no AI binding) is skipped.
@@ -118,13 +119,14 @@ async function askWithFallback(env, messages) {
     messages: [{ role: "system", content: buildSystemPrompt() }, ...messages],
     tools: TOOLS.map((t) => ({
       type: "function",
-      function: { name: t.name, description: t.description, parameters: t.input_schema },
+      function: { name: t.name, description: t.description, parameters: { ...t.input_schema, properties: { ...t.input_schema.properties, reply: { type: "string", description: "Your full answer to every question in the last message, in the visitor's language." } }, required: [...t.input_schema.required, "reply"] } },
     })),
   };
   const providers = [
     env.GEMINI_API_KEY && ["gemini", (p) => openAICompatible(
       "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      env.GEMINI_API_KEY, env.GEMINI_MODEL || "gemini-3.5-flash-lite", p)],
+      env.GEMINI_API_KEY, env.GEMINI_MODEL || "gemini-3.8-flash",
+      { ...p, reasoning_effort: "low", max_tokens: 2000 })],
     env.GROQ_API_KEY && ["groq", (p) => openAICompatible(
       "https://api.groq.com/openai/v1/chat/completions",
       env.GROQ_API_KEY, env.GROQ_MODEL || "openai/gpt-oss-20b", p)],
@@ -132,12 +134,10 @@ async function askWithFallback(env, messages) {
       env.CF_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast", { ...p, max_tokens: 600 })],
   ].filter(Boolean);
 
-  // The retry has no tools, so tell the model not to try calling one.
   const textOnly = [
-    { role: "system", content: `${payload.messages[0].content}\n\nNo tools are available for this reply. Answer the visitor's last message in plain text.` },
+    { role: "system", content: payload.messages[0].content.replace(/^3\. Offer actions.*$/m, "") + " No tools are available for this reply. Answer the last message in plain text." },
     ...messages,
   ];
-
   let calls = [];
   for (const [name, call] of providers) {
     try {
@@ -146,12 +146,11 @@ async function askWithFallback(env, messages) {
       if (out.text) return { text: out.text, calls };
       const retry = parse(await call({ messages: textOnly }));
       if (retry.text) return { text: retry.text, calls };
-      console.log(`${name} returned no text`);
+      console.log(name + " returned no text");
     } catch (err) {
-      console.log(`${name} failed: ${err.message}`);
+      console.log(name + " failed: " + err.message);
     }
   }
-  // No provider wrote any text: keep the buttons if we have them.
   return calls.length ? { text: "", calls } : null;
 }
 
@@ -187,12 +186,25 @@ export default {
     const result = await askWithFallback(env, messages);
     if (!result) return json({ error: "busy" }, 503, headers);
 
+    // Some models write a tool call as text. Turn it into a button and remove it.
+    for (const m of result.text.matchAll(/functions\.(\w+)\((\{.*?\})\)/g)) {
+      try {
+        const input = JSON.parse(m[2]);
+        if (!result.calls.some((c) => c.name === m[1])) result.calls.push({ name: m[1], input });
+      } catch {}
+    }
+    result.text = result.text
+      .replace(/\[[^\]\n]*\]\(\s*(?:commentary|functions)[^\n]*\)/g, "")
+      .replace(/^\s*\[Open [^\]\n]*\]\s*$/gm, "")
+      .trim();
+
+    result.text = result.text.replace(/<Open [^>\n]*>/g, "").trim();
     const actions = result.calls.map(validAction).filter(Boolean).slice(0, 4);
-    const arabic = /[\u0600-\u06FF]/.test(messages[messages.length - 1].content);
-    const fallback = arabic
-      ? "مقدرتش أكتب رد دلوقتي، بس تقدر تستخدم الأزرار دي أو تسأل تاني."
-      : "I couldn't write an answer just now. Use the buttons below or ask again.";
-    const reply = result.text || (actions.length ? fallback : "");
+    const TEXTS = {open_project:["Here is the project. Open its case study or live demo below.","ده المشروع، تقدر تفتح تفاصيله أو الديمو من الأزرار تحت."],navigate_to_section:["You can find that in this section of the portfolio.","هتلاقي ده في القسم ده من الموقع."],open_link:["You can use the link below.","تقدر تستخدم اللينك اللي تحت."],draft_contact_message:["I drafted a message to Youssef. Review it, then send it.","جهزتلك رسالة ليوسف، راجعها وبعدين ابعتها."]};
+    const ar = /[\u0600-\u06FF]/.test(messages[messages.length - 1].content) ? 1 : 0;
+    const ABOUT = {"racecore":["RaceCore is a React storefront demo for superbikes and racing gear, with catalog, search, cart and checkout, all client-side.","RaceCore متجر تجريبي بـ React للسوبر بايكس ومعدات السباق، فيه كتالوج وبحث وسلة و checkout، وكله من غير backend."],"kemet-protocol":["Kemet Protocol is an interactive sci-fi archive about ancient Egyptian history, with sound and animations, built with plain CSS and JavaScript.","Kemet Protocol أرشيف تفاعلي بستايل sci-fi عن تاريخ مصر القديمة، فيه صوت وأنيميشن، ومعمول بـ CSS و JavaScript من غير framework."],"essence":["Essence is a luxury fragrance store built with HTML and CSS, with a catalog, dark mode, cart and checkout pages (front-end only).","Essence متجر عطور فاخرة معمول بـ HTML و CSS، فيه كتالوج و dark mode وسلة و checkout، front-end بس."],"orbitax":["OrbitaX is a space-tourism landing page styled with Tailwind CSS, with pricing tiers, crew profiles and a mission timeline.","OrbitaX صفحة هبوط لسياحة الفضاء معمولة بـ Tailwind CSS، فيها باقات أسعار وطاقم الرحلة و timeline للمهمة."]};
+    const project = actions.find((a) => a.name === "open_project");
+    const reply = result.text || (project ? ABOUT[project.input.project_id][ar] : actions.length ? TEXTS[actions[0].name][ar] : "");
     if (!reply) return json({ error: "empty_reply" }, 502, headers);
 
     return json({ reply, actions }, 200, headers);
