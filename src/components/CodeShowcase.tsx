@@ -1,3 +1,4 @@
+import Decode from "./Decode";
 import { useState } from "react";
 import { Highlight, themes } from "prism-react-renderer";
 import Reveal from "./Reveal";
@@ -71,9 +72,7 @@ export default function CodeShowcase() {
     >
       <Reveal className="mb-4">
         <span className="section-eyebrow">Real Code</span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
-          Not a demo. This is what's actually running here.
-        </h2>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3"><Decode text={"Not a demo. This is what's actually running here."} /></h2>
         <p className="text-gray-400 mt-3 max-w-xl">
           Three hooks pulled straight from this site's source — the tilt on the project cards,
           the reveal-on-scroll you've been watching, the counters up top.

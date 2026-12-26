@@ -1,3 +1,4 @@
+import Decode from "./Decode";
 import { useEffect, useRef } from "react";
 import Reveal from "./Reveal";
 import { JOURNEY } from "../data/journey";
@@ -47,9 +48,7 @@ export default function Journey() {
     >
       <Reveal className="mb-4">
         <span className="section-eyebrow">Journey</span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
-          How I got here.
-        </h2>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3"><Decode text={"How I got here."} /></h2>
       </Reveal>
       <Reveal className="max-w-3xl">
         <div className="journey-track" ref={trackRef}>

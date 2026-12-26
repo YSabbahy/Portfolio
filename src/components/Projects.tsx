@@ -1,3 +1,4 @@
+import Decode from "./Decode";
 import { useMemo, useState } from "react";
 import { PROJECTS } from "../data/projects";
 import { useProjectGridStagger } from "../hooks/useProjectGridStagger";
@@ -26,7 +27,7 @@ export default function Projects() {
     >
       <Reveal className="mb-6">
         <span className="section-eyebrow">Selected Work</span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">Projects</h2>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3"><Decode text={"Projects"} /></h2>
         <p className="text-gray-400 mt-3 max-w-xl">
           Four real front-end builds — from full e-commerce flows to a concept-driven landing
           page. Every project has a full case study.

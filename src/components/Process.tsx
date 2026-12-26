@@ -1,3 +1,4 @@
+import Decode from "./Decode";
 import Reveal from "./Reveal";
 
 const STEPS = [
@@ -18,9 +19,7 @@ export default function Process() {
     >
       <Reveal className="mb-4">
         <span className="section-eyebrow">Process</span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
-          How I work.
-        </h2>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3"><Decode text={"How I work."} /></h2>
         <p className="text-gray-400 mt-3 max-w-xl">
           Not a formal methodology — just the steps that actually happen on every project.
         </p>

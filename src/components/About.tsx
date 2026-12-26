@@ -1,3 +1,4 @@
+import Decode from "./Decode";
 import Reveal from "./Reveal";
 
 export default function About() {
@@ -10,9 +11,7 @@ export default function About() {
       <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
         <div className="lg:col-span-4">
           <span className="section-eyebrow">About</span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3 leading-tight">
-            Interfaces, built with intent.
-          </h2>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3 leading-tight"><Decode text={"Interfaces, built with intent."} /></h2>
           <div className="grid grid-cols-2 sm:grid-cols-1 gap-4 pt-8">
             <div className="about-fact">
               <span className="about-fact-label">Focus</span>

@@ -1,3 +1,4 @@
+import Decode from "./Decode";
 import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
 
@@ -56,9 +57,7 @@ export default function BuildLog() {
     >
       <Reveal className="mb-4">
         <span className="section-eyebrow">Live</span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
-          Recent GitHub activity.
-        </h2>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3"><Decode text={"Recent GitHub activity."} /></h2>
         <p className="text-gray-400 mt-3 max-w-xl">
           Pulled live from the GitHub API — this is real, current activity, not a static list.
         </p>
