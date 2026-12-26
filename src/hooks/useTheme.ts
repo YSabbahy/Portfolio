@@ -8,5 +8,5 @@ import { AppearanceContext } from "../context/appearanceContext";
 export function useTheme() {
   const ctx = useContext(AppearanceContext);
   if (!ctx) throw new Error("useTheme must be used inside <AppearanceProvider>");
-  return [ctx.theme, ctx.setTheme];
+  return [ctx.theme, ctx.setTheme] as const;
 }

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import type { Theme } from "../context/appearanceContext";
 import { useTheme } from "../hooks/useTheme";
 import { useMode } from "../hooks/useMode";
 import { useClickSound } from "../hooks/useClickSound";
 
-const ACCENTS = [
+const ACCENTS: { value: Theme; label: string }[] = [
   { value: "red", label: "Red theme" },
   { value: "green", label: "Green theme" },
   { value: "blue", label: "Blue theme" },
@@ -13,17 +14,17 @@ export default function ThemeSwitcher() {
   const [theme, setTheme] = useTheme();
   const [mode, setMode] = useMode();
   const [open, setOpen] = useState(false);
-  const switcherRef = useRef(null);
+  const switcherRef = useRef<HTMLDivElement>(null);
   const playClick = useClickSound();
 
   useEffect(() => {
     if (!open) return;
-    const onDocClick = (e) => {
-      if (switcherRef.current && !switcherRef.current.contains(e.target)) {
+    const onDocClick = (e: MouseEvent) => {
+      if (switcherRef.current && !switcherRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     document.addEventListener("click", onDocClick);

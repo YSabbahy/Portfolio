@@ -9,5 +9,5 @@ import { AppearanceContext } from "../context/appearanceContext";
 export function useMode() {
   const ctx = useContext(AppearanceContext);
   if (!ctx) throw new Error("useMode must be used inside <AppearanceProvider>");
-  return [ctx.mode, ctx.setMode];
+  return [ctx.mode, ctx.setMode] as const;
 }

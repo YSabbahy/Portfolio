@@ -1,15 +1,15 @@
-import { useRef } from "react";
+import { useRef, type MouseEvent } from "react";
 
 /**
  * Attaches a subtle pointer-following "magnetic" translate effect to an
  * element, matching the original `.btn-magnetic` behavior. Returns a ref to
  * attach to the target element plus mouse event handlers to spread onto it.
  */
-export function useMagnetic() {
-  const elRef = useRef(null);
-  const rectRef = useRef(null);
-  const offsetRef = useRef(null);
-  const rafRef = useRef(null);
+export function useMagnetic<T extends HTMLElement = HTMLAnchorElement>() {
+  const elRef = useRef<T>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const offsetRef = useRef<{ x: number; y: number } | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   const tick = () => {
     rafRef.current = null;
@@ -23,7 +23,7 @@ export function useMagnetic() {
     if (elRef.current) rectRef.current = elRef.current.getBoundingClientRect();
   };
 
-  const onMouseMove = (e) => {
+  const onMouseMove = (e: MouseEvent) => {
     if (!elRef.current) return;
     if (!rectRef.current) rectRef.current = elRef.current.getBoundingClientRect();
     const rect = rectRef.current;

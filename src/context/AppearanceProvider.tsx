@@ -1,13 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { AppearanceContext } from "./appearanceContext";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { AppearanceContext, type Mode, type Theme } from "./appearanceContext";
 
 const MODE_KEY = "portfolioMode";
 const THEME_KEY = "portfolioTheme";
-const VALID_THEMES = ["red", "green", "blue"];
+const VALID_THEMES: readonly Theme[] = ["red", "green", "blue"];
 
 // localStorage can throw (Safari private mode, blocked cookies, quota). The
 // site must keep working — just without persistence — when that happens.
-function readStorage(key) {
+function readStorage(key: string) {
   try {
     return window.localStorage.getItem(key);
   } catch {
@@ -15,7 +15,7 @@ function readStorage(key) {
   }
 }
 
-function writeStorage(key, value) {
+function writeStorage(key: string, value: string) {
   try {
     window.localStorage.setItem(key, value);
   } catch {
@@ -23,8 +23,8 @@ function writeStorage(key, value) {
   }
 }
 
-const normalizeMode = (value) => (value === "light" ? "light" : "dark");
-const normalizeTheme = (value) => (VALID_THEMES.includes(value) ? value : "red");
+const normalizeMode = (value: string | null): Mode => (value === "light" ? "light" : "dark");
+const normalizeTheme = (value: string | null): Theme => VALID_THEMES.find((t) => t === value) ?? "red";
 
 /**
  * Owns the appearance state ONCE for the whole app. Before this existed,
@@ -32,7 +32,7 @@ const normalizeTheme = (value) => (VALID_THEMES.includes(value) ? value : "red")
  * palette, which produced two independent copies of the state that drifted
  * out of sync (the palette would toggle from a stale value).
  */
-export function AppearanceProvider({ children }) {
+export function AppearanceProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState(() =>
     typeof window === "undefined" ? "dark" : normalizeMode(readStorage(MODE_KEY))
   );
@@ -54,7 +54,7 @@ export function AppearanceProvider({ children }) {
 
   // Keep several open tabs in agreement.
   useEffect(() => {
-    const onStorage = (e) => {
+    const onStorage = (e: StorageEvent) => {
       if (e.key === null || e.key === MODE_KEY) setModeState(normalizeMode(readStorage(MODE_KEY)));
       if (e.key === null || e.key === THEME_KEY) setThemeState(normalizeTheme(readStorage(THEME_KEY)));
     };
@@ -62,13 +62,13 @@ export function AppearanceProvider({ children }) {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  const setMode = useCallback((next) => {
+  const setMode = useCallback((next: Mode) => {
     const value = normalizeMode(next);
     setModeState(value);
     writeStorage(MODE_KEY, value);
   }, []);
 
-  const setTheme = useCallback((next) => {
+  const setTheme = useCallback((next: Theme) => {
     const value = normalizeTheme(next);
     setThemeState(value);
     writeStorage(THEME_KEY, value);

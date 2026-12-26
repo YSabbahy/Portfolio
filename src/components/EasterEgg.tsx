@@ -12,7 +12,7 @@ export default function EasterEgg() {
 
   useEffect(() => {
     let buffer = "";
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       // Browser autofill can fire keydown events with no `key` at all.
       if (typeof e.key !== "string") return;

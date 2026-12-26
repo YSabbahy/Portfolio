@@ -23,19 +23,19 @@ export function useActiveSection() {
   const { pathname } = useLocation();
   // Store the route alongside the id: an id observed on a previous route is
   // ignored automatically, so no synchronous reset inside the effect is needed.
-  const [active, setActive] = useState({ path: null, id: null });
+  const [active, setActive] = useState<{ path: string | null; id: string | null }>({ path: null, id: null });
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     if (!('IntersectionObserver' in window) || !sections.length) return undefined;
 
     const order = sections.map(section => section.id);
-    const visible = new Set();
+    const visible = new Set<string>();
 
     const observer = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
-          const id = entry.target.getAttribute('id');
+          const { id } = entry.target;
           if (entry.isIntersecting) visible.add(id);
           else visible.delete(id);
         });

@@ -14,11 +14,11 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
 
-  const containerRef = useRef(null);
-  const beamRef = useRef(null);
-  const linkRefs = useRef([]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const beamRef = useRef<HTMLDivElement>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  const positionBeam = (el) => {
+  const positionBeam = (el: HTMLElement) => {
     const beam = beamRef.current;
     if (!beam || !el) return;
     beam.style.opacity = "1";

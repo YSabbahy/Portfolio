@@ -3,7 +3,9 @@ import Reveal from "./Reveal";
 
 const GITHUB_USER = "YSabbahy";
 
-function timeAgo(dateStr) {
+type GitHubEvent = { id: string; type: string; created_at: string; repo?: { name: string } };
+
+function timeAgo(dateStr: string) {
   const diffMs = Date.now() - new Date(dateStr).getTime();
   const mins = Math.floor(diffMs / 60000);
   if (mins < 60) return `${mins}m ago`;
@@ -16,19 +18,19 @@ function timeAgo(dateStr) {
 }
 
 export default function BuildLog() {
-  const [status, setStatus] = useState("loading"); // loading | ok | error | empty
-  const [events, setEvents] = useState([]);
+  const [status, setStatus] = useState<"loading" | "ok" | "error" | "empty">("loading");
+  const [events, setEvents] = useState<GitHubEvent[]>([]);
 
   useEffect(() => {
     let cancelled = false;
     fetch(`https://api.github.com/users/${GITHUB_USER}/events/public?per_page=6`)
       .then((res) => {
         if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-        return res.json();
+        return res.json() as Promise<unknown>;
       })
       .then((data) => {
         if (cancelled) return;
-        const pushEvents = (Array.isArray(data) ? data : [])
+        const pushEvents = (Array.isArray(data) ? (data as GitHubEvent[]) : [])
           .filter((e) => e.type === "PushEvent" || e.type === "CreateEvent")
           .slice(0, 5);
         if (pushEvents.length === 0) {

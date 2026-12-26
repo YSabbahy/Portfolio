@@ -1,15 +1,15 @@
-import { useRef } from "react";
+import { useRef, type MouseEvent } from "react";
 
 /**
  * Reproduces the hero portrait's pointer-follow 3D tilt: `wrapRef` listens for
  * pointer position, `frameRef` receives the rotation transform.
  */
 export function usePortraitTilt() {
-  const wrapRef = useRef(null);
-  const frameRef = useRef(null);
-  const rectRef = useRef(null);
-  const posRef = useRef(null);
-  const rafRef = useRef(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const posRef = useRef<{ px: number; py: number } | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   const tick = () => {
     rafRef.current = null;
@@ -23,7 +23,7 @@ export function usePortraitTilt() {
     if (wrapRef.current) rectRef.current = wrapRef.current.getBoundingClientRect();
   };
 
-  const onMouseMove = (e) => {
+  const onMouseMove = (e: MouseEvent) => {
     if (!wrapRef.current) return;
     if (!rectRef.current) rectRef.current = wrapRef.current.getBoundingClientRect();
     const rect = rectRef.current;

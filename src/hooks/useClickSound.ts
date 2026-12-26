@@ -6,13 +6,17 @@ import { prefersReducedMotion } from "./mediaFlags";
  * matching the original site's UI feedback sound on buttons/links.
  */
 export function useClickSound() {
-  const audioCtxRef = useRef(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
 
   return useCallback(() => {
     if (prefersReducedMotion) return;
     try {
-      audioCtxRef.current =
-        audioCtxRef.current || new (window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)();
+      if (!audioCtxRef.current) {
+        const { webkitAudioContext } = window as Window & { webkitAudioContext?: typeof AudioContext };
+        const AudioContextClass = window.AudioContext || webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtxRef.current = new AudioContextClass();
+      }
       const ctx = audioCtxRef.current;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();

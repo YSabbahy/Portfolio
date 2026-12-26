@@ -7,16 +7,16 @@ export default function Preloader() {
   const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
-    let hideTimer;
-    let removeTimer;
+    let hideTimer: number | undefined;
+    let removeTimer: number | undefined;
     const hide = () => {
       setHidden(true);
-      removeTimer = setTimeout(() => setRemoved(true), 200);
+      removeTimer = window.setTimeout(() => setRemoved(true), 200);
     };
     if (prefersReducedMotion) {
       hide();
     } else {
-      hideTimer = setTimeout(hide, 260);
+      hideTimer = window.setTimeout(hide, 260);
     }
     return () => {
       clearTimeout(hideTimer);

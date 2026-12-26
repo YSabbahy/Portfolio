@@ -1,25 +1,37 @@
-import { useEffect } from 'react';
+import { useEffect, type RefObject } from 'react';
 import { prefersReducedMotion } from './mediaFlags';
 
 const FRAME_INTERVAL = 25;
 const LINE_ALPHA_BUCKETS = 8;
+// Phones redraw less often; each step is scaled so the drift speed is unchanged.
+const SMALL_SCREEN_FRAME_INTERVAL = 50;
+const SMALL_SCREEN = 768;
+// The first frame is drawn at once; movement starts after the page has settled.
+const SMALL_SCREEN_START_DELAY = 1500;
+
+type Particle = { x: number; y: number; vx: number; vy: number; depth: number };
+
+const isSmall = () => window.innerWidth < SMALL_SCREEN;
 
 /**
  * Drives the animated particle-field canvas behind the hero section,
  * including accent-color theming, pointer repulsion, and connecting lines
  * between nearby particles. Ported 1:1 from the original vanilla script.
  */
-export function useHeroParticles(canvasRef) {
+export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>) {
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
-    let particles = [];
-    const lineBucketPaths = new Array(LINE_ALPHA_BUCKETS).fill(null);
-    let rafId = null;
+    let particles: Particle[] = [];
+    const lineBucketPaths: (Path2D | null)[] = new Array(LINE_ALPHA_BUCKETS).fill(null);
+    let rafId: number | null = null;
+    let redrawId: number | null = null;
     let docHeight = 0;
-    const mouse = { x: null, y: null };
+    let seededWidth = 0;
+    let seededHeight = 0;
+    const mouse: { x: number | null; y: number | null } = { x: null, y: null };
     let accentRGB = '239, 68, 68';
     let alphas = { dot: 0.55, line: 0.3 };
 
@@ -38,6 +50,12 @@ export function useHeroParticles(canvasRef) {
       canvas.height = window.innerHeight;
       canvas.style.height = `${window.innerHeight}px`;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+      // A phone's address bar showing/hiding fires `resize`; keep the same
+      // particles then, so a still field doesn't jump around.
+      if (seededWidth === window.innerWidth && seededHeight === docHeight) return;
+      seededWidth = window.innerWidth;
+      seededHeight = docHeight;
 
       const isMobile = window.innerWidth < 768;
       const divisor = prefersReducedMotion ? 16000 : isMobile ? 26000 : 11000;
@@ -58,11 +76,17 @@ export function useHeroParticles(canvasRef) {
 
     const refreshDocHeight = () => {
       const nextHeight = document.documentElement.scrollHeight;
-      if (nextHeight > docHeight) sizeCanvas();
+      if (nextHeight > docHeight) {
+        sizeCanvas();
+        requestRedraw();
+      }
     };
 
     refreshThemeCache();
-    const themeObserver = new MutationObserver(refreshThemeCache);
+    const themeObserver = new MutationObserver(() => {
+      refreshThemeCache();
+      requestRedraw();
+    });
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme', 'data-mode'],
@@ -70,23 +94,17 @@ export function useHeroParticles(canvasRef) {
 
     let lastFrame = 0;
 
-    const step = now => {
-      if (now - lastFrame < FRAME_INTERVAL) {
-        if (!prefersReducedMotion && !document.hidden) rafId = requestAnimationFrame(step);
-        return;
-      }
-      lastFrame = now;
-
+    const draw = (move: number) => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       particles.forEach(p => {
-        if (prefersReducedMotion) return;
-        p.x += p.vx;
-        p.y += p.vy;
+        if (!move) return;
+        p.x += p.vx * move;
+        p.y += p.vy * move;
         if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
         if (p.y < 0 || p.y > docHeight) p.vy *= -1;
-        if (mouse.x !== null) {
+        if (mouse.x !== null && mouse.y !== null) {
           const dx = p.x - mouse.x;
           const dy = p.y - scrollTop - mouse.y;
           const dist = Math.hypot(dx, dy) || 1;
@@ -150,25 +168,45 @@ export function useHeroParticles(canvasRef) {
         ctx.arc(p.x, p.y - scrollTop, 1.5 * p.depth, 0, 2 * Math.PI);
         ctx.fill();
       });
+    };
 
-      if (!prefersReducedMotion && !document.hidden) rafId = requestAnimationFrame(step);
+    const requestRedraw = () => {
+      if (redrawId !== null || rafId !== null) return;
+      redrawId = requestAnimationFrame(() => {
+        redrawId = null;
+        draw(0);
+      });
+    };
+
+    const step = (now: number) => {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
+      const small = isSmall();
+      if (now - lastFrame >= (small ? SMALL_SCREEN_FRAME_INTERVAL : FRAME_INTERVAL)) {
+        lastFrame = now;
+        draw(small ? 1.5 : 1);
+      }
+      rafId = requestAnimationFrame(step);
     };
 
     const start = () => {
-      if (!rafId || prefersReducedMotion) step(performance.now());
+      if (prefersReducedMotion) requestRedraw();
+      else if (rafId === null) rafId = requestAnimationFrame(step);
     };
     const stop = () => {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (redrawId !== null) cancelAnimationFrame(redrawId);
+      rafId = null;
+      redrawId = null;
     };
 
-    const onPointerMove = e => {
+    const onPointerMove = (e: PointerEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     };
-    const onMouseOut = e => {
+    const onMouseOut = (e: MouseEvent) => {
       if (!e.relatedTarget) {
         mouse.x = null;
         mouse.y = null;
@@ -180,13 +218,23 @@ export function useHeroParticles(canvasRef) {
 
     sizeCanvas();
     canvas.classList.add('is-active');
-    start();
+    let startTimer: number | undefined;
+    if (isSmall()) {
+      requestRedraw();
+      startTimer = window.setTimeout(start, SMALL_SCREEN_START_DELAY);
+    } else {
+      start();
+    }
 
-    let resizeTimer = null;
+    let resizeTimer: number | undefined;
     const onResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(sizeCanvas, 150);
+      resizeTimer = window.setTimeout(() => {
+        sizeCanvas();
+        start();
+      }, 150);
     };
+    window.addEventListener('scroll', requestRedraw, { passive: true });
     window.addEventListener('resize', onResize);
     window.addEventListener('load', refreshDocHeight);
 
@@ -209,9 +257,11 @@ export function useHeroParticles(canvasRef) {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('mouseout', onMouseOut);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', requestRedraw);
       window.removeEventListener('load', refreshDocHeight);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       clearTimeout(resizeTimer);
+      clearTimeout(startTimer);
     };
   }, [canvasRef]);
 }

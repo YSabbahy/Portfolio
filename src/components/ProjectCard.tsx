@@ -1,9 +1,11 @@
+import type { MouseEvent } from "react";
 import { Link } from "react-router-dom";
+import type { Project } from "../data/projects";
 import { useCardTilt } from "../hooks/useCardTilt";
 import { useClickSound } from "../hooks/useClickSound";
 import { useViewTransitionNav } from "../hooks/useViewTransitionNav";
 
-export default function ProjectCard({ project, featured = false }) {
+export default function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const { ref: tiltRef, onMouseEnter, onMouseMove, onMouseLeave } = useCardTilt();
   const playClick = useClickSound();
   const navigateWithTransition = useViewTransitionNav();
@@ -11,7 +13,7 @@ export default function ProjectCard({ project, featured = false }) {
 
   // Only intercept a plain left-click. Modifier/middle clicks should still
   // open in a new tab etc. exactly like a normal <a>.
-  const handleCaseStudyClick = (event) => {
+  const handleCaseStudyClick = (event: MouseEvent<HTMLAnchorElement>) => {
     playClick();
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
@@ -40,8 +42,10 @@ export default function ProjectCard({ project, featured = false }) {
               alt={project.imageAlt}
               decoding="async"
               height={project.height}
-              loading={featured ? "eager" : "lazy"}
+              loading="lazy"
+              sizes={featured ? "(min-width: 768px) 700px, 90vw" : "(min-width: 768px) 420px, 90vw"}
               src={project.image}
+              srcSet={project.imageSrcSet}
               width={project.width}
             />
           ) : (

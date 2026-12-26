@@ -1,12 +1,29 @@
 const BASE = import.meta.env.BASE_URL;
 
-export const PROJECTS = [
+export type Project = {
+  id: string;
+  name: string;
+  liveUrl: string;
+  codeUrl: string;
+  image?: string;
+  imageSrcSet?: string;
+  imageAlt: string;
+  width: number;
+  height: number;
+  description: string;
+  tags: string[];
+  placeholderClass?: string;
+  placeholderGlyph?: string;
+};
+
+export const PROJECTS: Project[] = [
   {
     id: "racecore",
     name: "RaceCore",
     liveUrl: "https://ysabbahy.github.io/Racecore/",
     codeUrl: "https://github.com/YSabbahy/Racecore",
     image: `${BASE}images/racecore-thumb.webp`,
+    imageSrcSet: `${BASE}images/racecore-thumb-720.webp 720w, ${BASE}images/racecore-thumb.webp 1365w`,
     imageAlt: "RaceCore — superbikes and racing gear e-commerce storefront",
     width: 1365,
     height: 627,
@@ -20,6 +37,7 @@ export const PROJECTS = [
     liveUrl: "https://ysabbahy.github.io/Kemet_Protocol/",
     codeUrl: "https://github.com/YSabbahy/Kemet_Protocol",
     image: `${BASE}images/kemet-thumb.webp`,
+    imageSrcSet: `${BASE}images/kemet-thumb-720.webp 720w, ${BASE}images/kemet-thumb.webp 1365w`,
     imageAlt: "Kemet Protocol — interactive ancient Egypt data archive",
     width: 1365,
     height: 627,
@@ -33,9 +51,10 @@ export const PROJECTS = [
     liveUrl: "https://ysabbahy.github.io/Essence-project/",
     codeUrl: "https://github.com/YSabbahy/Essence-project",
     image: `${BASE}images/essence-thumb-v3.webp`,
+    imageSrcSet: `${BASE}images/essence-thumb-v3-720.webp 720w, ${BASE}images/essence-thumb-v3.webp 1365w`,
     imageAlt: "Essence — luxury fragrance e-commerce site",
-    width: 1400,
-    height: 819,
+    width: 1365,
+    height: 627,
     description:
       "A full luxury fragrance storefront — product catalog, dark mode, cart, checkout flow and auth pages, built as a cohesive multi-page e-commerce experience.",
     tags: ["React", "TypeScript", "Vite", "E-commerce"],
@@ -46,6 +65,7 @@ export const PROJECTS = [
     liveUrl: "https://ysabbahy.github.io/OrbitaX/",
     codeUrl: "https://github.com/YSabbahy/OrbitaX",
     image: `${BASE}images/orbitax-thumb.webp`,
+    imageSrcSet: `${BASE}images/orbitax-thumb-720.webp 720w, ${BASE}images/orbitax-thumb.webp 1365w`,
     imageAlt: "OrbitaX — sci-fi space-tourism landing page",
     width: 1365,
     height: 626,

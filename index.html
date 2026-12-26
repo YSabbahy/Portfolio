@@ -76,7 +76,14 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="image" href="%BASE_URL%images/profile-cutout.webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="%BASE_URL%images/profile-cutout.webp"
+      imagesrcset="%BASE_URL%images/profile-cutout-640.webp 640w, %BASE_URL%images/profile-cutout.webp 900w"
+      imagesizes="(min-width: 1024px) 448px, min(calc(100vw - 48px), 448px)"
+      fetchpriority="high"
+    />
     <link
       rel="preload"
       as="style"

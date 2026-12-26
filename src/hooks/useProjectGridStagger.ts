@@ -19,7 +19,7 @@ import { useEffect, useRef } from "react";
  *    so cards appear immediately with a short fade instead of replaying the
  *    multi-second deck animation on every click.
  */
-export function useProjectGridStagger(resetKey) {
+export function useProjectGridStagger(resetKey: string) {
   const gridRef = useRef<HTMLDivElement>(null);
   const hasPlayedRef = useRef(false);
 

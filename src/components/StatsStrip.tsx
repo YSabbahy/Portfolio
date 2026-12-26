@@ -5,13 +5,13 @@ import { PROJECTS } from "../data/projects";
 import { ALL_SKILLS } from "../data/skills";
 
 export default function StatsStrip() {
-  const sectionRef = useRef(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const { ref: revealRef, isVisible } = useReveal();
   const projectsCount = useCountUp(PROJECTS.length, sectionRef);
   const yearCount = useCountUp(3, sectionRef);
   const skillsCount = useCountUp(ALL_SKILLS.length, sectionRef);
 
-  const setRefs = (node) => {
+  const setRefs = (node: HTMLElement | null) => {
     sectionRef.current = node;
     revealRef.current = node;
   };

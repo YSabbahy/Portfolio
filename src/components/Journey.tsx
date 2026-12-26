@@ -4,7 +4,7 @@ import { JOURNEY } from "../data/journey";
 
 // Fills the timeline line as the page scrolls, and lights each dot it reaches.
 function useLineFill() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -15,8 +15,8 @@ function useLineFill() {
       const { top, height } = track.getBoundingClientRect();
       // The tip of the line follows a point 70% down the screen.
       const filled = Math.max(0, Math.min(height, window.innerHeight * 0.7 - top));
-      track.style.setProperty("--fill", height ? filled / height : 0);
-      track.querySelectorAll(".journey-item").forEach((item) => {
+      track.style.setProperty("--fill", String(height ? filled / height : 0));
+      track.querySelectorAll<HTMLElement>(".journey-item").forEach((item) => {
         item.classList.toggle("is-passed", filled > 0 && filled >= item.offsetTop + 8);
       });
     };

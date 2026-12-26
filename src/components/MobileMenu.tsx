@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { NAV_LINKS } from "../data/nav";
 
-export default function MobileMenu({ open, onClose }) {
+export default function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
 

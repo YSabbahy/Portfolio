@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
  * class once the element scrolls into view (or immediately if
  * IntersectionObserver isn't supported).
  */
-export function useReveal() {
-  const ref = useRef(null);
+export function useReveal<T extends HTMLElement = HTMLElement>() {
+  const ref = useRef<T>(null);
   const [isVisible, setIsVisible] = useState(
     () => typeof window !== "undefined" && !("IntersectionObserver" in window)
   );

@@ -4,6 +4,8 @@ import { PROJECTS } from "../data/projects";
 import { useMode } from "../hooks/useMode";
 import { useClickSound } from "../hooks/useClickSound";
 
+type Command = { id: string; label: string; hint: string; action: () => void };
+
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone/.test(navigator.platform ?? "");
 
 export default function CommandPalette() {
@@ -13,8 +15,8 @@ export default function CommandPalette() {
   const navigate = useNavigate();
   const [mode, setMode] = useMode();
   const playClick = useClickSound();
-  const inputRef = useRef(null);
-  const listRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const goHome = useCallback(
     (hash?: string) => {
@@ -23,7 +25,7 @@ export default function CommandPalette() {
     [navigate]
   );
 
-  const commands = useMemo(
+  const commands = useMemo<Command[]>(
     () => [
       { id: "home", label: "Go Home", hint: "Hero", action: () => goHome() },
       { id: "about", label: "About", hint: "Section", action: () => goHome("#about") },
@@ -92,7 +94,7 @@ export default function CommandPalette() {
   }, []);
 
   const run = useCallback(
-    (cmd) => {
+    (cmd: Command | undefined) => {
       if (!cmd) return;
       playClick();
       cmd.action();
@@ -108,7 +110,7 @@ export default function CommandPalette() {
   }, []);
 
   useEffect(() => {
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       const meta = isMac ? e.metaKey : e.ctrlKey;
       if (meta && e.key?.toLowerCase() === "k") {
         e.preventDefault();

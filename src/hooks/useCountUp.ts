@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { prefersReducedMotion } from "./mediaFlags";
 
 /**
@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "./mediaFlags";
  * once the given section wrapper scrolls into view, matching the original
  * stats-strip count-up behavior.
  */
-export function useCountUp(target, sectionRef) {
+export function useCountUp(target: number, sectionRef: RefObject<HTMLElement | null>) {
   const [value, setValue] = useState(0);
   const hasRun = useRef(false);
 
@@ -22,7 +22,7 @@ export function useCountUp(target, sectionRef) {
         return;
       }
       const start = performance.now();
-      const tick = (now) => {
+      const tick = (now: number) => {
         const progress = Math.min(1, (now - start) / 900);
         const eased = 1 - Math.pow(1 - progress, 3);
         setValue(Math.round(eased * target));

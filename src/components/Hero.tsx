@@ -11,7 +11,7 @@ function useCycleWord() {
 
   useEffect(() => {
     if (prefersReducedMotion) return undefined;
-    let timer;
+    let timer: number;
     let index = 0;
     let length = CYCLE_WORDS[0].length;
     let erasing = true;
@@ -27,19 +27,23 @@ function useCycleWord() {
         erasing = true;
         wait = 1800;
       }
-      timer = setTimeout(tick, wait);
+      timer = window.setTimeout(tick, wait);
     };
 
-    timer = setTimeout(tick, 1800);
+    timer = window.setTimeout(tick, 1800);
     return () => clearTimeout(timer);
   }, []);
 
   return word;
 }
 
+// Its own component: each typed character re-renders only this line.
+function CycleWord() {
+  return <>{useCycleWord()}</>;
+}
+
 export default function Hero() {
   const { wrapRef, frameRef, onMouseEnter, onMouseMove, onMouseLeave } = usePortraitTilt();
-  const word = useCycleWord();
 
   return (
     <section
@@ -58,7 +62,7 @@ export default function Hero() {
             </span>
             <span style={{ fontSize: "0.72em", whiteSpace: "nowrap" }} className="headline-row text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">
               <span aria-hidden="true">
-                Front-end {word}
+                Front-end <CycleWord />
                 <span className="type-caret" />
               </span>
               <span className="sr-only">Front-end Developer</span>
@@ -106,7 +110,7 @@ export default function Hero() {
                   loading="eager"
                   src={`${import.meta.env.BASE_URL}images/profile-cutout.webp`}
                   srcSet={`${import.meta.env.BASE_URL}images/profile-cutout-640.webp 640w, ${import.meta.env.BASE_URL}images/profile-cutout.webp 900w`}
-                  sizes="(min-width: 1024px) 448px, 90vw"
+                  sizes="(min-width: 1024px) 448px, min(calc(100vw - 48px), 448px)"
                   width="900"
                 />
               </div>

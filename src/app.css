@@ -254,12 +254,14 @@ html[data-theme=blue]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www
 /* Hero name: the text stays still, a gradient moves inside it */
 .name-gradient{
   display:inline-block;
-  background-image:linear-gradient(90deg,var(--text),var(--red),#fda4af,var(--red),var(--text));
+  background-image:linear-gradient(90deg,var(--text),var(--red),var(--name-highlight,#fda4af),var(--red),var(--text));
   background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;
   color:transparent;-webkit-text-fill-color:transparent;
   animation:nameFlow 5s linear infinite;
 }
+html[data-theme=green]{--name-highlight:#86efac}
+html[data-theme=blue]{--name-highlight:#93c5fd}
 @keyframes nameFlow{from{background-position:0% 50%}to{background-position:-200% 50%}}
 .type-caret{display:inline-block;width:3px;height:.85em;margin-inline-start:4px;vertical-align:-.08em;background:var(--red);animation:caretBlink 1s steps(1) infinite}
 @keyframes caretBlink{50%{opacity:0}}
@@ -308,3 +310,19 @@ html[data-theme=blue]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www
 @media (prefers-reduced-motion: no-preference) {
   .project-grid .project-card.is-in { animation-duration: .7s; animation-delay: calc(var(--card-delay, 0ms) * .3); }
 }
+
+/* `html` paints the page colour. A background on `body` would cover the glow,
+   dot-grid and WebGL layers, which sit at negative z-index. */
+body { background: transparent; }
+/* Phones: the glow shows but stays put (its drift is barely visible there, and
+   animating a 100px blur is costly). The particles keep moving. */
+@media (max-width: 767px) {
+  .red-circle-1, .red-circle-2 { animation: none; }
+}
+
+/* The WebGL field is built for a dark page; on light it reads as a grey smudge. */
+html[data-mode=light] .shader-field { display: none; }
+/* Text on solid red buttons stays white in light mode. */
+html[data-mode=light] .bg-red-600.text-white { color: #fff; }
+/* The pale highlight in the name disappears on a light page. */
+html[data-mode=light] { --name-highlight: var(--color-red-600); }

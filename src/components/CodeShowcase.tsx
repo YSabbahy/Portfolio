@@ -48,7 +48,7 @@ export default function CodeShowcase() {
   const [copied, setCopied] = useState(false);
   const snippet = SNIPPETS[active];
 
-  const selectTab = (index) => {
+  const selectTab = (index: number) => {
     setActive(index);
     setCopied(false);
   };

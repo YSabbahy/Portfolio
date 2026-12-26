@@ -2,9 +2,9 @@ import { useRef } from "react";
 import { useCursorEffects } from "../hooks/useCursorEffects";
 
 export default function CursorDot() {
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
-  const labelRef = useRef(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
   useCursorEffects({ dotRef, ringRef, labelRef });
 

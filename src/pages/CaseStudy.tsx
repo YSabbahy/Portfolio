@@ -7,7 +7,7 @@ import Reveal from "../components/Reveal";
 export default function CaseStudy() {
   const { id } = useParams();
   const project = PROJECTS.find((p) => p.id === id);
-  const study = CASE_STUDIES[id];
+  const study = id ? CASE_STUDIES[id] : undefined;
 
   useEffect(() => {
     document.title = project
@@ -100,13 +100,15 @@ export default function CaseStudy() {
           {project.image ? (
             <img
               src={project.image}
+              srcSet={project.imageSrcSet}
+              sizes="(min-width: 1024px) 900px, 90vw"
               alt={project.imageAlt}
               width={project.width}
               height={project.height}
             />
           ) : (
-            <div className={`project-media-glyph-wrap ${(project as { placeholderClass?: string }).placeholderClass ?? ""}`}>
-              <span className="project-media-glyph">{(project as { placeholderGlyph?: string }).placeholderGlyph ?? "◆"}</span>
+            <div className={`project-media-glyph-wrap ${project.placeholderClass ?? ""}`}>
+              <span className="project-media-glyph">{project.placeholderGlyph ?? "◆"}</span>
             </div>
           )}
         </div>

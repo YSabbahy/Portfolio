@@ -4,8 +4,8 @@ import { useShaderField } from "../hooks/useShaderField";
 
 /** Static/ambient decorative background layers used across the whole page. */
 export default function BackgroundFX() {
-  const canvasRef = useRef(null);
-  const shaderRef = useRef(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const shaderRef = useRef<HTMLCanvasElement>(null);
   useHeroParticles(canvasRef);
 
   // Only spend a WebGL context on devices that can comfortably afford it:
@@ -20,7 +20,8 @@ export default function BackgroundFX() {
     );
   });
 
-  useShaderField(enableShader ? shaderRef : { current: null });
+  // When disabled, no canvas is rendered, the ref stays null and the hook exits.
+  useShaderField(shaderRef);
 
   return (
     <>

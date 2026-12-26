@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type MouseEvent } from "react";
 import { prefersReducedMotion, supportsFineCursor } from "./mediaFlags";
 
 /**
@@ -7,10 +7,10 @@ import { prefersReducedMotion, supportsFineCursor } from "./mediaFlags";
  * spotlight glow and a subtle 3D rotation.
  */
 export function useCardTilt() {
-  const elRef = useRef(null);
-  const rectRef = useRef(null);
-  const posRef = useRef(null);
-  const rafRef = useRef(null);
+  const elRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const posRef = useRef<{ x: number; y: number } | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   if (!supportsFineCursor || prefersReducedMotion) {
     return { ref: elRef };
@@ -33,7 +33,7 @@ export function useCardTilt() {
     if (elRef.current) rectRef.current = elRef.current.getBoundingClientRect();
   };
 
-  const onMouseMove = (e) => {
+  const onMouseMove = (e: MouseEvent) => {
     if (!elRef.current) return;
     if (!rectRef.current) rectRef.current = elRef.current.getBoundingClientRect();
     const rect = rectRef.current;

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
 import { prefersReducedMotion } from "./mediaFlags";
 
 const VERT = `
@@ -37,8 +37,19 @@ void main() {
 }
 `;
 
-function compile(gl, type, source) {
+type RGB = [number, number, number];
+
+// `--red` holds the current accent as #rrggbb (green and blue themes override it).
+function readAccent(): RGB {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue("--red").trim();
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+  if (!match) return [1, 0.18, 0.18];
+  return [parseInt(match[1], 16) / 255, parseInt(match[2], 16) / 255, parseInt(match[3], 16) / 255];
+}
+
+function compile(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
+  if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
@@ -55,10 +66,10 @@ function compile(gl, type, source) {
  * caller. This is decorative background chrome, never required for the
  * site to function.
  */
-export function useShaderField(canvasRef, { color = [1, 0.18, 0.18] } = {}) {
+export function useShaderField(canvasRef: RefObject<HTMLCanvasElement | null>) {
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || prefersReducedMotion) return undefined;
+    if (!canvas || prefersReducedMotion || window.matchMedia("(max-width: 768px)").matches) return undefined;
 
     const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false });
     if (!gl) return undefined;
@@ -68,6 +79,7 @@ export function useShaderField(canvasRef, { color = [1, 0.18, 0.18] } = {}) {
     if (!vs || !fs) return undefined;
 
     const program = gl.createProgram();
+    if (!program) return undefined;
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
@@ -90,9 +102,15 @@ export function useShaderField(canvasRef, { color = [1, 0.18, 0.18] } = {}) {
     const uMouse = gl.getUniformLocation(program, "uMouse");
     const uColor = gl.getUniformLocation(program, "uColor");
 
+    let color = readAccent();
+    const themeObserver = new MutationObserver(() => {
+      color = readAccent();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     let mouse = [0.5, 0.5];
     let frame = 0;
-    let raf;
+    let raf: number | null = null;
     let destroyed = false;
 
     const resize = () => {
@@ -106,7 +124,7 @@ export function useShaderField(canvasRef, { color = [1, 0.18, 0.18] } = {}) {
       }
     };
 
-    const onMove = (e) => {
+    const onMove = (e: globalThis.MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
       mouse = [(e.clientX - rect.left) / rect.width, 1 - (e.clientY - rect.top) / rect.height];
     };
@@ -147,11 +165,12 @@ export function useShaderField(canvasRef, { color = [1, 0.18, 0.18] } = {}) {
 
     return () => {
       destroyed = true;
+      themeObserver.disconnect();
       if (raf !== null) cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [canvasRef, color]);
+  }, [canvasRef]);
 }

@@ -10,7 +10,7 @@ const randomGlyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
 // Non-letter characters (spaces, hyphens, punctuation) are left alone so the
 // word shape stays readable while it's still "encoded".
-const scramble = (text) =>
+const scramble = (text: string) =>
   text
     .split("")
     .map((ch) => (/[a-zA-Z]/.test(ch) ? randomGlyph() : ch))
@@ -21,7 +21,7 @@ const scramble = (text) =>
  * at a time, left to right, a single time per mount. Skips straight to the
  * final text when the visitor prefers reduced motion.
  */
-export function useHieroglyphDecode(text, { delay = 0, speed = 45 } = {}) {
+export function useHieroglyphDecode(text: string, { delay = 0, speed = 45 } = {}) {
   const [display, setDisplay] = useState(() => (prefersReducedMotion ? text : scramble(text)));
   const [done, setDone] = useState(prefersReducedMotion);
   const textRef = useRef(text);
@@ -30,7 +30,7 @@ export function useHieroglyphDecode(text, { delay = 0, speed = 45 } = {}) {
   useEffect(() => {
     if (prefersReducedMotion) return undefined;
 
-    const timers = [];
+    const timers: number[] = [];
     let revealed = 0;
 
     const tick = () => {
@@ -40,13 +40,13 @@ export function useHieroglyphDecode(text, { delay = 0, speed = 45 } = {}) {
         letters.map((ch, i) => (i < revealed || !/[a-zA-Z]/.test(ch) ? ch : randomGlyph())).join("")
       );
       if (revealed < letters.length) {
-        timers.push(setTimeout(tick, speed));
+        timers.push(window.setTimeout(tick, speed));
       } else {
         setDone(true);
       }
     };
 
-    timers.push(setTimeout(tick, delay));
+    timers.push(window.setTimeout(tick, delay));
     return () => timers.forEach(clearTimeout);
     // Only ever run once per mount — this is a load-time moment, not something
     // that should re-trigger if `text` changes identity.

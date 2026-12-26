@@ -15,7 +15,7 @@ import Contact from "../components/Contact";
 // never blocks the hero/LCP paint on first load.
 const CodeShowcase = lazy(() => import("../components/CodeShowcase"));
 
-function findAnchorTarget(hash) {
+function findAnchorTarget(hash: string) {
   try {
     return document.getElementById(decodeURIComponent(hash.slice(1)));
   } catch {

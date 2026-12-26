@@ -3,7 +3,19 @@
 // Nothing here should ever claim a client, a user base, real payments, or a
 // business result — these are personal/demo builds, and are described as such.
 
-export const CASE_STUDIES = {
+export type CaseStudyData = {
+  overview: string;
+  type: string;
+  technologies: string[];
+  experience: string[];
+  designDirection: string;
+  keyFeatures: string[];
+  technicalImplementation: string;
+  challenges: string;
+  result: string;
+};
+
+export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
   "kemet-protocol": {
     overview:
       'Kemet Protocol reframes ancient-Egyptian history as a sci-fi "data archive" — a terminal-style interface you explore instead of a page you scroll past. The Sphinx, the pyramids and the Rosetta Stone are each presented as a decoded file, with an in-page AI chat, ambient sound and animated stats woven through the experience.',
@@ -84,9 +96,9 @@ export const CASE_STUDIES = {
       "Auth pages (frontend only)",
     ],
     technicalImplementation:
-      "The home page is built with React, TypeScript and Vite; the other pages are still static HTML. The repository includes a .NET API for products, orders and accounts, which is not hosted, so the live demo shows a built-in product list. There is no payment processing.",
+      "The whole site is built with React, TypeScript and Vite. The repository includes a .NET API for products, orders and accounts, which is not hosted, so the live demo shows a built-in product list. There is no payment processing.",
     challenges:
-      "Moving the home page from plain JavaScript to typed React components while the remaining static pages keep working alongside it.",
+      "Moving a multi-page plain JavaScript site to typed React components with client-side routing.",
     result:
       "A complete, browsable luxury e-commerce front end — every core page in the shopping flow exists and is styled, not just the homepage.",
   },

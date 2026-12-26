@@ -1,4 +1,4 @@
-import { Component } from "react";
+import { Component, type ErrorInfo, type ReactNode } from "react";
 
 /**
  * Catches render-time errors anywhere below it in the tree and shows a
@@ -6,8 +6,8 @@ import { Component } from "react";
  * inside event handlers or async code are NOT caught by React error
  * boundaries by design — only errors thrown during rendering are.
  */
-export default class ErrorBoundary extends Component<{ children?: React.ReactNode }, { hasError: boolean }> {
-  constructor(props) {
+export default class ErrorBoundary extends Component<{ children?: ReactNode }, { hasError: boolean }> {
+  constructor(props: { children?: ReactNode }) {
     super(props);
     this.state = { hasError: false };
   }
@@ -16,7 +16,7 @@ export default class ErrorBoundary extends Component<{ children?: React.ReactNod
     return { hasError: true };
   }
 
-  componentDidCatch(error, info) {
+  componentDidCatch(error: Error, info: ErrorInfo) {
     // Swap for real error-reporting (Sentry, LogRocket, etc.) in production.
     console.error("Uncaught render error:", error, info?.componentStack);
   }
