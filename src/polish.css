@@ -1,43 +1,132 @@
 /* 1. readability */
-:root:not([data-mode=light]){--muted:#aeb0ba;--text-dim:#bcc2cc;--text-tags:#d4d4dc}
-.about-fact-label,.contact-link-label,.stat-label{font-size:.74rem}
-.project-tags span,.project-links a{font-size:.78rem}
-.project-body p{font-size:.95rem}
+:root:not([data-mode='light']) {
+  --muted: #aeb0ba;
+  --text-dim: #bcc2cc;
+  --text-tags: #d4d4dc;
+}
+.about-fact-label,
+.contact-link-label,
+.stat-label {
+  font-size: 0.74rem;
+}
+.project-tags span,
+.project-links a {
+  font-size: 0.78rem;
+}
+.project-body p {
+  font-size: 0.95rem;
+}
 /* 3. cursor glow on buttons and cards */
-.cursor-ring.is-hover,.cursor-ring.is-view,.cursor-ring.is-link,.cursor-ring.is-button{box-shadow:0 0 22px rgba(var(--red-rgb),.55)}
+.cursor-ring.is-hover,
+.cursor-ring.is-view,
+.cursor-ring.is-link,
+.cursor-ring.is-button {
+  box-shadow: 0 0 22px rgba(var(--red-rgb), 0.55);
+}
 /* 4. bigger, brighter project images */
-.project-media{height:260px}
-.project-card--featured .project-media{height:460px}
-@media (hover:hover) and (pointer:fine){.project-media img{filter:grayscale(.15) brightness(1.06)}}
-@media (max-width:900px){.project-card--featured .project-media{height:320px}}
-@media (max-width:640px){.project-media,.project-card--featured .project-media{height:auto}}
+.project-media {
+  height: 260px;
+}
+.project-card--featured .project-media {
+  height: 460px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-media img {
+    filter: grayscale(0.15) brightness(1.06);
+  }
+}
+@media (max-width: 900px) {
+  .project-card--featured .project-media {
+    height: 320px;
+  }
+}
+@media (max-width: 640px) {
+  .project-media,
+  .project-card--featured .project-media {
+    height: auto;
+  }
+}
 /* 5. faster card entrance */
-@media (prefers-reduced-motion:no-preference){.project-grid .project-card.is-in{animation-duration:1.5s}}
+@media (prefers-reduced-motion: no-preference) {
+  .project-grid .project-card.is-in {
+    animation-duration: 1.5s;
+  }
+}
 /* 8. tighter spacing, calmer eyebrows, one motion speed */
-.section-block{padding-top:5rem!important;padding-bottom:5rem!important}
-.section-eyebrow{color:#ee7373}
-.reveal{transition-duration:.6s}
+.section-block {
+  padding-top: 5rem !important;
+  padding-bottom: 5rem !important;
+}
+.section-eyebrow {
+  color: #ee7373;
+}
+.reveal {
+  transition-duration: 0.6s;
+}
 /* 9. intro pyramid */
-.intro{position:fixed;inset:0;z-index:6000;background:var(--bg);animation:introOut .8s ease 3.6s forwards}
-.intro canvas{width:100%;height:100%}
-.intro-skip{position:absolute;bottom:24px;right:24px;color:var(--muted);font-size:.85rem;padding:8px 14px}
-@keyframes introOut{to{opacity:0;pointer-events:none}}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  background: var(--bg);
+  animation: introOut 0.8s ease 3.6s forwards;
+}
+.intro canvas {
+  width: 100%;
+  height: 100%;
+}
+.intro-skip {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 8px 14px;
+}
+@keyframes introOut {
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
 /* plain white name, full-strength navbar beam */
-.name-gradient{background:none!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important}
-.floating-nav::before{opacity:1!important}
-.intro{z-index:2147483000!important}
-.cursor-dot,.cursor-ring{z-index:2147483001!important}
+.name-gradient {
+  background: none !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+.floating-nav::before {
+  opacity: 1 !important;
+}
+.intro {
+  z-index: 2147483000 !important;
+}
+.cursor-dot,
+.cursor-ring {
+  z-index: 2147483001 !important;
+}
 
 /* Contact starts with a full-width panel, so lift its "08" clear of it */
-#contact.section-block::before{top:-.45em}
+#contact.section-block::before {
+  top: -0.45em;
+}
 
 /* Keep the floating "Ask me" button off the footer text */
-footer.footer-block{padding-bottom:6rem}
+footer.footer-block {
+  padding-bottom: 6rem;
+}
 
 /* No colour glow trailing the pointer on project cards */
-.project-card::before{display:none}
+.project-card::before {
+  display: none;
+}
 /* Project images stay washed out until hovered or focused */
-@media (hover:hover) and (pointer:fine){
-  .project-card .project-media img{filter:grayscale(1) brightness(.65) contrast(.95)!important}
-  .project-card:hover .project-media img,.project-card:focus-within .project-media img{filter:none!important}
+@media (hover: hover) and (pointer: fine) {
+  .project-card .project-media img {
+    filter: grayscale(1) brightness(0.65) contrast(0.95) !important;
+  }
+  .project-card:hover .project-media img,
+  .project-card:focus-within .project-media img {
+    filter: none !important;
+  }
 }
