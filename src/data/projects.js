@@ -38,7 +38,7 @@ export const PROJECTS = [
     height: 819,
     description:
       "A full luxury fragrance storefront — product catalog, dark mode, cart, checkout flow and auth pages, built as a cohesive multi-page e-commerce experience.",
-    tags: ["HTML5", "CSS3", "E-commerce"],
+    tags: ["HTML5", "CSS3", "JavaScript", "E-commerce"],
   },
   {
     id: "orbitax",

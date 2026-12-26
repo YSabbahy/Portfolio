@@ -105,8 +105,8 @@ const QA = [
   },
   {
     cat: "projects",
-    en: ["What is Essence?", "A luxury fragrance store built with HTML and CSS. Front-end only."],
-    ar: ["ايه هو Essence؟", "متجر عطور فاخرة معمول بـ HTML و CSS، front-end بس."],
+    en: ["What is Essence?", "A luxury fragrance store built with HTML, CSS and JavaScript. Front-end only."],
+    ar: ["ايه هو Essence؟", "متجر عطور فاخرة معمول بـ HTML و CSS و JavaScript، front-end بس."],
     actions: [project("essence")],
   },
   {

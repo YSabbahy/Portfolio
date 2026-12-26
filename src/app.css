@@ -264,3 +264,8 @@ html[data-theme=blue]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www
 .type-caret{display:inline-block;width:3px;height:.85em;margin-inline-start:4px;vertical-align:-.08em;background:var(--red);animation:caretBlink 1s steps(1) infinite}
 @keyframes caretBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.name-gradient,.type-caret{animation:none}}
+
+/* Journey line that fills while scrolling */
+.journey-fill{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);box-shadow:0 0 10px var(--red);transform:scaleY(var(--fill,0));transform-origin:top;pointer-events:none}
+.journey-item .journey-dot{z-index:1;transition:background .25s,box-shadow .25s}
+.journey-item.is-passed .journey-dot{background:var(--red);box-shadow:0 0 12px var(--red)}

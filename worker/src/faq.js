@@ -25,8 +25,8 @@ const FAQ = [
       /^(عمل|عنده) (ايه )?مشاريع( ايه)?$/,
       /^(projects|his projects|show projects|show me his work|what has he built)$/,
     ],
-    ar: "عند يوسف صباحي 4 مشاريع شخصية:\n- RaceCore: متجر تجريبي بـ React للسوبر بايكس ومعدات السباق.\n- Kemet Protocol: تجربة تفاعلية عن تاريخ مصر القديمة بـ CSS و JavaScript.\n- Essence: متجر عطور بـ HTML و CSS.\n- OrbitaX: صفحة هبوط لسياحة الفضاء بـ Tailwind CSS.",
-    en: "Youssef has 4 personal projects:\n- RaceCore: a React storefront demo for superbikes and racing gear.\n- Kemet Protocol: an interactive ancient-Egypt experience in CSS and JavaScript.\n- Essence: a fragrance store in HTML and CSS.\n- OrbitaX: a space-tourism landing page in Tailwind CSS.",
+    ar: "عند يوسف صباحي 4 مشاريع شخصية:\n- RaceCore: متجر تجريبي بـ React للسوبر بايكس ومعدات السباق.\n- Kemet Protocol: تجربة تفاعلية عن تاريخ مصر القديمة بـ CSS و JavaScript.\n- Essence: متجر عطور بـ HTML و CSS و JavaScript.\n- OrbitaX: صفحة هبوط لسياحة الفضاء بـ Tailwind CSS.",
+    en: "Youssef has 4 personal projects:\n- RaceCore: a React storefront demo for superbikes and racing gear.\n- Kemet Protocol: an interactive ancient-Egypt experience in CSS and JavaScript.\n- Essence: a fragrance store in HTML, CSS and JavaScript.\n- OrbitaX: a space-tourism landing page in Tailwind CSS.",
     actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
   },
   {
