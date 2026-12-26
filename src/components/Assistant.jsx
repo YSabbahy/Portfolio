@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { ASSISTANT_URL } from "../config/assistant";
 import "./assistant.css";
 
 // The chat panel (and everything it needs) is a separate chunk that only loads
@@ -24,7 +23,6 @@ export default function Assistant() {
 
   // Warm the chunk once the browser is idle so the first open feels instant.
   useEffect(() => {
-    if (!ASSISTANT_URL) return undefined;
     const warm = () => import("./AssistantPanel");
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(warm, { timeout: 6000 });
@@ -33,9 +31,6 @@ export default function Assistant() {
     const t = setTimeout(warm, 4000);
     return () => clearTimeout(t);
   }, []);
-
-  // Feature stays dormant until the Worker URL is configured (see .env.production).
-  if (!ASSISTANT_URL) return null;
 
   return (
     <>
