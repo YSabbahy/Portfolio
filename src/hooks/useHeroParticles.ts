@@ -58,12 +58,12 @@ export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>)
       seededHeight = docHeight;
 
       const isMobile = window.innerWidth < 768;
-      const divisor = prefersReducedMotion ? 16000 : isMobile ? 20000 : 5500;
-      const cap = isMobile ? 210 : 500;
+      const divisor = prefersReducedMotion ? 16000 : isMobile ? 26000 : 11000;
+      const cap = isMobile ? 160 : 260;
       const count = Math.min(cap, Math.floor((window.innerWidth * docHeight) / divisor));
 
       particles = Array.from({ length: count }, () => {
-        const depth = 0.4 + 1.3 * Math.random();
+        const depth = 0.55 + 0.9 * Math.random();
         return {
           x: Math.random() * window.innerWidth,
           y: Math.random() * docHeight,
@@ -94,9 +94,6 @@ export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>)
 
     let lastFrame = 0;
 
-    // Nearer dots shift further with the pointer, which gives the field depth.
-    const shift = { x: 0, y: 0 };
-
     const draw = (move: number) => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -117,18 +114,6 @@ export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>)
             p.y += (dy / dist) * push;
           }
         }
-      });
-
-      if (move) {
-        const tx = mouse.x === null ? 0 : mouse.x / window.innerWidth - 0.5;
-        const ty = mouse.y === null ? 0 : mouse.y / window.innerHeight - 0.5;
-        shift.x += (tx - shift.x) * 0.08;
-        shift.y += (ty - shift.y) * 0.08;
-      }
-      const dark = document.documentElement.dataset.mode !== 'light';
-      const at = (p: Particle) => ({
-        x: p.x - shift.x * 40 * p.depth,
-        y: p.y - scrollTop - shift.y * 40 * p.depth,
       });
 
       const visible = particles
@@ -162,10 +147,8 @@ export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>)
               path = new Path2D();
               lineBuckets[bucket] = path;
             }
-            const from = at(visible[i]);
-            const to = at(visible[j]);
-            path.moveTo(from.x, from.y);
-            path.lineTo(to.x, to.y);
+            path.moveTo(visible[i].x, visible[i].y - scrollTop);
+            path.lineTo(visible[j].x, visible[j].y - scrollTop);
           }
         }
       }
@@ -180,10 +163,9 @@ export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>)
       }
 
       visible.forEach(p => {
-        const { x, y } = at(p);
-        ctx.fillStyle = `rgba(${dark ? '255, 255, 255' : accentRGB}, ${Math.min(1, alphas.dot * p.depth).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${accentRGB}, ${(alphas.dot * p.depth).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(x, y, 1.7 * p.depth, 0, 2 * Math.PI);
+        ctx.arc(p.x, p.y - scrollTop, 1.5 * p.depth, 0, 2 * Math.PI);
         ctx.fill();
       });
     };
@@ -236,7 +218,6 @@ export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>)
 
     sizeCanvas();
     canvas.classList.add('is-active');
-    canvas.style.opacity = '0.85';
     let startTimer: number | undefined;
     if (isSmall()) {
       requestRedraw();

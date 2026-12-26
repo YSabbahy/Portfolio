@@ -13,17 +13,7 @@ export default function BackgroundFX() {
         <div className="red-circle-2" />
       </div>
       <canvas className="hero-particles" id="heroParticles" ref={canvasRef} aria-hidden="true" />
-      <div
-        className="dot-grid"
-        id="dotGrid"
-        style={{
-          // Small, quiet, still dots across the whole page.
-          maskImage: "none",
-          WebkitMaskImage: "none",
-          opacity: 0.55,
-          backgroundSize: "22px 22px",
-        }}
-      />
+      <div className="dot-grid" id="dotGrid" />
       <div className="grain" />
     </>
   );
