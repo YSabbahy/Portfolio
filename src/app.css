@@ -300,3 +300,6 @@ html[data-theme=blue]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www
 @media (min-width: 1024px) {
   .project-card--featured .project-media-link { height: auto; align-self: center; }
 }
+
+/* Darker navbar so text scrolling behind it stays out of the way. */
+.floating-nav { background: var(--nav-glass-strong); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
