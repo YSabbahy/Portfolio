@@ -2,6 +2,7 @@ import { CATEGORIES, QA, type AssistantAction, type Lang, type QaItem } from "..
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PROJECTS } from "../data/projects";
+import { prefersReducedMotion } from "../hooks/mediaFlags";
 import "./assistant-panel.css";
 
 const BASE = import.meta.env.BASE_URL;
@@ -11,6 +12,26 @@ const WHATSAPP = "201015155161";
 // Every question and answer the visitor can see. Edit the text here.
 
 type Message = { role: string; content: string; lang?: Lang; error?: boolean; actions?: AssistantAction[] };
+// Writes an answer word by word, then reports that it has finished.
+function TypedText({ text, index, onStep, onDone }: { text: string; index: number; onStep: () => void; onDone: (i: number) => void }) {
+  const [parts] = useState(() => text.split(/(\s+)/));
+  const [count, setCount] = useState(prefersReducedMotion ? parts.length : 0);
+
+  useEffect(() => {
+    if (count >= parts.length) {
+      onDone(index);
+      return undefined;
+    }
+    // A short "thinking" pause, then about 20 words a second.
+    const timer = window.setTimeout(() => setCount((c) => c + 2), count === 0 ? 350 : 50);
+    return () => clearTimeout(timer);
+  }, [count, parts.length, index, onDone]);
+
+  useEffect(onStep, [count, onStep]);
+
+  return <>{count === 0 ? "…" : parts.slice(0, count).join("")}</>;
+}
+
 type ActionButton = { label: string; run: () => void };
 
 const GREETING = {
@@ -40,6 +61,12 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
   const [lang, setLang] = useState<Lang>("en");
   const [cat, setCat] = useState("about");
   const listRef = useRef<HTMLDivElement>(null);
+
+  const [typed, setTyped] = useState(0); // index of the last fully written message
+  const follow = useCallback(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, []);
 
   // Keep the newest message in view.
   useEffect(() => {
@@ -145,9 +172,15 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
         {messages.map((m, idx) => (
           <div className={`ai-msg ai-${m.role}${m.error ? " is-error" : ""}`} key={idx}>
             <div className="ai-bubble" dir={(m.lang || lang) === "ar" ? "rtl" : "ltr"}>
-              {idx === 0 && lang === "ar" ? GREETING_AR : m.content}
+              {idx === 0 ? (
+                lang === "ar" ? GREETING_AR : m.content
+              ) : m.role === "assistant" && idx > typed ? (
+                <TypedText text={m.content} onStep={follow} index={idx} onDone={setTyped} />
+              ) : (
+                m.content
+              )}
             </div>
-            {m.actions && m.actions.length > 0 && (
+            {m.actions && m.actions.length > 0 && idx <= typed && (
               <div className="ai-actions">
                 {m.actions.map((a, k) => {
                   if (a.name === "draft_contact_message") {

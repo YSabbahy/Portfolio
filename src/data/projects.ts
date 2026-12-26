@@ -42,8 +42,8 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      'A sci-fi terminal interface over real ancient-Egyptian history — decoded "data archive" files on the Sphinx, the pyramids and the Rosetta Stone, with an in-page AI chat, sound and animated stats.',
-    tags: ["CSS3", "JavaScript", "Interactive"],
+      'A sci-fi terminal interface over real ancient-Egyptian history — decoded "data archive" files on the Sphinx, the pyramids and the Rosetta Stone, with a bilingual FAQ assistant and ambient sound.',
+    tags: ["React", "TypeScript", "Interactive"],
   },
   {
     id: "essence",
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      "A demo luxury fragrance storefront — product catalog, wishlist, dark mode, order form and auth pages, with a .NET API in the repo.",
+      "A demo luxury fragrance storefront — catalog with search, sorting and quick view, wishlist, dark mode and order form, with a .NET API (sign-in included) that runs locally.",
     tags: ["React", "TypeScript", "Vite", "E-commerce"],
   },
   {

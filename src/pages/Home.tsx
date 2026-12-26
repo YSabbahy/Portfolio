@@ -6,10 +6,10 @@ import About from "../components/About";
 import Projects from "../components/Projects";
 import Skills from "../components/Skills";
 import Journey from "../components/Journey";
-import Process from "../components/Process";
 import BuildLog from "../components/BuildLog";
 import Contact from "../components/Contact";
 
+import Process from "../components/Process";
 // CodeShowcase pulls in prism-react-renderer just to syntax-highlight a few
 // snippets far below the fold — split it into its own chunk so that weight
 // never blocks the hero/LCP paint on first load.

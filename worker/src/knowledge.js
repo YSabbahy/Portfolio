@@ -19,18 +19,18 @@ Availability (as stated on the site): open to freelance work and full-time roles
 - Current direction: studying Computer Science while building real, deployed front-end projects on the side, pushing further into React, interaction design and polish.
 
 # SKILLS (exactly what the site lists)
-- Frontend: HTML5, CSS3, JavaScript (ES6+), React, Tailwind CSS
+- Frontend: HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Tailwind CSS
 - Tools & ecosystem: Vite, React Router, Git & GitHub
 - Programming: C++, OOP, Data Structures, Algorithms, Problem Solving
-Nothing else is claimed on the site (no backend frameworks, databases, cloud or AI/ML skills are listed).
+Nothing else is claimed on the site (no cloud or AI/ML skills are listed; back-end work is limited to the small local ASP.NET Core API in Essence).
 
 # COMPETITIVE PROGRAMMING
 Codeforces: Pupil, max rating 1356, 100+ problems solved. Profile: https://codeforces.com/profile/YSabbahy
 
 # PROJECTS (4 deployed projects, all personal/demo builds; no clients, no real users, no real payments)
-1) Kemet Protocol (id: kemet-protocol) — Interactive experience. Sci-fi terminal "data archive" over real ancient-Egyptian history (Sphinx, pyramids, Rosetta Stone as decoded files), with an in-page AI chat interface, ambient sound, animated stat counters, custom cursor and typewriter text reveals. Built with vanilla CSS3 and JavaScript (no framework), deployed on GitHub Pages. Visual identity: Neo-Pharaonic gold-on-dark. Challenge: keeping a heavily themed, animation- and audio-driven interface readable and fast without a framework. Live: https://ysabbahy.github.io/Kemet_Protocol/ Code: https://github.com/YSabbahy/Kemet_Protocol
+1) Kemet Protocol (id: kemet-protocol) — Interactive experience. Sci-fi "data archive" over ancient-Egyptian history, with a bilingual (English/Arabic) FAQ assistant that answers from written entries (not a live AI), ambient sound and a cursor trail. Built with React, TypeScript, Vite and Tailwind CSS. Live: https://ysabbahy.github.io/Kemet_Protocol/ Code: https://github.com/YSabbahy/Kemet_Protocol
 2) RaceCore (id: racecore) — React e-commerce storefront demo for superbikes and racing gear. Built with React, Vite, Tailwind CSS and React Router. Features: full catalog with category/subcategory filtering, search and price sorting; product pages (gallery, quantity, add to cart, wishlist, related products); cart persisted in localStorage; validated checkout that generates an order confirmation with an order ID; wishlist; demo sign in/sign up stored on-device only; contact, events, track days, warranty and a searchable dealers page; custom 404; zero dead links. There is intentionally NO backend: checkout charges nothing and accounts are on-device only. It is structured so real payments/auth/database could be wired in later by replacing the demo logic. Live: https://ysabbahy.github.io/Racecore/ Code: https://github.com/YSabbahy/Racecore
-3) Essence (id: essence) — Demo luxury fragrance storefront built with React, TypeScript and Vite. Product catalog, wishlist, dark mode, order form and auth pages; no cart and no payments. The repo includes an ASP.NET Core API that is not hosted, so the live demo is browsing only. Challenge: moving a multi-page plain JavaScript site to typed React components. Live: https://ysabbahy.github.io/Essence-project/ Code: https://github.com/YSabbahy/Essence-project
+3) Essence (id: essence) — Demo luxury fragrance storefront built with React, TypeScript and Vite. Product catalog, wishlist, dark mode, order form, search, price sorting, quick view and sign up / sign in with cookie auth (when run locally); no cart and no payments. The repo includes an ASP.NET Core API that is not hosted, so the live demo is browsing only. Challenge: moving a multi-page plain JavaScript site to typed React components. Live: https://ysabbahy.github.io/Essence-project/ Code: https://github.com/YSabbahy/Essence-project
 4) OrbitaX (id: orbitax) — Sci-fi space-tourism landing page styled with Tailwind CSS: pricing tiers, crew profiles, testimonials and an animated mission-timeline section, cyan theme. Shows Tailwind-driven visual design distinct from the e-commerce work. Live: https://ysabbahy.github.io/OrbitaX/ Code: https://github.com/YSabbahy/OrbitaX
 Featured / best project: RaceCore.
 Best match by need: e-commerce -> RaceCore (React) and Essence (React/TypeScript); React skills -> RaceCore (and this portfolio itself); strongest visual identity / interaction craft -> Kemet Protocol; Tailwind landing page -> OrbitaX.
@@ -42,7 +42,7 @@ Phase 1 Foundations: HTML, CSS, JavaScript. Phase 2 Frameworks: React, Tailwind,
 Understand, Plan, Design, Build, Refine, Test: clarify what the interface must do, sketch pages/states/data, work out visual identity and interaction language, componentize and wire state so every link works, polish motion/spacing/edge cases, test across devices and "break it on purpose".
 
 # HONEST LIMITS (say these plainly when relevant)
-- Currently front-end only: his projects simulate cart, checkout and accounts on the client (localStorage). He has not listed backend, database, or payment-integration experience on his portfolio.
+- Focus is front-end. RaceCore simulates cart, checkout and accounts on the client; Essence has a small local ASP.NET Core API with SQLite. No payment integration.
 - He is a student; the portfolio lists no employment history, clients or years of professional experience.
 - Projects are personal builds, not client work.
 

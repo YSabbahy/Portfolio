@@ -7,8 +7,8 @@ export default function ScrollCue() {
   useEffect(() => {
     const update = () => {
       tickingRef.current = false;
-      // Hide only once the bottom of the page is reached.
-      setHidden(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80);
+      // Hide as soon as the visitor starts scrolling.
+      setHidden(window.scrollY > 80);
     };
     const onScroll = () => {
       if (!tickingRef.current) {

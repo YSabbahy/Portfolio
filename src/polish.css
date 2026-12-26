@@ -120,13 +120,41 @@ footer.footer-block {
 .project-card::before {
   display: none;
 }
-/* Project images stay washed out until hovered or focused */
+/* Project images in full colour */
 @media (hover: hover) and (pointer: fine) {
   .project-card .project-media img {
-    filter: grayscale(1) brightness(0.65) contrast(0.95) !important;
+    filter: none !important;
   }
   .project-card:hover .project-media img,
   .project-card:focus-within .project-media img {
     filter: none !important;
+  }
+}
+
+/* Phones: the whole photo comes first and fits in the first screen */
+@media (max-width: 640px) {
+  #home {
+    padding-top: 6.75rem;
+    padding-bottom: 3rem;
+  }
+  #home > .grid {
+    gap: 1.25rem;
+  }
+  #home > .grid > div:last-child {
+    order: -1;
+  }
+  #portraitWrap {
+    width: min(58vw, 30svh);
+  }
+}
+/* Keep the chips off the face and hair on the smaller photo */
+@media (max-width: 640px) {
+  #portraitWrap .chip-1 {
+    top: 24%;
+    left: -18%;
+  }
+  #portraitWrap .chip-2 {
+    right: -16%;
+    bottom: 8%;
   }
 }

@@ -348,3 +348,5 @@ h2{letter-spacing:-.025em}
 @media (min-width:1024px){.project-featured-row .project-media-link{height:100%}}
 @media (min-width:1024px){.project-featured-row .project-media img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;object-position:left top}}
 @media (min-width:1024px){.project-featured-row .project-media-link{display:flex;flex-direction:column}.project-featured-row .project-media-link .project-media{flex:1;height:auto}}
+
+@media (max-width:767px){.code-line-content{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}

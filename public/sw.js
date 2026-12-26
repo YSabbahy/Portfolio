@@ -7,7 +7,7 @@
 // (the GitHub activity API, Google Fonts) go straight to the network. The
 // previous version cached them cache-first, so the "live" GitHub activity feed
 // kept showing the response from the visitor's first ever visit.
-const CACHE = "portfolio-shell-v3";
+const CACHE = "portfolio-shell-v4";
 const SHELL = ["/Portfolio/", "/Portfolio/index.html", "/Portfolio/offline.html"];
 
 self.addEventListener("install", (event) => {

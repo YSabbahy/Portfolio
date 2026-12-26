@@ -62,20 +62,20 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["What are his skills?", "HTML, CSS, JavaScript, React and Tailwind, with Vite, React Router and Git."],
-    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و React و Tailwind، ومعاهم Vite و React Router و Git."],
+    en: ["What are his skills?", "HTML, CSS, JavaScript, TypeScript, React and Tailwind, with Vite, React Router and Git."],
+    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و TypeScript و React و Tailwind، ومعاهم Vite و React Router و Git."],
     actions: [toSection("skills")],
   },
   {
     cat: "skills",
-    en: ["Does he know React?", "Yes. RaceCore and this portfolio are built with React."],
-    ar: ["يعرف React؟", "أيوه، RaceCore والبورتفوليو ده معمولين بـ React."],
+    en: ["Does he know React?", "Yes. RaceCore, Kemet Protocol, Essence and this portfolio are built with React."],
+    ar: ["يعرف React؟", "أيوه، RaceCore و Kemet Protocol و Essence والبورتفوليو ده معمولين بـ React."],
     actions: [project("racecore")],
   },
   {
     cat: "skills",
-    en: ["Does he do back-end?", "His portfolio shows front-end work only. No back-end or database skills are listed."],
-    ar: ["بيشتغل back-end؟", "شغله المعروض front-end بس، ومفيش مهارات back-end أو قواعد بيانات مذكورة."],
+    en: ["Does he do back-end?", "His focus is front-end. Essence also includes a small ASP.NET Core API that runs locally."],
+    ar: ["بيشتغل back-end؟", "تركيزه front-end. ومشروع Essence فيه كمان API صغير بـ ASP.NET Core بيشتغل محليًا."],
     actions: [toSection("skills")],
   },
   {
@@ -104,14 +104,14 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["What is Kemet Protocol?", "An interactive sci-fi archive about ancient Egyptian history, built with CSS and vanilla JavaScript."],
-    ar: ["ايه هو Kemet Protocol؟", "أرشيف تفاعلي بستايل sci-fi عن تاريخ مصر القديمة، معمول بـ CSS و JavaScript من غير framework."],
+    en: ["What is Kemet Protocol?", "An interactive sci-fi archive about ancient Egyptian history, built with React and TypeScript, with a bilingual FAQ assistant."],
+    ar: ["ايه هو Kemet Protocol؟", "أرشيف تفاعلي بستايل sci-fi عن تاريخ مصر القديمة، معمول بـ React و TypeScript، وفيه مساعد أسئلة بالعربي والإنجليزي."],
     actions: [project("kemet-protocol")],
   },
   {
     cat: "projects",
-    en: ["What is Essence?", "A luxury fragrance store built with React and TypeScript, and a .NET API in the repo."],
-    ar: ["ايه هو Essence؟", "متجر عطور فاخرة معمول بـ React و TypeScript، والـ repo فيه API بـ .NET."],
+    en: ["What is Essence?", "A luxury fragrance store demo in React and TypeScript, with search, sorting, quick view and a wishlist. Its .NET API adds sign-in and orders when run locally."],
+    ar: ["ايه هو Essence؟", "متجر عطور تجريبي بـ React و TypeScript، فيه بحث وترتيب وعرض سريع ومفضلة. ومعاه API بـ .NET بيشغّل تسجيل الدخول والطلبات محليًا."],
     actions: [project("essence")],
   },
   {
@@ -128,8 +128,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "hire",
-    en: ["Can he build an online store?", "He can build the front-end: catalog, cart and checkout screens. His demos have no back-end or real payments."],
-    ar: ["ينفع يعمل متجر إلكتروني؟", "يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. مشاريعه التجريبية من غير back-end أو دفع حقيقي."],
+    en: ["Can he build an online store?", "He can build the front-end: catalog, cart and checkout screens. His demos take no real payments."],
+    ar: ["ينفع يعمل متجر إلكتروني؟", "يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. مشاريعه التجريبية من غير دفع حقيقي."],
     actions: [project("racecore"), email],
   },
   {
@@ -200,20 +200,20 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["Does he know JavaScript?", "Yes, ES6+. Kemet Protocol is built with it without a framework."],
-    ar: ["يعرف JavaScript؟", "أيوه، ES6+. و Kemet Protocol معمول بيها من غير framework."],
+    en: ["Does he know JavaScript?", "Yes, ES6+, along with TypeScript."],
+    ar: ["يعرف JavaScript؟", "أيوه، ES6+ ومعاها TypeScript."],
     actions: [project("kemet-protocol")],
   },
   {
     cat: "skills",
-    en: ["Does he know Tailwind?", "Yes. RaceCore and OrbitaX use Tailwind CSS."],
-    ar: ["يعرف Tailwind؟", "أيوه، RaceCore و OrbitaX معمولين بـ Tailwind CSS."],
+    en: ["Does he know Tailwind?", "Yes. RaceCore, Kemet Protocol, OrbitaX and this portfolio use Tailwind CSS."],
+    ar: ["يعرف Tailwind؟", "أيوه، RaceCore و Kemet Protocol و OrbitaX والبورتفوليو ده بيستخدموا Tailwind CSS."],
     actions: [project("orbitax")],
   },
   {
     cat: "skills",
-    en: ["Does he know TypeScript?", "Yes. This portfolio and Essence are written in TypeScript."],
-    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و Essence مكتوبين بـ TypeScript."],
+    en: ["Does he know TypeScript?", "Yes. This portfolio, Essence and Kemet Protocol are written in TypeScript."],
+    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و Essence و Kemet Protocol مكتوبين بـ TypeScript."],
     actions: [email, whatsapp],
   },
   {
@@ -224,8 +224,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["Which project uses no framework?", "Kemet Protocol."],
-    ar: ["أنهي مشروع من غير framework؟", "Kemet Protocol."],
+    en: ["Which project uses no framework?", "OrbitaX: plain HTML with Tailwind CSS."],
+    ar: ["أنهي مشروع من غير framework؟", "OrbitaX: HTML عادي مع Tailwind CSS."],
     actions: [project("kemet-protocol")],
   },
   {
@@ -236,8 +236,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["Can I try them live?", "Yes, all four have live demos."],
-    ar: ["ينفع أجربهم؟", "أيوه، الأربعة ليهم ديمو شغال."],
+    en: ["Can I try them live?", "Yes, all four have live demos. Essence's online demo is front-end only."],
+    ar: ["ينفع أجربهم؟", "أيوه، الأربعة ليهم ديمو. وديمو Essence الأونلاين واجهة بس، من غير سيرفر."],
     actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
   },
   {
