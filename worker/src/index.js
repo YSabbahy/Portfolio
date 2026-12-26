@@ -122,25 +122,37 @@ async function askWithFallback(env, messages) {
     })),
   };
   const providers = [
-    env.GEMINI_API_KEY && ["gemini", () => openAICompatible(
+    env.GEMINI_API_KEY && ["gemini", (p) => openAICompatible(
       "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      env.GEMINI_API_KEY, env.GEMINI_MODEL || "gemini-3.5-flash-lite", payload)],
-    env.GROQ_API_KEY && ["groq", () => openAICompatible(
+      env.GEMINI_API_KEY, env.GEMINI_MODEL || "gemini-3.5-flash-lite", p)],
+    env.GROQ_API_KEY && ["groq", (p) => openAICompatible(
       "https://api.groq.com/openai/v1/chat/completions",
-      env.GROQ_API_KEY, env.GROQ_MODEL || "openai/gpt-oss-20b", payload)],
-    env.AI && ["workers-ai", () => env.AI.run(
-      env.CF_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast", { ...payload, max_tokens: 600 })],
+      env.GROQ_API_KEY, env.GROQ_MODEL || "openai/gpt-oss-20b", p)],
+    env.AI && ["workers-ai", (p) => env.AI.run(
+      env.CF_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast", { ...p, max_tokens: 600 })],
   ].filter(Boolean);
 
+  // The retry has no tools, so tell the model not to try calling one.
+  const textOnly = [
+    { role: "system", content: `${payload.messages[0].content}\n\nNo tools are available for this reply. Answer the visitor's last message in plain text.` },
+    ...messages,
+  ];
+
+  let calls = [];
   for (const [name, call] of providers) {
     try {
-      const out = parse(await call());
-      if (out.text || out.calls.length) return out;
+      const out = parse(await call(payload));
+      if (out.calls.length && !calls.length) calls = out.calls;
+      if (out.text) return { text: out.text, calls };
+      const retry = parse(await call({ messages: textOnly }));
+      if (retry.text) return { text: retry.text, calls };
+      console.log(`${name} returned no text`);
     } catch (err) {
       console.log(`${name} failed: ${err.message}`);
     }
   }
-  return null;
+  // No provider wrote any text: keep the buttons if we have them.
+  return calls.length ? { text: "", calls } : null;
 }
 
 export default {
@@ -176,7 +188,11 @@ export default {
     if (!result) return json({ error: "busy" }, 503, headers);
 
     const actions = result.calls.map(validAction).filter(Boolean).slice(0, 4);
-    const reply = result.text || (actions.length ? "Here you go:" : "");
+    const arabic = /[\u0600-\u06FF]/.test(messages[messages.length - 1].content);
+    const fallback = arabic
+      ? "مقدرتش أكتب رد دلوقتي، بس تقدر تستخدم الأزرار دي أو تسأل تاني."
+      : "I couldn't write an answer just now. Use the buttons below or ask again.";
+    const reply = result.text || (actions.length ? fallback : "");
     if (!reply) return json({ error: "empty_reply" }, 502, headers);
 
     return json({ reply, actions }, 200, headers);
