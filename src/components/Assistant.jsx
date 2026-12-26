@@ -44,7 +44,7 @@ export default function Assistant() {
           type="button"
           className="ai-launcher"
           onClick={openPanel}
-          aria-label="Ask Youssef's AI assistant"
+          aria-label="Questions about Youssef"
         >
           <span className="ai-launcher-dot" aria-hidden="true" />
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -53,7 +53,7 @@ export default function Assistant() {
               fill="currentColor"
             />
           </svg>
-          <span className="ai-launcher-label">Ask AI</span>
+          <span className="ai-launcher-label">Ask me</span>
         </button>
       )}
       {mounted && (

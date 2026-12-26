@@ -1,25 +1,58 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PROJECTS } from "../data/projects";
-import { ASSISTANT_URL } from "../config/assistant";
 import "./assistant-panel.css";
 
 const BASE = import.meta.env.BASE_URL;
 const EMAIL = "yh1410@fayoum.edu.eg";
 const WHATSAPP = "201015155161";
-const MAX_INPUT = 500;
 
-const STARTERS = [
-  "What does Youssef build?",
-  "Can he build an e-commerce website?",
-  "Show me his best project",
-  "How can I hire him?",
+// Every question and answer the visitor can see. Edit the text here.
+const email = { name: "open_link", input: { target: "email" } };
+const whatsapp = { name: "open_link", input: { target: "whatsapp" } };
+const project = (project_id) => ({ name: "open_project", input: { project_id } });
+
+const QA = [
+  {
+    en: ["Who is Youssef?", "Youssef Sabbahy is a front-end developer and Computer Science student at Fayoum University, open to freelance and full-time roles."],
+    ar: ["مين يوسف؟", "يوسف صباحي مطوّر front-end وطالب علوم حاسب في جامعة الفيوم، ومتاح لشغل الفريلانس والوظايف الدائمة."],
+    actions: [{ name: "open_link", input: { target: "resume_page" } }],
+  },
+  {
+    en: ["What are his skills?", "HTML, CSS, JavaScript, React and Tailwind, with Vite, React Router and Git. Programming: C++, OOP, data structures and algorithms."],
+    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و React و Tailwind، ومعاهم Vite و React Router و Git. وفي البرمجة: C++ و OOP و Data Structures و Algorithms."],
+    actions: [{ name: "navigate_to_section", input: { section: "skills" } }],
+  },
+  {
+    en: ["Show me his projects", "Four personal projects: RaceCore (React store), Kemet Protocol (interactive Egyptian archive), Essence (fragrance store) and OrbitaX (Tailwind landing page)."],
+    ar: ["وريني مشاريعه", "4 مشاريع شخصية: RaceCore (متجر بـ React)، و Kemet Protocol (أرشيف فرعوني تفاعلي)، و Essence (متجر عطور)، و OrbitaX (صفحة هبوط بـ Tailwind)."],
+    actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
+  },
+  {
+    en: ["Can he build an online store?", "He can build the front-end: catalog, cart and checkout screens. His demos have no backend or real payments."],
+    ar: ["ينفع يعمل متجر إلكتروني؟", "يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. المشاريع التجريبية عنده من غير backend أو دفع حقيقي."],
+    actions: [project("racecore"), email],
+  },
+  {
+    en: ["How much does he charge?", "Pricing and timelines depend on the project. Send him the details."],
+    ar: ["بياخد كام؟", "السعر والمدة على حسب المشروع. ابعتله التفاصيل."],
+    actions: [email, whatsapp],
+  },
+  {
+    en: ["Can I see his resume?", "You can view or download it below."],
+    ar: ["ممكن أشوف الـ CV؟", "تقدر تشوفه أو تنزله من تحت."],
+    actions: [{ name: "open_link", input: { target: "resume_pdf" } }, { name: "open_link", input: { target: "resume_page" } }],
+  },
+  {
+    en: ["How can I hire him?", "Reach him by email or WhatsApp."],
+    ar: ["ازاي أتواصل معاه؟", "تقدر تكلمه على الإيميل أو الواتساب."],
+    actions: [email, whatsapp, { name: "open_link", input: { target: "linkedin" } }],
+  },
 ];
 
 const GREETING = {
   role: "assistant",
-  content:
-    "Hi! I'm Youssef's AI assistant. I can walk you through his projects, skills and process, tell you honestly whether he's a fit for your project, and help you get in touch. (بتكلم عربي كمان.)",
+  content: "Hi! Pick a question below to learn about Youssef. (أو اختار عربي.)",
 };
 
 const SECTION_LABELS = {
@@ -38,22 +71,15 @@ const wa = (text) => `https://wa.me/${WHATSAPP}${text ? `?text=${encodeURICompon
 export default function AssistantPanel({ open, onClose }) {
   const navigate = useNavigate();
   const [messages, setMessages] = useState([GREETING]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(null);
+  const [lang, setLang] = useState("en");
   const listRef = useRef(null);
-  const inputRef = useRef(null);
-  const abortRef = useRef(null);
 
   // Keep the newest message in view.
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [messages, loading, open]);
-
-  useEffect(() => {
-    if (open) inputRef.current?.focus({ preventScroll: true });
-  }, [open]);
+  }, [messages, open]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -62,64 +88,10 @@ export default function AssistantPanel({ open, onClose }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
-
-  const send = useCallback(
-    async (raw) => {
-      const text = (raw ?? input).trim().slice(0, MAX_INPUT);
-      if (!text || loading) return;
-      const next = [...messages, { role: "user", content: text }];
-      setMessages(next);
-      setInput("");
-      setLoading(true);
-
-      const controller = new AbortController();
-      abortRef.current = controller;
-      const timeout = setTimeout(() => controller.abort(), 30000);
-      try {
-        const res = await fetch(ASSISTANT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          // The greeting is UI-only; only real turns go to the model.
-          body: JSON.stringify({
-            messages: next.slice(1).filter((m) => !m.error).map(({ role, content }) => ({ role, content })),
-          }),
-        });
-        if (res.status === 429 || res.status === 503) {
-          const { error } = await res.json().catch(() => ({}));
-          throw Object.assign(new Error("limit"), {
-            friendly:
-              error === "rate_limited"
-                ? "You've sent a lot of messages. Please try again a bit later, or reach Youssef directly."
-                : "The assistant has reached its free limit for now. You can reach Youssef directly.",
-          });
-        }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        setMessages((m) => [...m, { role: "assistant", content: data.reply, actions: data.actions || [] }]);
-      } catch (err) {
-        setMessages((m) => [
-          ...m,
-          {
-            role: "assistant",
-            error: true,
-            content:
-              err.friendly ||
-              "I couldn't reach the assistant just now. You can contact Youssef directly in the meantime.",
-            actions: [
-              { name: "open_link", input: { target: "email" } },
-              { name: "open_link", input: { target: "whatsapp" } },
-            ],
-          },
-        ]);
-      } finally {
-        clearTimeout(timeout);
-        setLoading(false);
-      }
-    },
-    [input, loading, messages]
-  );
+  const ask = (item) => {
+    const [question, answer] = item[lang];
+    setMessages((m) => [...m, { role: "user", content: question }, { role: "assistant", content: answer, actions: item.actions }]);
+  };
 
   const afterNav = () => {
     if (window.matchMedia("(max-width: 640px)").matches) onClose();
@@ -173,27 +145,25 @@ export default function AssistantPanel({ open, onClose }) {
     }
   };
 
-  const showStarters = useMemo(() => messages.length === 1, [messages.length]);
-
   return (
     <section
       className={`ai-panel${open ? " is-open" : ""}`}
       role="dialog"
-      aria-label="Chat with Youssef's AI assistant"
+      aria-label="Questions about Youssef"
       aria-hidden={!open}
       inert={!open}
     >
       <header className="ai-head">
         <div className="ai-avatar" aria-hidden="true">
-          <img src={`${BASE}images/profile-cutout-640.webp`} alt="" width="40" height="43" />
+          <img src={`${BASE}images/avatar.webp`} alt="" width="56" height="56" />
         </div>
         <div className="ai-head-text">
-          <strong>Meet Youssef AI</strong>
+          <strong>Ask about Youssef</strong>
           <span>
-            <i className="ai-online" aria-hidden="true" /> Online · Portfolio Assistant
+            Quick answers
           </span>
         </div>
-        <button type="button" className="ai-close" onClick={onClose} aria-label="Close assistant">
+        <button type="button" className="ai-close" onClick={onClose} aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
@@ -239,54 +209,19 @@ export default function AssistantPanel({ open, onClose }) {
             )}
           </div>
         ))}
-        {loading && (
-          <div className="ai-msg ai-assistant" aria-label="Assistant is typing">
-            <div className="ai-bubble ai-typing">
-              <i /><i /><i />
-            </div>
-          </div>
-        )}
-        {showStarters && (
-          <div className="ai-starters">
-            {STARTERS.map((s) => (
-              <button type="button" className="ai-chip" key={s} onClick={() => send(s)}>
-                {s}
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
-      <form
-        className="ai-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          send();
-        }}
-      >
-        <textarea
-          ref={inputRef}
-          value={input}
-          rows={1}
-          maxLength={MAX_INPUT}
-          placeholder="Ask about projects, skills, hiring…"
-          aria-label="Your message"
-          dir="auto"
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              send();
-            }
-          }}
-        />
-        <button type="submit" className="ai-send" disabled={loading || !input.trim()} aria-label="Send message">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 12l16-8-6 17-3-7-7-2z" fill="currentColor" />
-          </svg>
+      <div className="ai-starters" dir={lang === "ar" ? "rtl" : "ltr"} style={{ padding: "10px 16px 0", flexShrink: 0 }}>
+        {QA.map((item) => (
+          <button type="button" className="ai-chip" key={item.en[0]} onClick={() => ask(item)} dir="auto">
+            {item[lang][0]}
+          </button>
+        ))}
+        <button type="button" className="ai-chip" onClick={() => setLang(lang === "en" ? "ar" : "en")}>
+          {lang === "en" ? "عربي" : "English"}
         </button>
-      </form>
-      <p className="ai-foot">AI can make mistakes. Don't share sensitive info. For anything important, contact Youssef directly.</p>
+      </div>
+      <p className="ai-foot">Quick answers about Youssef. For anything else, contact him directly.</p>
     </section>
   );
 }

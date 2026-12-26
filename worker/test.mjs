@@ -22,16 +22,16 @@ assert.match(j.reply, /RaceCore/);
 assert.equal(j.actions[0].name, "open_project");
 
 message = tool("open_link", { target: "email", reply: "He uses React." });
-j = await (await call("hi")).json();
+j = await (await call("something else")).json();
 assert.equal(j.reply, "He uses React.");
 
 message = { content: 'Hello\n[Open](commentary:functions.open_link({"target":"email"}))\n<Open link to contact section>' };
-j = await (await call("hi")).json();
+j = await (await call("something else")).json();
 assert.equal(j.reply, "Hello");
 assert.equal(j.actions[0].input.target, "email");
 
-assert.equal((await call("hi", "https://evil.example")).status, 403);
+assert.equal((await call("something else", "https://evil.example")).status, 403);
 let last;
-for (let i = 0; i < 26; i++) last = await call("hi", ORIGIN, "9.9.9.9");
+for (let i = 0; i < 26; i++) last = await call("something else", ORIGIN, "9.9.9.9");
 assert.equal(last.status, 429);
 console.log("worker tests passed");
