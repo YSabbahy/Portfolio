@@ -13,6 +13,7 @@ export default function BackgroundFX() {
         <div className="red-circle-2" />
       </div>
       <canvas className="hero-particles" id="heroParticles" ref={canvasRef} aria-hidden="true" />
+      <div className="dot-grid" id="dotGrid" />
       <div className="grain" />
     </>
   );
