@@ -290,3 +290,13 @@ html[data-theme=blue]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www
 .project-others .project-tags { margin-bottom: 18px; }
 
 @media (min-width: 640px) { .contact-link:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* Show each project's whole hero screenshot: no cropping, zoom or fade over it. */
+.project-card .project-media-link .project-media,
+.project-card--featured .project-media-link .project-media { height: auto; min-height: 0; aspect-ratio: 1365 / 627; }
+.project-card .project-media img { object-fit: contain; object-position: center; }
+.project-card:hover .project-media img { transform: none; }
+.project-card .project-media-overlay { display: none; }
+@media (min-width: 1024px) {
+  .project-card--featured .project-media-link { height: auto; align-self: center; }
+}
