@@ -10,6 +10,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import CommandPalette from "./components/CommandPalette";
 import EasterEgg from "./components/EasterEgg";
+import Assistant from "./components/Assistant";
 import ScrollToTop from "./components/ScrollToTop";
 import { AppearanceProvider } from "./context/AppearanceProvider";
 
@@ -34,6 +35,7 @@ export default function App() {
         <Navbar />
         <CommandPalette />
         <EasterEgg />
+        <Assistant />
         <main id="main-content">
           <Suspense fallback={null}>
             <Routes>

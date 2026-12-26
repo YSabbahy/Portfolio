@@ -1,70 +1,10 @@
-import { useEffect, useState } from "react";
-import { prefersReducedMotion } from "../hooks/mediaFlags";
 import { useHieroglyphDecode } from "../hooks/useHieroglyphDecode";
 import { usePortraitTilt } from "../hooks/usePortraitTilt";
 import MagneticButton from "./MagneticButton";
 
-const CYCLE_WORDS = ["Developer", "Engineer", "Designer"];
-
-function useCycleWord() {
-  const [word, setWord] = useState(CYCLE_WORDS[0]);
-  const [caretBlink, setCaretBlink] = useState(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return undefined;
-
-    const timers = [];
-    let index = 0;
-
-    const typeWord = (str, len, cb) => {
-      setWord(str.slice(0, len));
-      if (len <= str.length) {
-        timers.push(setTimeout(() => typeWord(str, len + 1, cb), 65));
-      } else {
-        cb();
-      }
-    };
-
-    const eraseWord = (str, len, cb) => {
-      if (len < 0) {
-        cb();
-        return;
-      }
-      setWord(str.slice(0, len));
-      timers.push(setTimeout(() => eraseWord(str, len - 1, cb), 40));
-    };
-
-    const scheduleErase = () => {
-      timers.push(
-        setTimeout(() => {
-          eraseWord(CYCLE_WORDS[index], CYCLE_WORDS[index].length, () => {
-            index = (index + 1) % CYCLE_WORDS.length;
-            typeWord(CYCLE_WORDS[index], 0, scheduleErase);
-          });
-        }, 2200)
-      );
-    };
-
-    timers.push(
-      setTimeout(() => {
-        setCaretBlink(true);
-        scheduleErase();
-      }, 1900)
-    );
-
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  return { word, caretBlink };
-}
-
 export default function Hero() {
-  const { word, caretBlink } = useCycleWord();
   const { wrapRef, frameRef, onMouseEnter, onMouseMove, onMouseLeave } = usePortraitTilt();
-  // One-time, load-only moment: the two static headline words decode out of
-  // hieroglyphs before the cycling word's typewriter takes over.
-  const frontEnd = useHieroglyphDecode("Front-end", { delay: 550, speed: 45 });
-  const portfolio = useHieroglyphDecode("Portfolio", { delay: 850, speed: 45 });
+  const name = useHieroglyphDecode("Youssef Sabbahy", { delay: 550, speed: 45 });
 
   return (
     <section
@@ -79,35 +19,13 @@ export default function Hero() {
           </div>
           <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight">
             <span className="headline-row">
-              <span
-                aria-hidden="true"
-                className={`hg-decode${frontEnd.done ? "" : " is-decoding"}`}
-              >
-                {frontEnd.display}
+              <span aria-hidden="true" className={`hg-decode${name.done ? "" : " is-decoding"}`}>
+                {name.display}
               </span>
-              <span className="sr-only">Front-end </span>{" "}
-              <span
-                aria-hidden="true"
-                className={`headline-word${caretBlink ? " caret-blink" : ""}`}
-                id="cycleWord"
-                style={{ "--i": 1 }}
-              >
-                {word}
-              </span>
-              <span className="sr-only">Developer</span>
+              <span className="sr-only">Youssef Sabbahy</span>
             </span>
-            <span className="headline-row">
-              <span
-                aria-hidden="true"
-                className={`hg-decode${
-                  portfolio.done
-                    ? " text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400"
-                    : " is-decoding"
-                }`}
-              >
-                {portfolio.display}
-              </span>
-              <span className="sr-only">Portfolio</span>
+            <span className="headline-row text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">
+              Front-end Developer
             </span>
           </h1>
           <p className="hero-copy text-lg text-gray-400 max-w-xl leading-relaxed">
