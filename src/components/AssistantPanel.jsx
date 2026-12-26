@@ -8,52 +8,181 @@ const EMAIL = "yh1410@fayoum.edu.eg";
 const WHATSAPP = "201015155161";
 
 // Every question and answer the visitor can see. Edit the text here.
-const email = { name: "open_link", input: { target: "email" } };
-const whatsapp = { name: "open_link", input: { target: "whatsapp" } };
+const link = (target) => ({ name: "open_link", input: { target } });
+const email = link("email");
+const whatsapp = link("whatsapp");
+const resumePdf = link("resume_pdf");
+const resumePage = link("resume_page");
 const project = (project_id) => ({ name: "open_project", input: { project_id } });
+const toSection = (section) => ({ name: "navigate_to_section", input: { section } });
+
+const CATEGORIES = [
+  { id: "about", en: "About", ar: "عنه" },
+  { id: "skills", en: "Skills", ar: "المهارات" },
+  { id: "projects", en: "Projects", ar: "المشاريع" },
+  { id: "hire", en: "Hiring", ar: "الشغل معاه" },
+  { id: "contact", en: "Contact", ar: "التواصل" },
+];
 
 const QA = [
   {
+    cat: "about",
     en: ["Who is Youssef?", "Youssef Sabbahy is a front-end developer and Computer Science student at Fayoum University, open to freelance and full-time roles."],
     ar: ["مين يوسف؟", "يوسف صباحي مطوّر front-end وطالب علوم حاسب في جامعة الفيوم، ومتاح لشغل الفريلانس والوظايف الدائمة."],
-    actions: [{ name: "open_link", input: { target: "resume_page" } }],
+    actions: [resumePage],
   },
   {
-    en: ["What are his skills?", "HTML, CSS, JavaScript, React and Tailwind, with Vite, React Router and Git. Programming: C++, OOP, data structures and algorithms."],
-    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و React و Tailwind، ومعاهم Vite و React Router و Git. وفي البرمجة: C++ و OOP و Data Structures و Algorithms."],
-    actions: [{ name: "navigate_to_section", input: { section: "skills" } }],
+    cat: "about",
+    en: ["What does he study?", "A B.Sc. in Computer Science at Fayoum University."],
+    ar: ["بيدرس ايه؟", "بكالوريوس علوم حاسب في جامعة الفيوم."],
+    actions: [resumePage],
   },
   {
-    en: ["Show me his projects", "Four personal projects: RaceCore (React store), Kemet Protocol (interactive Egyptian archive), Essence (fragrance store) and OrbitaX (Tailwind landing page)."],
-    ar: ["وريني مشاريعه", "4 مشاريع شخصية: RaceCore (متجر بـ React)، و Kemet Protocol (أرشيف فرعوني تفاعلي)، و Essence (متجر عطور)، و OrbitaX (صفحة هبوط بـ Tailwind)."],
-    actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
+    cat: "about",
+    en: ["Where is he based?", "Fayoum, Egypt."],
+    ar: ["ساكن فين؟", "في الفيوم، مصر."],
+    actions: [email],
   },
   {
-    en: ["Can he build an online store?", "He can build the front-end: catalog, cart and checkout screens. His demos have no backend or real payments."],
-    ar: ["ينفع يعمل متجر إلكتروني؟", "يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. المشاريع التجريبية عنده من غير backend أو دفع حقيقي."],
-    actions: [project("racecore"), email],
-  },
-  {
-    en: ["How much does he charge?", "Pricing and timelines depend on the project. Send him the details."],
-    ar: ["بياخد كام؟", "السعر والمدة على حسب المشروع. ابعتله التفاصيل."],
+    cat: "about",
+    en: ["Is he available for work?", "Yes. The site says he is open to freelance work and full-time roles."],
+    ar: ["متاح للشغل؟", "أيوه، متاح لشغل الفريلانس والوظايف الدائمة."],
     actions: [email, whatsapp],
   },
   {
-    en: ["Can I see his resume?", "You can view or download it below."],
-    ar: ["ممكن أشوف الـ CV؟", "تقدر تشوفه أو تنزله من تحت."],
-    actions: [{ name: "open_link", input: { target: "resume_pdf" } }, { name: "open_link", input: { target: "resume_page" } }],
+    cat: "about",
+    en: ["What makes his work different?", "He cares about details: smooth transitions, how buttons respond, and every link going somewhere."],
+    ar: ["ايه اللي يميز شغله؟", "بيهتم بالتفاصيل: نعومة الحركة، واستجابة الأزرار، وإن كل لينك يودّي لمكان."],
+    actions: [toSection("about")],
   },
   {
-    en: ["How can I hire him?", "Reach him by email or WhatsApp."],
-    ar: ["ازاي أتواصل معاه؟", "تقدر تكلمه على الإيميل أو الواتساب."],
-    actions: [email, whatsapp, { name: "open_link", input: { target: "linkedin" } }],
+    cat: "skills",
+    en: ["What are his skills?", "HTML, CSS, JavaScript, React and Tailwind, with Vite, React Router and Git."],
+    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و React و Tailwind، ومعاهم Vite و React Router و Git."],
+    actions: [toSection("skills")],
+  },
+  {
+    cat: "skills",
+    en: ["Does he know React?", "Yes. RaceCore and this portfolio are built with React."],
+    ar: ["يعرف React؟", "أيوه، RaceCore والبورتفوليو ده معمولين بـ React."],
+    actions: [project("racecore")],
+  },
+  {
+    cat: "skills",
+    en: ["Does he do back-end?", "His portfolio shows front-end work only. No back-end or database skills are listed."],
+    ar: ["بيشتغل back-end؟", "شغله المعروض front-end بس، ومفيش مهارات back-end أو قواعد بيانات مذكورة."],
+    actions: [toSection("skills")],
+  },
+  {
+    cat: "skills",
+    en: ["Programming basics?", "C++, OOP, data structures, algorithms and problem solving."],
+    ar: ["أساسياته في البرمجة؟", "C++ و OOP و Data Structures و Algorithms وحل المشاكل."],
+    actions: [toSection("skills")],
+  },
+  {
+    cat: "skills",
+    en: ["Competitive programming?", "On Codeforces he is a Pupil, max rating 1356, with 100+ problems solved."],
+    ar: ["بيلعب problem solving؟", "على Codeforces مستواه Pupil، وأعلى rating وصله 1356، وحل أكتر من 100 مسألة."],
+    actions: [link("github")],
+  },
+  {
+    cat: "projects",
+    en: ["Show me his projects", "Four personal projects: RaceCore, Kemet Protocol, Essence and OrbitaX."],
+    ar: ["وريني مشاريعه", "4 مشاريع شخصية: RaceCore و Kemet Protocol و Essence و OrbitaX."],
+    actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
+  },
+  {
+    cat: "projects",
+    en: ["His best project?", "The featured one is RaceCore, a React storefront for superbikes and racing gear."],
+    ar: ["أحسن مشروع؟", "المشروع المميز RaceCore، متجر بـ React للسوبر بايكس ومعدات السباق."],
+    actions: [project("racecore")],
+  },
+  {
+    cat: "projects",
+    en: ["What is Kemet Protocol?", "An interactive sci-fi archive about ancient Egyptian history, built with CSS and vanilla JavaScript."],
+    ar: ["ايه هو Kemet Protocol؟", "أرشيف تفاعلي بستايل sci-fi عن تاريخ مصر القديمة، معمول بـ CSS و JavaScript من غير framework."],
+    actions: [project("kemet-protocol")],
+  },
+  {
+    cat: "projects",
+    en: ["What is Essence?", "A luxury fragrance store built with HTML and CSS. Front-end only."],
+    ar: ["ايه هو Essence؟", "متجر عطور فاخرة معمول بـ HTML و CSS، front-end بس."],
+    actions: [project("essence")],
+  },
+  {
+    cat: "projects",
+    en: ["What is OrbitaX?", "A space-tourism landing page styled with Tailwind CSS."],
+    ar: ["ايه هو OrbitaX؟", "صفحة هبوط لسياحة الفضاء معمولة بـ Tailwind CSS."],
+    actions: [project("orbitax")],
+  },
+  {
+    cat: "projects",
+    en: ["Are these client projects?", "No. They are personal demo builds with no real users or payments."],
+    ar: ["المشاريع دي لعملاء؟", "لأ، دي مشاريع شخصية تجريبية، من غير مستخدمين أو دفع حقيقي."],
+    actions: [link("github")],
+  },
+  {
+    cat: "hire",
+    en: ["Can he build an online store?", "He can build the front-end: catalog, cart and checkout screens. His demos have no back-end or real payments."],
+    ar: ["ينفع يعمل متجر إلكتروني؟", "يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. مشاريعه التجريبية من غير back-end أو دفع حقيقي."],
+    actions: [project("racecore"), email],
+  },
+  {
+    cat: "hire",
+    en: ["Can he build a landing page?", "Yes. OrbitaX is a landing page example."],
+    ar: ["يعمل landing page؟", "أيوه، OrbitaX مثال على صفحة هبوط."],
+    actions: [project("orbitax"), email],
+  },
+  {
+    cat: "hire",
+    en: ["How much does he charge?", "Pricing depends on the project. Send him the details."],
+    ar: ["بياخد كام؟", "السعر على حسب المشروع. ابعتله التفاصيل."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "hire",
+    en: ["How long does a project take?", "It depends on the scope. Agree on the timeline with him directly."],
+    ar: ["المشروع بياخد قد ايه؟", "على حسب حجم المطلوب. اتفق معاه على المدة مباشرة."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "hire",
+    en: ["How does he work?", "Understand, plan, design, build, refine, then test."],
+    ar: ["بيشتغل بأنهي خطوات؟", "فهم المطلوب، ثم التخطيط والتصميم والتنفيذ والتحسين والاختبار."],
+    actions: [toSection("process")],
+  },
+  {
+    cat: "hire",
+    en: ["How many years of experience?", "No years of experience or past jobs are listed. He is a student with personal projects."],
+    ar: ["عنده كام سنة خبرة؟", "مفيش سنين خبرة أو وظايف سابقة مذكورة. هو طالب ومشاريعه شخصية."],
+    actions: [resumePage],
+  },
+  {
+    cat: "contact",
+    en: ["How can I contact him?", "Email or WhatsApp are the fastest."],
+    ar: ["ازاي أتواصل معاه؟", "الإيميل أو الواتساب أسرع طريقة."],
+    actions: [email, whatsapp],
+  },
+  {
+    cat: "contact",
+    en: ["Can I see his resume?", "You can view or download it below."],
+    ar: ["ممكن أشوف الـ CV؟", "تقدر تشوفه أو تنزله من تحت."],
+    actions: [resumePdf, resumePage],
+  },
+  {
+    cat: "contact",
+    en: ["GitHub and LinkedIn?", "Here are both."],
+    ar: ["الـ GitHub و LinkedIn؟", "دول الاتنين."],
+    actions: [link("github"), link("linkedin")],
   },
 ];
 
 const GREETING = {
   role: "assistant",
-  content: "Hi! Pick a question below to learn about Youssef. (أو اختار عربي.)",
+  content: "Hi! Pick a question below to learn about Youssef.",
 };
+
+const GREETING_AR = "أهلًا! اختار سؤال من تحت علشان تعرف أكتر عن يوسف.";
 
 const SECTION_LABELS = {
   about: "About",
@@ -73,6 +202,7 @@ export default function AssistantPanel({ open, onClose }) {
   const [messages, setMessages] = useState([GREETING]);
   const [copied, setCopied] = useState(null);
   const [lang, setLang] = useState("en");
+  const [cat, setCat] = useState("about");
   const listRef = useRef(null);
 
   // Keep the newest message in view.
@@ -90,7 +220,7 @@ export default function AssistantPanel({ open, onClose }) {
 
   const ask = (item) => {
     const [question, answer] = item[lang];
-    setMessages((m) => [...m, { role: "user", content: question }, { role: "assistant", content: answer, actions: item.actions }]);
+    setMessages((m) => [...m, { role: "user", content: question, lang }, { role: "assistant", content: answer, actions: item.actions, lang }]);
   };
 
   const afterNav = () => {
@@ -106,33 +236,33 @@ export default function AssistantPanel({ open, onClose }) {
         const p = PROJECTS.find((x) => x.id === i.project_id);
         if (!p) return [];
         return [
-          { label: `${p.name} case study`, run: () => (navigate(`/project/${p.id}`), afterNav()) },
-          { label: "Live demo ↗", run: () => window.open(p.liveUrl, "_blank", "noopener") },
+          { label: lang === "ar" ? `تفاصيل ${p.name}` : `${p.name} case study`, run: () => (navigate(`/project/${p.id}`), afterNav()) },
+          { label: lang === "ar" ? "الديمو ↗" : "Live demo ↗", run: () => window.open(p.liveUrl, "_blank", "noopener") },
         ];
       }
       if (name === "navigate_to_section") {
         const label = SECTION_LABELS[i.section];
         if (!label) return [];
-        return [{ label: `Go to ${label}`, run: () => (navigate(`/#${i.section}`), afterNav()) }];
+        return [{ label: lang === "ar" ? "روح للقسم" : `Go to ${label}`, run: () => (navigate(`/#${i.section}`), afterNav()) }];
       }
       if (name === "open_link") {
         const map = {
-          resume_pdf: { label: "Download resume", run: () => window.open(`${BASE}resume.pdf`, "_blank", "noopener") },
-          resume_page: { label: "Interactive resume", run: () => (navigate("/resume"), afterNav()) },
+          resume_pdf: { label: lang === "ar" ? "تحميل الـ CV" : "Download resume", run: () => window.open(`${BASE}resume.pdf`, "_blank", "noopener") },
+          resume_page: { label: lang === "ar" ? "الـ CV التفاعلي" : "Interactive resume", run: () => (navigate("/resume"), afterNav()) },
           github: { label: "GitHub ↗", run: () => window.open("https://github.com/YSabbahy", "_blank", "noopener") },
           linkedin: {
             label: "LinkedIn ↗",
             run: () => window.open("https://www.linkedin.com/in/youssef-sabbahy-cs", "_blank", "noopener"),
           },
-          whatsapp: { label: "WhatsApp ↗", run: () => window.open(wa(), "_blank", "noopener") },
-          email: { label: "Email Youssef", run: () => (window.location.href = `mailto:${EMAIL}`) },
+          whatsapp: { label: lang === "ar" ? "واتساب ↗" : "WhatsApp ↗", run: () => window.open(wa(), "_blank", "noopener") },
+          email: { label: lang === "ar" ? "ابعت إيميل" : "Email Youssef", run: () => (window.location.href = `mailto:${EMAIL}`) },
         };
         return map[i.target] ? [map[i.target]] : [];
       }
       return [];
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [navigate, onClose]
+    [navigate, onClose, lang]
   );
 
   const copy = async (key, text) => {
@@ -147,6 +277,7 @@ export default function AssistantPanel({ open, onClose }) {
 
   return (
     <section
+      dir={lang === "ar" ? "rtl" : "ltr"}
       className={`ai-panel${open ? " is-open" : ""}`}
       role="dialog"
       aria-label="Questions about Youssef"
@@ -158,9 +289,9 @@ export default function AssistantPanel({ open, onClose }) {
           <img src={`${BASE}images/avatar.webp`} alt="" width="56" height="56" />
         </div>
         <div className="ai-head-text">
-          <strong>Ask about Youssef</strong>
+          <strong>{lang === "ar" ? "اسأل عن يوسف" : "Ask about Youssef"}</strong>
           <span>
-            Quick answers
+            {lang === "ar" ? "ردود سريعة" : "Quick answers"}
           </span>
         </div>
         <button type="button" className="ai-close" onClick={onClose} aria-label="Close">
@@ -173,8 +304,8 @@ export default function AssistantPanel({ open, onClose }) {
       <div className="ai-list" ref={listRef} role="log" aria-live="polite">
         {messages.map((m, idx) => (
           <div className={`ai-msg ai-${m.role}${m.error ? " is-error" : ""}`} key={idx}>
-            <div className="ai-bubble" dir="auto">
-              {m.content}
+            <div className="ai-bubble" dir={(m.lang || lang) === "ar" ? "rtl" : "ltr"}>
+              {idx === 0 && lang === "ar" ? GREETING_AR : m.content}
             </div>
             {m.actions?.length > 0 && (
               <div className="ai-actions">
@@ -211,17 +342,28 @@ export default function AssistantPanel({ open, onClose }) {
         ))}
       </div>
 
-      <div className="ai-starters" dir={lang === "ar" ? "rtl" : "ltr"} style={{ padding: "10px 16px 0", flexShrink: 0 }}>
-        {QA.map((item) => (
-          <button type="button" className="ai-chip" key={item.en[0]} onClick={() => ask(item)} dir="auto">
-            {item[lang][0]}
+      <div className="ai-menu">
+        <div className="ai-tabs">
+          {CATEGORIES.map((c) => (
+            <button type="button" className={`ai-tab${cat === c.id ? " is-active" : ""}`} aria-pressed={cat === c.id} key={c.id} onClick={() => setCat(c.id)}>
+              {c[lang]}
+            </button>
+          ))}
+          <button type="button" className="ai-tab ai-lang" onClick={() => setLang(lang === "en" ? "ar" : "en")}>
+            {lang === "en" ? "عربي" : "English"}
           </button>
-        ))}
-        <button type="button" className="ai-chip" onClick={() => setLang(lang === "en" ? "ar" : "en")}>
-          {lang === "en" ? "عربي" : "English"}
-        </button>
+        </div>
+        <div className="ai-questions">
+          {QA.filter((item) => item.cat === cat).map((item) => (
+            <button type="button" className="ai-chip" key={item.en[0]} onClick={() => ask(item)}>
+              {item[lang][0]}
+            </button>
+          ))}
+        </div>
       </div>
-      <p className="ai-foot">Quick answers about Youssef. For anything else, contact him directly.</p>
+      <p className="ai-foot">
+        {lang === "ar" ? "ردود سريعة عن يوسف. لأي حاجة تانية كلمه مباشرة." : "Quick answers about Youssef. For anything else, contact him directly."}
+      </p>
     </section>
   );
 }

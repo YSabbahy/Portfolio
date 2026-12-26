@@ -250,3 +250,17 @@ html[data-theme=blue]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www
   @keyframes vtFadeOut{to{opacity:0}}
   @keyframes vtFadeIn{from{opacity:0}}
 }
+
+/* Hero name: the text stays still, a gradient moves inside it */
+.name-gradient{
+  display:inline-block;
+  background-image:linear-gradient(90deg,var(--text),var(--red),#fda4af,var(--red),var(--text));
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:nameFlow 5s linear infinite;
+}
+@keyframes nameFlow{from{background-position:0% 50%}to{background-position:-200% 50%}}
+.type-caret{display:inline-block;width:3px;height:.85em;margin-inline-start:4px;vertical-align:-.08em;background:var(--red);animation:caretBlink 1s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.name-gradient,.type-caret{animation:none}}

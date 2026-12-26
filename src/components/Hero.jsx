@@ -1,10 +1,45 @@
-import { useHieroglyphDecode } from "../hooks/useHieroglyphDecode";
+import { useEffect, useState } from "react";
+import { prefersReducedMotion } from "../hooks/mediaFlags";
 import { usePortraitTilt } from "../hooks/usePortraitTilt";
 import MagneticButton from "./MagneticButton";
 
+const CYCLE_WORDS = ["Developer", "Engineer", "Designer"];
+
+// Types a word, waits, erases it, then moves to the next one.
+function useCycleWord() {
+  const [word, setWord] = useState(CYCLE_WORDS[0]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+    let timer;
+    let index = 0;
+    let length = CYCLE_WORDS[0].length;
+    let erasing = true;
+
+    const tick = () => {
+      length += erasing ? -1 : 1;
+      setWord(CYCLE_WORDS[index].slice(0, length));
+      let wait = erasing ? 40 : 65;
+      if (erasing && length === 0) {
+        erasing = false;
+        index = (index + 1) % CYCLE_WORDS.length;
+      } else if (!erasing && length === CYCLE_WORDS[index].length) {
+        erasing = true;
+        wait = 1800;
+      }
+      timer = setTimeout(tick, wait);
+    };
+
+    timer = setTimeout(tick, 1800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return word;
+}
+
 export default function Hero() {
   const { wrapRef, frameRef, onMouseEnter, onMouseMove, onMouseLeave } = usePortraitTilt();
-  const name = useHieroglyphDecode("Youssef Sabbahy", { delay: 550, speed: 45 });
+  const word = useCycleWord();
 
   return (
     <section
@@ -19,13 +54,14 @@ export default function Hero() {
           </div>
           <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight">
             <span className="headline-row">
-              <span aria-hidden="true" className={`hg-decode${name.done ? "" : " is-decoding"}`}>
-                {name.display}
-              </span>
-              <span className="sr-only">Youssef Sabbahy</span>
+              <span className="name-gradient">Youssef Sabbahy</span>
             </span>
-            <span className="headline-row text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">
-              Front-end Developer
+            <span style={{ fontSize: "0.72em", whiteSpace: "nowrap" }} className="headline-row text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">
+              <span aria-hidden="true">
+                Front-end {word}
+                <span className="type-caret" />
+              </span>
+              <span className="sr-only">Front-end Developer</span>
             </span>
           </h1>
           <p className="hero-copy text-lg text-gray-400 max-w-xl leading-relaxed">
