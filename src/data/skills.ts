@@ -2,7 +2,7 @@ export const SKILL_GROUPS = [
   {
     id: "frontend",
     title: "Frontend",
-    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Tailwind CSS"],
+    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Tailwind CSS"],
   },
   {
     id: "tools",

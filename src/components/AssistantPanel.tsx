@@ -207,8 +207,8 @@ const QA = [
   },
   {
     cat: "skills",
-    en: ["Does he know TypeScript or Next.js?", "Neither is in his skills list; the Essence home page is written in TypeScript. Ask him about his level."],
-    ar: ["يعرف TypeScript أو Next.js؟", "الاتنين مش في قايمة المهارات، بس الصفحة الرئيسية لـ Essence مكتوبة بـ TypeScript. اسأله عن مستواه."],
+    en: ["Does he know TypeScript?", "Yes. This portfolio and the Essence home page are written in TypeScript."],
+    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده والصفحة الرئيسية لـ Essence مكتوبين بـ TypeScript."],
     actions: [email, whatsapp],
   },
   {
