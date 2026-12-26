@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      "A full luxury fragrance storefront — product catalog, dark mode, cart, checkout flow and auth pages, built as a cohesive multi-page e-commerce experience.",
+      "A demo luxury fragrance storefront — product catalog, wishlist, dark mode, order form and auth pages, with a .NET API in the repo.",
     tags: ["React", "TypeScript", "Vite", "E-commerce"],
   },
   {
