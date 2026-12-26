@@ -1,5 +1,3 @@
-import { playIntro, INTRO_MS } from "./Intro";
-import Decode from "./Decode";
 import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "../hooks/mediaFlags";
 import { usePortraitTilt } from "../hooks/usePortraitTilt";
@@ -60,7 +58,7 @@ export default function Hero() {
           </div>
           <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight">
             <span className="headline-row">
-              <span className="name-gradient"><Decode text={"Youssef Sabbahy"} delay={playIntro ? INTRO_MS - 300 : 900} duration={1400} /></span>
+              <span className="name-gradient">Youssef Sabbahy</span>
             </span>
             <span style={{ fontSize: "0.72em", whiteSpace: "nowrap" }} className="headline-row text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">
               <span aria-hidden="true">

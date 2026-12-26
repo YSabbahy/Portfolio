@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./app.css";
 import "./polish.css";
-import "@fontsource/noto-sans-egyptian-hieroglyphs/400.css";
 import Preloader from "./components/Preloader";
 import Intro from "./components/Intro";
 import ScrollProgress from "./components/ScrollProgress";

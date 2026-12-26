@@ -1,4 +1,3 @@
-import Decode from "./Decode";
 import Reveal from "./Reveal";
 import MagneticButton from "./MagneticButton";
 
@@ -12,7 +11,9 @@ export default function Contact() {
       <Reveal className="contact-panel">
         <div className="max-w-2xl">
           <span className="section-eyebrow">Get in touch</span>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mt-3 leading-tight"><Decode text={"Let's build your next interface."} /></h2>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mt-3 leading-tight">
+            Let's build your next interface.
+          </h2>
           <p className="text-gray-400 mt-4 max-w-lg">
             Open to freelance work and full-time roles. The fastest way to reach me is email or
             WhatsApp.

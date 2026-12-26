@@ -1,4 +1,3 @@
-import Decode from "./Decode";
 import { useState } from "react";
 import Reveal from "./Reveal";
 
@@ -36,7 +35,9 @@ export default function FAQ() {
     >
       <Reveal className="mb-4">
         <span className="section-eyebrow">FAQ</span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3"><Decode text={"Common questions."} /></h2>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
+          Common questions.
+        </h2>
       </Reveal>
       <Reveal className="faq-list max-w-3xl">
         {FAQS.map((item, index) => (

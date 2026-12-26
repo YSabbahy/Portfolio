@@ -3,8 +3,6 @@
 .about-fact-label,.contact-link-label,.stat-label{font-size:.74rem}
 .project-tags span,.project-links a{font-size:.78rem}
 .project-body p{font-size:.95rem}
-/* 2. scroll cue really hides */
-.scroll-cue.is-hidden{animation:none;opacity:0}
 /* 3. cursor glow on buttons and cards */
 .cursor-ring.is-hover,.cursor-ring.is-view,.cursor-ring.is-link,.cursor-ring.is-button{box-shadow:0 0 22px rgba(var(--red-rgb),.55)}
 /* 4. bigger, brighter project images */
@@ -15,19 +13,17 @@
 @media (max-width:640px){.project-media,.project-card--featured .project-media{height:auto}}
 /* 5. faster card entrance */
 @media (prefers-reduced-motion:no-preference){.project-grid .project-card.is-in{animation-duration:1.5s}}
-/* 6. visible section numbers */
-.section-block::before{-webkit-text-stroke:1.5px rgba(var(--red-rgb),.5)}
-/* 7. hieroglyph decode, gold only while decoding */
-.decode{position:relative;display:inline-block}
-.decode-ghost{visibility:hidden}
-.decode-live{position:absolute;left:0;top:0;white-space:nowrap;color:#e3b85c;-webkit-text-fill-color:#e3b85c;font-family:'Noto Sans Egyptian Hieroglyphs','Bricolage Grotesque',sans-serif;font-size:.85em}
 /* 8. tighter spacing, calmer eyebrows, one motion speed */
 .section-block{padding-top:5rem!important;padding-bottom:5rem!important}
 .section-eyebrow{color:#ee7373}
 .reveal{transition-duration:.6s}
-/* 9. intro pyramid; decode follows the theme colour */
-.intro{position:fixed;inset:0;z-index:6000;background:var(--bg);animation:introOut .7s ease 2.7s forwards}
+/* 9. intro pyramid */
+.intro{position:fixed;inset:0;z-index:6000;background:var(--bg);animation:introOut .8s ease 3.6s forwards}
 .intro canvas{width:100%;height:100%}
 .intro-skip{position:absolute;bottom:24px;right:24px;color:var(--muted);font-size:.85rem;padding:8px 14px}
 @keyframes introOut{to{opacity:0;pointer-events:none}}
-.decode-live{color:var(--red);-webkit-text-fill-color:var(--red)}
+/* plain white name, full-strength navbar beam */
+.name-gradient{background:none!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important}
+.floating-nav::before{opacity:1!important}
+.intro{z-index:2147483000!important}
+.cursor-dot,.cursor-ring{z-index:2147483001!important}
