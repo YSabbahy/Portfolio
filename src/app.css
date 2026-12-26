@@ -304,7 +304,14 @@ html[data-theme=blue]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www
 /* Darker navbar so text scrolling behind it stays out of the way. */
 .floating-nav { background: var(--nav-glass-strong); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
 
-/* Shorter card entrance: 0.7s each with a small stagger. */
+
+
+/* All cards enter together and finish in 2s. Paste at the very END of app.css. */
 @media (prefers-reduced-motion: no-preference) {
-  .project-grid .project-card.is-in { animation-duration: .7s; animation-delay: calc(var(--card-delay, 0ms) * .3); }
+  .project-grid .project-card.is-in {
+    animation-duration: 2s;
+    animation-delay: 0s;
+    transition-delay: 0s;
+  }
 }
+ 
