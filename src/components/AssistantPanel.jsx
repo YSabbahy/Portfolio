@@ -279,29 +279,6 @@ const QA = [
   },
 ];
 
-// Ignore case, punctuation and common Arabic spelling differences.
-const normalize = (t) =>
-  t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[?؟!.,،]/g, " ").trim();
-
-// Common words that would match almost every question.
-const STOP = new Set("ايه هو هي في من عن علي مع ده دي is he his the to of in do does what can how are".split(" "));
-
-// Arabic spellings of the tech names visitors are likely to type.
-const ALIASES = [["جافا سكريبت", "javascript"], ["جافاسكريبت", "javascript"], ["رياكت", "react"], ["ريأكت", "react"], ["تايلويند", "tailwind"], ["تايب سكريبت", "typescript"], ["جيت هاب", "github"]];
-
-const search = (query) => {
-  const aliased = ALIASES.reduce((t, [ar, en]) => t.replaceAll(normalize(ar), en), normalize(query));
-  const words = aliased.split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
-  return QA.map((item) => {
-    const text = normalize([...item.en, ...item.ar].join(" "));
-    return { item, score: words.filter((w) => text.includes(w)).length };
-  })
-    .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 6)
-    .map((r) => r.item);
-};
-
 const GREETING = {
   role: "assistant",
   content: "Hi! Pick a question below to learn about Youssef.",
@@ -328,7 +305,6 @@ export default function AssistantPanel({ open, onClose }) {
   const [copied, setCopied] = useState(null);
   const [lang, setLang] = useState("en");
   const [cat, setCat] = useState("about");
-  const [query, setQuery] = useState("");
   const listRef = useRef(null);
 
   // Keep the newest message in view.
@@ -348,9 +324,6 @@ export default function AssistantPanel({ open, onClose }) {
     const [question, answer] = item[lang];
     setMessages((m) => [...m, { role: "user", content: question, lang }, { role: "assistant", content: answer, actions: item.actions, lang }]);
   };
-
-  const typed = query.trim();
-  const shown = typed ? search(typed) : QA.filter((item) => item.cat === cat);
 
   const afterNav = () => {
     if (window.matchMedia("(max-width: 640px)").matches) onClose();
@@ -474,7 +447,7 @@ export default function AssistantPanel({ open, onClose }) {
       <div className="ai-menu">
         <div className="ai-tabs">
           {CATEGORIES.map((c) => (
-            <button type="button" className={`ai-tab${cat === c.id ? " is-active" : ""}`} aria-pressed={cat === c.id} key={c.id} onClick={() => { setCat(c.id); setQuery(""); }}>
+            <button type="button" className={`ai-tab${cat === c.id ? " is-active" : ""}`} aria-pressed={cat === c.id} key={c.id} onClick={() => setCat(c.id)}>
               {c[lang]}
             </button>
           ))}
@@ -482,25 +455,12 @@ export default function AssistantPanel({ open, onClose }) {
             {lang === "en" ? "عربي" : "English"}
           </button>
         </div>
-        <input
-          type="search"
-          className="ai-search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={lang === "ar" ? "دوّر على سؤالك..." : "Search your question..."}
-          aria-label={lang === "ar" ? "دوّر على سؤال" : "Search questions"}
-        />
         <div className="ai-questions">
-          {shown.map((item) => (
+          {QA.filter((item) => item.cat === cat).map((item) => (
             <button type="button" className="ai-chip" key={item.en[0]} onClick={() => ask(item)}>
               {item[lang][0]}
             </button>
           ))}
-          {typed && shown.length === 0 && (
-            <a className="ai-chip" href={wa(typed)} target="_blank" rel="noopener noreferrer">
-              {lang === "ar" ? "ابعت سؤالك ليوسف على واتساب" : "Send your question to Youssef on WhatsApp"}
-            </a>
-          )}
         </div>
       </div>
       <p className="ai-foot">
