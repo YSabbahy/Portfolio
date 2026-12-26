@@ -114,9 +114,9 @@ export function useShaderField(canvasRef: RefObject<HTMLCanvasElement | null>) {
     let destroyed = false;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = canvas.clientWidth * dpr;
-      const h = canvas.clientHeight * dpr;
+      // The field is a soft gradient, so half resolution looks the same.
+      const w = Math.ceil(canvas.clientWidth * 0.5);
+      const h = Math.ceil(canvas.clientHeight * 0.5);
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -129,13 +129,18 @@ export function useShaderField(canvasRef: RefObject<HTMLCanvasElement | null>) {
       mouse = [(e.clientX - rect.left) / rect.width, 1 - (e.clientY - rect.top) / rect.height];
     };
 
-    const render = () => {
+    let last = 0;
+    const render = (now: number) => {
       if (destroyed || document.hidden) {
         raf = null;
         return;
       }
+      raf = requestAnimationFrame(render);
+      if (now - last < 32) return; // about 30 fps
+      last = now;
+      if (document.documentElement.dataset.mode === "light") return; // canvas is hidden
       resize();
-      frame += 1;
+      frame += 2; // same drift speed at half the frame rate
       gl.uniform2f(uResolution, canvas.width, canvas.height);
       gl.uniform1f(uTime, frame);
       gl.uniform2f(uMouse, mouse[0], mouse[1]);
@@ -145,7 +150,6 @@ export function useShaderField(canvasRef: RefObject<HTMLCanvasElement | null>) {
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      raf = requestAnimationFrame(render);
     };
 
     // Tab-hidden tabs still tick rAF in most browsers (just throttled), which

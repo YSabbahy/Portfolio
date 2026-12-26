@@ -77,14 +77,14 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
 
   essence: {
     overview:
-      "Essence is a full luxury fragrance storefront — a cohesive, multi-page e-commerce experience covering the whole shopping flow from product catalog to checkout.",
+      "Essence is a full luxury fragrance storefront — a cohesive, multi-page e-commerce experience from the product catalog to the order form.",
     type: "E-commerce",
     technologies: ["React", "TypeScript", "Vite", ".NET API (not hosted)"],
     experience: [
       "A product catalog styled for a luxury fragrance brand",
       "Dark mode",
-      "Cart",
-      "Checkout flow",
+      "Wishlist",
+      "Order, contact and newsletter forms",
       "Auth pages (sign in / sign up)",
     ],
     designDirection:
@@ -92,7 +92,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
     keyFeatures: [
       "Multi-page catalog and product presentation",
       "Dark mode toggle",
-      "Cart and checkout flow",
+      "Wishlist and order form",
       "Auth pages (frontend only)",
     ],
     technicalImplementation:
@@ -100,7 +100,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
     challenges:
       "Moving a multi-page plain JavaScript site to typed React components with client-side routing.",
     result:
-      "A complete, browsable luxury e-commerce front end — every core page in the shopping flow exists and is styled, not just the homepage.",
+      "A complete, browsable luxury e-commerce front end — every core page exists and is styled, not just the homepage.",
   },
 
   orbitax: {

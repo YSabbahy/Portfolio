@@ -27,3 +27,9 @@
 .floating-nav::before{opacity:1!important}
 .intro{z-index:2147483000!important}
 .cursor-dot,.cursor-ring{z-index:2147483001!important}
+
+/* Contact starts with a full-width panel, so lift its "08" clear of it */
+#contact.section-block::before{top:-.45em}
+
+/* Keep the floating "Ask me" button off the footer text */
+footer.footer-block{padding-bottom:6rem}
