@@ -21,7 +21,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "racecore",
-    video: `${BASE}videos/race.mp4`,
+    video: `${BASE}videos/race-v2.mp4`,
     name: "RaceCore",
     liveUrl: "https://ysabbahy.github.io/Racecore/",
     codeUrl: "https://github.com/YSabbahy/Racecore",

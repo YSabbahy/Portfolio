@@ -351,9 +351,7 @@ h2{letter-spacing:-.025em}
 
 @media (max-width:767px){.code-line-content{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}
 
-/* Featured card: the media box keeps the clip's own shape, so nothing gets cropped. */
-@media (min-width:1024px){
-.project-featured-row .project-card--featured{grid-template-columns:1.8fr 1fr}
-.project-featured-row .project-media-link{height:auto;min-height:0;align-self:center}
-.project-featured-row .project-media-link .project-media{flex:none;height:auto;min-height:0;aspect-ratio:960/442}
-}
+/* Featured card: the clip spans the whole card at its own shape, text sits below. */
+.project-featured-row .project-card--featured{display:block}
+.project-featured-row .project-card--featured .project-media-link{display:block;height:auto;min-height:0}
+.project-featured-row .project-card--featured .project-media-link .project-media{height:auto;min-height:0;aspect-ratio:960/442}
