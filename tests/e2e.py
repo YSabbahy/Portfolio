@@ -57,10 +57,10 @@ with sync_playwright() as p:
     check("filter: back to All shows all 4 cards VISIBLE (user's bug)",
           len(cards) == 4 and all(c["opacity"] > 0.9 for c in cards), cards)
 
-    for label, expected in [("React", ["Essence", "Kemet Protocol", "RaceCore"]), ("Landing Page", ["OrbitaX"]),
+    for label, expected in [("React", ["Essence", "Kemet Protocol", "RaceCore", "Royal Checkers"]), ("Game", ["Royal Checkers"]),
                             ("Interactive", ["Kemet Protocol"]), ("E-commerce", ["Essence", "RaceCore"]),
-                            ("All", ["Essence", "Kemet Protocol", "OrbitaX", "RaceCore"]),
-                            ("Interactive", ["Kemet Protocol"]), ("All", ["Essence", "Kemet Protocol", "OrbitaX", "RaceCore"])]:
+                            ("All", ["Essence", "Kemet Protocol", "RaceCore", "Royal Checkers"]),
+                            ("Interactive", ["Kemet Protocol"]), ("All", ["Essence", "Kemet Protocol", "RaceCore", "Royal Checkers"])]:
         page.click(f".filter-chip:has-text('{label}')")
         page.wait_for_timeout(1200 if label != "All" else 5200)
         cards = visible_cards(page)
@@ -68,7 +68,7 @@ with sync_playwright() as p:
         check(f"filter sequence -> {label}", got == expected and all(c["opacity"] > 0.9 for c in cards), cards if got != expected or any(c['opacity'] <= 0.9 for c in cards) else "")
 
     # rapid clicking
-    for label in ["React", "All", "E-commerce", "All", "Landing Page", "All"]:
+    for label in ["React", "All", "E-commerce", "All", "Game", "All"]:
         page.click(f".filter-chip:has-text('{label}')")
         page.wait_for_timeout(120)
     page.wait_for_timeout(5500)

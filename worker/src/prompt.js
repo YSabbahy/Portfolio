@@ -1,6 +1,6 @@
 import { KNOWLEDGE } from "./knowledge.js";
 
-export const PROJECT_IDS = ["kemet-protocol", "racecore", "essence", "orbitax"];
+export const PROJECT_IDS = ["kemet-protocol", "racecore", "essence", "royal-checkers"];
 export const SECTIONS = ["about", "projects", "skills", "journey", "process", "contact"];
 export const LINK_TARGETS = ["resume_pdf", "resume_page", "github", "linkedin", "whatsapp", "email"];
 

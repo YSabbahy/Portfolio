@@ -116,7 +116,7 @@ media capabilities exactly as the original did.
   `index.html`) makes deep links and page refreshes work correctly once
   deployed.
 - **Case studies** — `src/data/caseStudies.js` holds honest, non-fabricated
-  write-ups for all four real projects (Essence, RaceCore, OrbitaX, Kemet
+  write-ups for all four real projects (Essence, RaceCore, Royal Checkers, Kemet
   Protocol), each with its own page (Overview, Experience, Design Direction,
   Key Features, Technical Implementation, Challenges, Result).
 - **Command Palette** — `Ctrl/Cmd + K` (or the ⌘K button in the navbar) opens
@@ -134,7 +134,7 @@ media capabilities exactly as the original did.
   added around the routed page content.
 
 None of this changes the four real projects themselves — RaceCore, Essence,
-OrbitaX and Kemet Protocol are described only from their own README/source,
+Royal Checkers and Kemet Protocol are described only from their own README/source,
 never invented. See `src/data/caseStudies.js` for exactly what's claimed
 about each.
 

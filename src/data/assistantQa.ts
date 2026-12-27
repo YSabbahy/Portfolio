@@ -62,14 +62,14 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["What are his skills?", "HTML, CSS, JavaScript, TypeScript, React and Tailwind, with Vite, React Router and Git."],
-    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و TypeScript و React و Tailwind، ومعاهم Vite و React Router و Git."],
+    en: ["What are his skills?", "HTML, CSS, JavaScript, TypeScript, React, Tailwind and Three.js, with Vite, React Router and Git."],
+    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و TypeScript و React و Tailwind و Three.js، ومعاهم Vite و React Router و Git."],
     actions: [toSection("skills")],
   },
   {
     cat: "skills",
-    en: ["Does he know React?", "Yes. RaceCore, Kemet Protocol, Essence and this portfolio are built with React."],
-    ar: ["يعرف React؟", "أيوه، RaceCore و Kemet Protocol و Essence والبورتفوليو ده معمولين بـ React."],
+    en: ["Does he know React?", "Yes. RaceCore, Kemet Protocol, Essence, Royal Checkers and this portfolio are built with React."],
+    ar: ["يعرف React؟", "أيوه، RaceCore و Kemet Protocol و Essence و Royal Checkers والبورتفوليو ده معمولين بـ React."],
     actions: [project("racecore")],
   },
   {
@@ -92,9 +92,9 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["Show me his projects", "Four personal projects: RaceCore, Kemet Protocol, Essence and OrbitaX."],
-    ar: ["وريني مشاريعه", "4 مشاريع شخصية: RaceCore و Kemet Protocol و Essence و OrbitaX."],
-    actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
+    en: ["Show me his projects", "Four personal projects: RaceCore, Kemet Protocol, Essence and Royal Checkers."],
+    ar: ["وريني مشاريعه", "4 مشاريع شخصية: RaceCore و Kemet Protocol و Essence و Royal Checkers."],
+    actions: ["racecore", "kemet-protocol", "essence", "royal-checkers"].map(project),
   },
   {
     cat: "projects",
@@ -104,8 +104,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["What is Kemet Protocol?", "An interactive sci-fi archive about ancient Egyptian history, built with React and TypeScript, with a bilingual FAQ assistant."],
-    ar: ["ايه هو Kemet Protocol؟", "أرشيف تفاعلي بستايل sci-fi عن تاريخ مصر القديمة، معمول بـ React و TypeScript، وفيه مساعد أسئلة بالعربي والإنجليزي."],
+    en: ["What is Kemet Protocol?", "A sci-fi archive of Egyptian history with 375 sites across 9 regions, built with React, TypeScript, Vite and Tailwind CSS, with a bilingual FAQ assistant."],
+    ar: ["ايه هو Kemet Protocol؟", "أرشيف بستايل sci-fi عن تاريخ مصر، فيه 375 موقع في 9 مناطق، معمول بـ React و TypeScript و Vite و Tailwind CSS، وفيه مساعد أسئلة بالعربي والإنجليزي."],
     actions: [project("kemet-protocol")],
   },
   {
@@ -116,9 +116,9 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["What is OrbitaX?", "A space-tourism landing page styled with Tailwind CSS."],
-    ar: ["ايه هو OrbitaX؟", "صفحة هبوط لسياحة الفضاء معمولة بـ Tailwind CSS."],
-    actions: [project("orbitax")],
+    en: ["What is Royal Checkers?", "A 3D checkers game against a Minimax / Alpha-Beta AI, built with React, TypeScript and Three.js."],
+    ar: ["ايه هو Royal Checkers؟", "لعبة داما 3D ضد AI بخوارزمية Minimax و Alpha-Beta، معمولة بـ React و TypeScript و Three.js."],
+    actions: [project("royal-checkers")],
   },
   {
     cat: "projects",
@@ -134,9 +134,9 @@ export const QA: QaItem[] = [
   },
   {
     cat: "hire",
-    en: ["Can he build a landing page?", "Yes. OrbitaX is a landing page example."],
-    ar: ["يعمل landing page؟", "أيوه، OrbitaX مثال على صفحة هبوط."],
-    actions: [project("orbitax"), email],
+    en: ["Can he build a game?", "He built Royal Checkers, a 3D browser game with its own AI."],
+    ar: ["يعمل ألعاب؟", "عمل Royal Checkers، لعبة 3D في المتصفح ليها AI خاص بيها."],
+    actions: [project("royal-checkers"), email],
   },
   {
     cat: "hire",
@@ -206,14 +206,14 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["Does he know Tailwind?", "Yes. RaceCore, Kemet Protocol, OrbitaX and this portfolio use Tailwind CSS."],
-    ar: ["يعرف Tailwind؟", "أيوه، RaceCore و Kemet Protocol و OrbitaX والبورتفوليو ده بيستخدموا Tailwind CSS."],
-    actions: [project("orbitax")],
+    en: ["Does he know Tailwind?", "Yes. RaceCore, Kemet Protocol and this portfolio use Tailwind CSS."],
+    ar: ["يعرف Tailwind؟", "أيوه، RaceCore و Kemet Protocol والبورتفوليو ده بيستخدموا Tailwind CSS."],
+    actions: [project("racecore")],
   },
   {
     cat: "skills",
-    en: ["Does he know TypeScript?", "Yes. This portfolio, Essence and Kemet Protocol are written in TypeScript."],
-    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و Essence و Kemet Protocol مكتوبين بـ TypeScript."],
+    en: ["Does he know TypeScript?", "Yes. This portfolio, Essence, Kemet Protocol and Royal Checkers are written in TypeScript."],
+    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و Essence و Kemet Protocol و Royal Checkers مكتوبين بـ TypeScript."],
     actions: [email, whatsapp],
   },
   {
@@ -224,9 +224,9 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["Which project uses no framework?", "OrbitaX: plain HTML with Tailwind CSS."],
-    ar: ["أنهي مشروع من غير framework؟", "OrbitaX: HTML عادي مع Tailwind CSS."],
-    actions: [project("kemet-protocol")],
+    en: ["Which project has an AI?", "Royal Checkers: you play against a Minimax / Alpha-Beta AI."],
+    ar: ["أنهي مشروع فيه AI؟", "Royal Checkers: بتلعب ضد AI بخوارزمية Minimax و Alpha-Beta."],
+    actions: [project("royal-checkers")],
   },
   {
     cat: "projects",
@@ -238,7 +238,7 @@ export const QA: QaItem[] = [
     cat: "projects",
     en: ["Can I try them live?", "Yes, all four have live demos. Essence's online demo is front-end only."],
     ar: ["ينفع أجربهم؟", "أيوه، الأربعة ليهم ديمو. وديمو Essence الأونلاين واجهة بس، من غير سيرفر."],
-    actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
+    actions: ["racecore", "kemet-protocol", "essence", "royal-checkers"].map(project),
   },
   {
     cat: "hire",
