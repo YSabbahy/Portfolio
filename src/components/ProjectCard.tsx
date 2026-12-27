@@ -6,7 +6,7 @@ import { useCardTilt } from "../hooks/useCardTilt";
 import { useClickSound } from "../hooks/useClickSound";
 import { useViewTransitionNav } from "../hooks/useViewTransitionNav";
 
-// Poster first; the clip is fetched only once the card is on screen.
+// Poster first; the clip starts loading and playing shortly before the card scrolls into view.
 function Clip({ src, poster, label }: { src: string; poster?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -19,7 +19,7 @@ function Clip({ src, poster, label }: { src: string; poster?: string; label: str
         if (!v.src) v.src = src;
         v.play().catch(() => {});
       },
-      { threshold: 0.4 },
+      { rootMargin: "400px 0px" },
     );
     io.observe(v);
     return () => io.disconnect();

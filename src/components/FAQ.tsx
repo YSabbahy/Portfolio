@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "Do you work on e-commerce sites?",
-    a: "Yes. RaceCore covers catalog, cart, checkout and demo accounts on the front end. Essence covers catalog, wishlist, order form and sign-in, with no cart or payments.",
+    a: "Yes. RaceCore covers catalog, cart, checkout, wishlist and demo accounts on the front end. Essence covers catalog, wishlist, order form and sign-in, with no cart or payments.",
   },
   {
     q: "Are your projects front-end only?",
