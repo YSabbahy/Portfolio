@@ -46,11 +46,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
 
   racecore: {
     overview:
-      "RaceCore is a fully-wired React storefront demo for superbikes and racing gear. The README's own framing is the most honest way to put it: every link in the header, footer, mobile menu and product cards goes to a real page — nothing is a dead `#` link.",
+      "RaceCore is a fully-wired React and TypeScript storefront demo for superbikes and racing gear. The README's own framing is the most honest way to put it: every link in the header, footer, mobile menu and product cards goes to a real page — nothing is a dead `#` link.",
     type: "React E-commerce (Frontend Demo)",
-    technologies: ["React", "Vite", "Tailwind CSS", "React Router"],
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Vitest"],
     experience: [
-      "Shop (/shop) — full catalog with category, subcategory, a search query (?q=) and price sorting",
+      "Shop (/shop) — a catalog of 12 products (superbikes, riding gear and parts) with category, subcategory, a search query (?q=) and price sorting",
       "Product pages (/product/:slug) — image gallery, quantity picker, add to cart, wishlist toggle, related products",
       "Cart (/cart) — persists in the browser via localStorage, with quantity editing and live totals",
       "Checkout (/checkout) → Order Confirmation — a validated form that generates an order ID",
@@ -66,10 +66,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
       "Zero dead links across header, footer, mobile menu and product cards",
       "Full catalog with filtering, subcategories and price sorting",
       "Cart, wishlist and demo account state persisted client-side via localStorage",
-      "Validated checkout flow that produces an order confirmation",
+      "Validated checkout flow that produces an order confirmation, with free shipping above $200",
+      "23 Vitest tests covering cart totals, shop filtering and the error boundary",
     ],
     technicalImplementation:
-      "Routing is handled with React Router across every page listed above. Cart, wishlist and account state live in a StoreContext and persist to localStorage. There is intentionally no backend: checkout does not charge a real card, and the account system is on-device only. The README notes that wiring in real payments, auth or an inventory database is a matter of swapping the demo logic in StoreContext.jsx, Checkout.jsx and Account.jsx for real API calls.",
+      "Written in React and TypeScript. Routing is handled with React Router, and every page except Home is lazy-loaded. Cart, wishlist and account state live in a StoreContext and persist to localStorage. There is intentionally no backend: checkout does not charge a real card, and the account system is on-device only. The README notes that wiring in real payments, auth or an inventory database is a matter of swapping the demo logic in StoreContext.tsx, Checkout.tsx and Account.tsx for real API calls. A GitHub Actions workflow runs the tests and the build before deploying to GitHub Pages.",
     challenges:
       "Making a frontend-only demo feel complete — every navigational path (header, footer, mobile menu, product cards) had to lead to a real, working page instead of a placeholder, which is normally the first thing left unfinished in a portfolio e-commerce project.",
     result:
