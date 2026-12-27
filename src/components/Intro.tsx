@@ -10,12 +10,11 @@ if (nav?.type === "reload") {
 }
 const isHome = window.location.pathname.replace(/\/$/, "") === import.meta.env.BASE_URL.replace(/\/$/, "");
 export const playIntro = !prefersReducedMotion && isHome;
-export const INTRO_MS = 4400;
+export const INTRO_MS = 3500;
 
-type V = [number, number, number];
-const APEX: V = [0, -1, 0];
-const BASE: V[] = [[-1, 0.6, -1], [1, 0.6, -1], [1, 0.6, 1], [-1, 0.6, 1]];
-const EDGES: [V, V][] = BASE.flatMap((b, i) => [[b, BASE[(i + 1) % 4]], [b, APEX]] as [V, V][]);
+// The portrait is typed out of the kind of code that built this site.
+const CODE = "const[on,setOn]=useState(true);useEffect(()=>{RaceCore();KemetProtocol();Essence();OrbitaX()},[]);return<Youssef/>;";
+
 export default function Intro() {
   const ref = useRef<HTMLCanvasElement>(null);
   const [on, setOn] = useState(playIntro);
@@ -24,114 +23,129 @@ export default function Intro() {
     const cv = ref.current;
     const g = cv?.getContext("2d");
     if (!on || !cv || !g) return;
-    const small = window.innerWidth < 700;
-    const dpr = Math.min(window.devicePixelRatio, small ? 1.5 : 2);
     const w = window.innerWidth, h = window.innerHeight;
+    const small = w < 700;
+    const dpr = Math.min(window.devicePixelRatio, small ? 1.5 : 2);
     cv.width = w * dpr; cv.height = h * dpr; g.scale(dpr, dpr);
-    const size = Math.min(w, h) * 0.27;
     // Follows whichever of the three themes is active.
-    const rgb = getComputedStyle(document.documentElement).getPropertyValue("--red-rgb").trim() || "239,68,68";
-
-    // One pre-rendered glow is far cheaper than shadowBlur on thousands of dots.
-    const glow = document.createElement("canvas");
-    glow.width = glow.height = 32;
-    const gg = glow.getContext("2d")!;
-    const grad = gg.createRadialGradient(16, 16, 0, 16, 16, 16);
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.2, `rgba(${rgb},0.95)`);
-    grad.addColorStop(1, `rgba(${rgb},0)`);
-    gg.fillStyle = grad; gg.fillRect(0, 0, 32, 32);
-
-    const r = Math.random;
-    // Stone courses: most dots sit on the rims of 16 levels, bottom builds first.
-    const dust = Array.from({ length: small ? 900 : 2200 }, (_, i) => {
-      const level = i % 16, k = 1 - level / 16, side = (i >> 4) % 4, u = r() * 2 - 1;
-      const [x, z] = [[u, -1], [1, u], [u, 1], [-1, u]][side];
-      return {
-        t: [x * k, 0.65 - (level / 16) * 1.65, z * k] as V,
-        a: r() * Math.PI * 2, rad: 1.5 + r() * 3, y: (r() - 0.5) * 3,
-        d: level * 0.07 + r() * 0.25, s: 0.5 + r(),
-      };
-    });
-    const stars = Array.from({ length: small ? 120 : 260 }, () => ({ x: r() - 0.5, y: r() - 0.5, z: r() }));
+    const css = getComputedStyle(document.documentElement);
+    const rgb = css.getPropertyValue("--red-rgb").trim() || "239,68,68";
+    const ink = css.getPropertyValue("--text").trim() || "#fff";
 
     const clamp = (x: number) => Math.min(Math.max(x, 0), 1);
-    const ease = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+    const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
     const start = performance.now();
     let raf = 0;
-    const draw = (now: number) => {
-      const s = (now - start) / 1000;
-      const dive = Math.pow(clamp((s - 3.2) / 1.2), 3);
-      const zoom = 1 + dive * 14;
-      const rot = 0.4 + s * 0.55 + dive * 1.5;
-      const cx = w / 2, cy = h / 2;
-      const project = ([x, y, z]: V) => {
-        const rx = x * Math.cos(rot) - z * Math.sin(rot);
-        const rz = x * Math.sin(rot) + z * Math.cos(rot);
-        const p = 4 / (4 + rz);
-        return [cx + rx * size * p * zoom, cy + (y + rz * 0.22) * size * p * zoom, p];
-      };
-      const dot = (x: number, y: number, d: number, alpha: number) => {
-        g.globalAlpha = alpha;
-        g.drawImage(glow, x - d / 2, y - d / 2, d, d);
-      };
-      g.globalCompositeOperation = "source-over";
-      g.globalAlpha = 1;
-      g.clearRect(0, 0, w, h);
-      g.globalCompositeOperation = "lighter";
+    const end = window.setTimeout(() => setOn(false), INTRO_MS);
 
-      stars.forEach((q) => {
-        const z = (((q.z - s * 0.06 - dive * 1.2) % 1) + 1) % 1 + 0.08;
-        dot(cx + (q.x * w * 0.6) / z, cy + (q.y * h * 0.6) / z, 5 - z * 3, 0.55 * (1 - z / 1.1));
-      });
-
-      const built = ease((s - 1.7) / 0.6);
-      const apex = project(APEX);
-      // Faces and edges light up once the stones are in place.
-      EDGES.forEach(([a, b], i) => {
-        const [x1, y1] = project(a), [x2, y2] = project(b);
-        g.globalAlpha = built * (1 - dive);
-        if (i % 2 === 0) {
-          g.fillStyle = `rgba(${rgb},0.07)`;
-          g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(apex[0], apex[1]); g.fill();
+    const img = new Image();
+    img.onerror = () => setOn(false);
+    img.onload = () => {
+      // Sample the portrait: one particle for every visible cell.
+      const cols = small ? 52 : 72;
+      const rows = Math.round((cols * img.height) / img.width);
+      const off = document.createElement("canvas");
+      off.width = cols; off.height = rows;
+      const og = off.getContext("2d", { willReadFrequently: true })!;
+      og.drawImage(img, 0, 0, cols, rows);
+      const px = og.getImageData(0, 0, cols, rows).data;
+      const dots: { u: number; v: number; light: number; color: string; fx: number; fy: number; delay: number }[] = [];
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = (y * cols + x) * 4;
+          if (px[i + 3] < 128) continue;
+          const light = (px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11) / 255;
+          const angle = Math.random() * Math.PI * 2;
+          const far = Math.max(w, h) * (0.4 + Math.random() * 0.5);
+          dots.push({
+            u: x / cols, v: y / rows, light,
+            color: `rgb(${[0, 1, 2].map((c) => Math.min(255, Math.round(px[i + c] * 1.2 + 35))).join(",")})`,
+            fx: w / 2 + Math.cos(angle) * far,
+            fy: h / 2 + Math.sin(angle) * far,
+            delay: (y / rows) * 0.5 + Math.random() * 0.3,
+          });
         }
-        [[7, 0.18], [1.5, 0.95]].forEach(([width, alpha]) => {
-          g.lineWidth = width; g.strokeStyle = `rgba(${rgb},${alpha})`;
-          g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
-        });
-      });
-
-      dust.forEach((q) => {
-        const k = ease((s - q.d) / 1.1);
-        const angle = q.a + s * 2.2;
-        const from: V = [Math.cos(angle) * q.rad, q.y, Math.sin(angle) * q.rad];
-        const [x, y, p] = project(from.map((v, i) => v + (q.t[i] - v) * k) as V);
-        dot(x, y, (3 + q.s * 3) * p * (1 + dive * 2), 0.75 * (1 - dive * 0.7));
-      });
-
-      // Beam from the capstone, then a shockwave across the ground.
-      const flash = ease((s - 2.1) / 0.45) * (1 - dive);
-      if (flash > 0) {
-        const beam = g.createLinearGradient(apex[0] - 40, 0, apex[0] + 40, 0);
-        beam.addColorStop(0, `rgba(${rgb},0)`);
-        beam.addColorStop(0.5, `rgba(${rgb},0.8)`);
-        beam.addColorStop(1, `rgba(${rgb},0)`);
-        g.globalAlpha = flash; g.fillStyle = beam;
-        g.fillRect(apex[0] - 40, apex[1] * (1 - flash), 80, apex[1] * flash);
-        dot(apex[0], apex[1], 130 + Math.sin(s * 9) * 18, flash);
       }
-      const wave = clamp((s - 2.2) / 1);
-      if (wave > 0 && wave < 1) {
-        g.globalAlpha = 1 - wave; g.lineWidth = 3; g.strokeStyle = `rgb(${rgb})`;
-        g.beginPath();
-        g.ellipse(cx, cy + size * 0.65, size * (1 + wave * 4), size * (0.28 + wave), 0, 0, Math.PI * 2);
-        g.stroke();
-      }
-      if (s * 1000 < INTRO_MS) raf = requestAnimationFrame(draw);
-      else setOn(false);
+
+      const ratio = img.height / img.width;
+      const bigW = Math.min(w * 0.86, (h * 0.62) / ratio);
+      const big = { x: (w - bigW) / 2, y: h * 0.42 - (bigW * ratio) / 2, w: bigW };
+
+      // Every glyph is rendered once here; each frame only copies pixels.
+      const gs = Math.ceil((bigW / cols) * 1.35 * dpr);
+      const atlas = document.createElement("canvas");
+      const chars = [...new Set(CODE)];
+      const per = Math.ceil(Math.sqrt(chars.length + dots.length));
+      atlas.width = atlas.height = per * gs;
+      const ag = atlas.getContext("2d")!;
+      ag.font = `700 ${gs}px ui-monospace, Menlo, Consolas, monospace`;
+      ag.textAlign = "center";
+      ag.textBaseline = "middle";
+      const put = (n: number, ch: string, color: string) => {
+        ag.fillStyle = color;
+        ag.fillText(ch, (n % per) * gs + gs / 2, Math.floor(n / per) * gs + gs / 2);
+      };
+      chars.forEach((ch, n) => put(n, ch, `rgb(${rgb})`));
+      const themed = [...CODE].map((ch) => chars.indexOf(ch));
+      dots.forEach((d, i) => put(chars.length + i, CODE[i % CODE.length], d.color));
+      const caption = Math.min(big.y + bigW * ratio + 46, h - 80);
+      const font = css.getPropertyValue("--font-display") || "system-ui, sans-serif";
+
+      const draw = (now: number) => {
+        const s = (now - start) / 1000;
+        // The real photo in the hero is where the particles land.
+        const hero = document.querySelector(".portrait-media img")?.getBoundingClientRect();
+        const to = hero && hero.width > 0 && hero.top < h ? { x: hero.left, y: hero.top, w: hero.width } : big;
+        const fly = ease((s - 2.35) / 0.9);
+        const box = {
+          x: big.x + (to.x - big.x) * fly,
+          y: big.y + (to.y - big.y) * fly,
+          w: big.w + (to.w - big.w) * fly,
+        };
+        const boxH = box.w * ratio;
+        const cell = box.w / cols;
+        // A scan line turns the code into the real photo.
+        const scan = clamp((s - 1.75) / 0.6);
+
+        g.clearRect(0, 0, w, h);
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          if (d.v < scan) continue;
+          const k = ease((s - d.delay * 0.6) / 0.9);
+          const x = d.fx + (box.x + d.u * box.w - d.fx) * k;
+          const y = d.fy + (box.y + d.v * boxH - d.fy) * k;
+          const n = k > 0.92 ? chars.length + i : themed[i % CODE.length];
+          g.drawImage(atlas, (n % per) * gs, Math.floor(n / per) * gs, gs, gs, x, y, cell * 1.35, cell * 1.35);
+        }
+        if (scan > 0) {
+          g.drawImage(img, 0, 0, img.width, img.height * scan, box.x, box.y, box.w, boxH * scan);
+          if (scan < 1) {
+            g.fillStyle = `rgb(${rgb})`;
+            g.fillRect(box.x, box.y + scan * boxH, box.w, 2);
+          }
+        }
+        const name = ease((s - 0.9) / 0.4) * (1 - fly);
+        if (name > 0) {
+          g.globalAlpha = name;
+          g.fillStyle = ink;
+          g.textAlign = "center";
+          g.font = `800 ${Math.min(w * 0.085, 48)}px ${font}`;
+          g.fillText("Youssef Sabbahy", w / 2, caption);
+          g.font = `500 ${Math.min(w * 0.042, 19)}px ${font}`;
+          g.fillText("I don't just write code. I make it feel alive.", w / 2, caption + 36);
+          g.globalAlpha = 1;
+        }
+        if (s * 1000 < INTRO_MS) raf = requestAnimationFrame(draw);
+      };
+      raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
+    img.src = `${import.meta.env.BASE_URL}images/profile-cutout.webp`;
+
+    return () => {
+      img.onload = img.onerror = null;
+      cancelAnimationFrame(raf);
+      clearTimeout(end);
+    };
   }, [on]);
 
   if (!on) return null;

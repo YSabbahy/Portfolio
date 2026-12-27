@@ -38,8 +38,9 @@ export default function CaseStudy() {
     );
   }
 
-  const currentIndex = PROJECTS.findIndex((p) => p.id === id);
-  const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+  const withStudy = PROJECTS.filter((p) => !p.noCaseStudy);
+  const currentIndex = withStudy.findIndex((p) => p.id === id);
+  const nextProject = withStudy[(currentIndex + 1) % withStudy.length];
 
   return (
     <article className="px-6 md:px-16 max-w-5xl mx-auto relative z-10 pt-40 pb-24">

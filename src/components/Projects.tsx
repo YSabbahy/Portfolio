@@ -28,8 +28,8 @@ export default function Projects() {
         <span className="section-eyebrow">Selected Work</span>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">Projects</h2>
         <p className="text-gray-400 mt-3 max-w-xl">
-          Four real front-end builds — from full e-commerce flows to a concept-driven landing
-          page. Every project has a full case study.
+          From full e-commerce flows to a concept-driven landing page and a game with an AI
+          opponent.
         </p>
         <div className="filter-row" role="group" aria-label="Filter projects by category">
           {FILTERS.map((filter) => (
@@ -60,7 +60,7 @@ export default function Projects() {
           {otherProjects.length > 0 && (
             <div
               className="project-others"
-              style={{ "--cols": Math.min(otherProjects.length, 3) } as React.CSSProperties}
+              style={{ "--cols": otherProjects.length === 4 ? 2 : Math.min(otherProjects.length, 3) } as React.CSSProperties}
             >
               {otherProjects.map((project) => (
                 <ProjectCard key={project.id} project={project} />

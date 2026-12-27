@@ -75,8 +75,8 @@ export default function Resume() {
             <p className="journey-desc">{p.description}</p>
             <p className="flex gap-4 mt-2 text-sm underline">
               <Link to={`/project/${p.id}`}>Case study</Link>
-              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live demo</a>
-              <a href={p.codeUrl} target="_blank" rel="noopener noreferrer">Code</a>
+              {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live demo</a>}
+              {p.codeUrl && <a href={p.codeUrl} target="_blank" rel="noopener noreferrer">Code</a>}
             </p>
           </div>
         ))}

@@ -42,7 +42,7 @@ export default function CommandPalette() {
       },
       { id: "resume-page", label: "Interactive Resume", hint: "Page", action: () => navigate("/resume") },
       { id: "contact", label: "Contact", hint: "Section", action: () => goHome("#contact") },
-      ...PROJECTS.map((p) => ({
+      ...PROJECTS.filter((p) => !p.noCaseStudy).map((p) => ({
         id: `case-${p.id}`,
         label: `${p.name} — Case Study`,
         hint: "Project",

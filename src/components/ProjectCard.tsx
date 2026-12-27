@@ -1,9 +1,31 @@
-import type { MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
+import { prefersReducedMotion } from "../hooks/mediaFlags";
 import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
 import { useCardTilt } from "../hooks/useCardTilt";
 import { useClickSound } from "../hooks/useClickSound";
 import { useViewTransitionNav } from "../hooks/useViewTransitionNav";
+
+// Poster first; the clip is fetched only once the card is on screen.
+function Clip({ src, poster, label }: { src: string; poster?: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!v || saveData || prefersReducedMotion) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return v.pause();
+        if (!v.src) v.src = src;
+        v.play().catch(() => {});
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
+  return <video ref={ref} aria-label={label} poster={poster} muted loop playsInline preload="none" />;
+}
 
 export default function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const { ref: tiltRef, onMouseEnter, onMouseMove, onMouseLeave } = useCardTilt();
@@ -37,7 +59,9 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         target="_blank"
       >
         <div className="project-media" style={{ viewTransitionName: `pc-media-${project.id}` }}>
-          {project.image ? (
+          {project.video ? (
+            <Clip src={project.video} poster={project.image} label={project.imageAlt} />
+          ) : project.image ? (
             <img
               alt={project.imageAlt}
               decoding="async"
@@ -73,7 +97,7 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
           >
             {project.name}
           </h3>
-          <a
+          {project.liveUrl && <a
             aria-label={`Open ${project.name} live demo`}
             className="project-arrow"
             href={project.liveUrl}
@@ -82,7 +106,7 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
             onClick={playClick}
           >
             ↗
-          </a>
+          </a>}
         </div>
         <p
           className={
@@ -99,15 +123,15 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
           ))}
         </div>
         <div className="project-links">
-          <a href={project.liveUrl} rel="noopener noreferrer" target="_blank">
+          {project.liveUrl && <a href={project.liveUrl} rel="noopener noreferrer" target="_blank">
             Live Demo ↗
-          </a>
-          <a href={project.codeUrl} rel="noopener noreferrer" target="_blank">
+          </a>}
+          {project.codeUrl && <a href={project.codeUrl} rel="noopener noreferrer" target="_blank">
             Code
-          </a>
-          <Link className="project-cs-link" to={caseStudyPath} onClick={handleCaseStudyClick}>
+          </a>}
+          {!project.noCaseStudy && <Link className="project-cs-link" to={caseStudyPath} onClick={handleCaseStudyClick}>
             Case Study →
-          </Link>
+          </Link>}
         </div>
       </div>
     </div>

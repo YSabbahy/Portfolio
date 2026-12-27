@@ -3,8 +3,10 @@ const BASE = import.meta.env.BASE_URL;
 export type Project = {
   id: string;
   name: string;
-  liveUrl: string;
-  codeUrl: string;
+  liveUrl?: string;
+  codeUrl?: string;
+  video?: string;
+  noCaseStudy?: boolean;
   image?: string;
   imageSrcSet?: string;
   imageAlt: string;
@@ -19,6 +21,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "racecore",
+    video: `${BASE}videos/race.mp4`,
     name: "RaceCore",
     liveUrl: "https://ysabbahy.github.io/Racecore/",
     codeUrl: "https://github.com/YSabbahy/Racecore",
@@ -33,6 +36,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "kemet-protocol",
+    video: `${BASE}videos/kemet.mp4`,
     name: "Kemet Protocol",
     liveUrl: "https://ysabbahy.github.io/Kemet_Protocol/",
     codeUrl: "https://github.com/YSabbahy/Kemet_Protocol",
@@ -47,6 +51,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "essence",
+    video: `${BASE}videos/essence.mp4`,
     name: "Essence",
     liveUrl: "https://ysabbahy.github.io/Essence-project/",
     codeUrl: "https://github.com/YSabbahy/Essence-project",
@@ -72,5 +77,18 @@ export const PROJECTS: Project[] = [
     description:
       "A sci-fi space-tourism landing page — pricing tiers, crew profiles, testimonials and a live mission-timeline section, styled with a cyan Tailwind theme.",
     tags: ["Tailwind CSS", "Landing Page"],
+  },
+  {
+    id: "royal-checkers",
+    name: "Royal Checkers",
+    video: `${BASE}videos/royal.mp4`,
+    image: `${BASE}images/royal-thumb.webp`,
+    imageAlt: "Royal Checkers — 3D checkers game against an AI opponent",
+    width: 1365,
+    height: 627,
+    noCaseStudy: true,
+    description:
+      "A 3D-look checkers game written in Python, with a minimax and alpha-beta AI opponent, four difficulty levels, three themes, undo and hints.",
+    tags: ["Python", "Game AI"],
   },
 ];
