@@ -18,25 +18,26 @@ export type CaseStudyData = {
 export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
   "kemet-protocol": {
     overview:
-      'Kemet Protocol reframes ancient-Egyptian history as a sci-fi "data archive" — a terminal-style interface you explore instead of a page you scroll past. The Sphinx, the pyramids and the Rosetta Stone are each presented as a decoded file, with a bilingual FAQ assistant and ambient sound woven through the experience.',
+      'Kemet Protocol (Kemet 2099) reframes Egyptian history as a sci-fi "data archive" — a terminal-style interface you explore. You enter your name, the system activates, and the doors open onto 375 sites across 9 regions, from the Sphinx and the Rosetta Stone to temples, mosques and churches.',
     type: "Interactive Experience",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     experience: [
-      "Browse the pyramids, the Sphinx and the Rosetta Stone as \"decoded data archive\" files",
-      "Ask the KEMET assistant: curated questions and answers in English and Arabic",
-      "Ambient sound and a canvas cursor trail",
-      "A Neo-Pharaonic, gold-on-dark visual identity",
+      "Enter your name in a terminal intro with a voice greeting and opening doors",
+      "Browse the archive by region, or search it and open any site's file",
+      "Ask the KEMET assistant: written questions and answers in English and Arabic",
+      "Read the manifesto, the capabilities facts and a five-thousand-year timeline",
     ],
     designDirection:
       "A deliberate clash of two eras — futuristic terminal UI conventions layered over genuine ancient-Egyptian subject matter — carried through a dark, gold-accented palette rather than a generic museum-site look.",
     keyFeatures: [
-      "Sci-fi \"data archive\" framing for real historical content",
+      "Archive of 375 sites across 9 regions, with search and a region filter",
       "Bilingual (English / Arabic) FAQ assistant",
-      "Region-by-region site archive",
-      "Ambient audio and cursor-trail effects",
+      "Capabilities page with category tabs and animated counters",
+      "Contact page with WhatsApp, LinkedIn, GitHub and an email form",
+      "Background music, a voice greeting and a canvas cursor trail",
     ],
     technicalImplementation:
-      "Built with React, TypeScript and Vite, with the archive content kept in typed data and JSON files, and deployed as a static site. The assistant answers from a written FAQ file rather than a live AI model.",
+      "Built with React, TypeScript, Vite and Tailwind CSS. The archive lives in typed data and JSON files, views are switched by the URL hash, and Python scripts fetch and prepare the site photos. The assistant answers from written entries rather than a live AI model.",
     challenges:
       "Keeping a heavily-themed, animation-and-audio-driven interface readable while organising a large amount of historical content.",
     result:
@@ -85,49 +86,50 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
       "Dark mode",
       "Wishlist",
       "Search, price sorting and quick view",
+      "Men's, women's, discounts and My Signature collections",
       "Order, contact and newsletter forms",
       "Sign up, sign in and sign out (when run locally)",
     ],
     designDirection:
       "A premium, editorial presentation befitting a fragrance brand — the multi-page structure was built to feel like a cohesive site rather than a single scrolling landing page.",
     keyFeatures: [
-      "Multi-page catalog and product presentation",
+      "Catalog of 15 perfumes with discount badges",
       "Dark mode toggle",
       "Wishlist, search, sorting and quick view",
       "Cookie authentication with ASP.NET Identity (local run)",
     ],
     technicalImplementation:
-      "The whole site is built with React, TypeScript and Vite. The repository includes a .NET API for products, orders and accounts, which is not hosted, so the live demo shows a built-in product list. Sign-in uses ASP.NET Identity with an HttpOnly cookie and works when the project is run locally. There is no payment processing.",
+      "The whole site is built with React, TypeScript and Vite. The repository includes an ASP.NET Core API (.NET 10, Entity Framework Core, SQLite) for products, orders, contact messages, newsletter sign-ups and accounts, which is not hosted, so the live demo shows a built-in product list. Sign-in uses ASP.NET Identity with an HttpOnly cookie and works when the project is run locally. There is no payment processing.",
     challenges:
       "Moving a multi-page plain JavaScript site to typed React components with client-side routing.",
     result:
       "A complete, browsable luxury e-commerce front end — every core page exists and is styled, not just the homepage.",
   },
 
-  orbitax: {
+  "royal-checkers": {
     overview:
-      "OrbitaX is a sci-fi space-tourism landing page — pricing tiers, crew profiles, testimonials and a live mission-timeline section, styled around a cyan Tailwind theme.",
-    type: "Landing Page",
-    technologies: ["HTML", "Tailwind CSS", "JavaScript"],
+      "Royal Checkers is a 3D checkers game in the browser: you play against the House on a marble board with a gold frame, with a side panel showing piece counts and who is ahead. It is a web port of a game first written in Python with Panda3D.",
+    type: "3D Game",
+    technologies: ["React", "TypeScript", "Vite", "Three.js"],
     experience: [
-      "Pricing tiers for the (fictional) space-tourism offering",
-      "Crew profile cards",
-      "A testimonials section",
-      "A live mission-timeline section",
+      "Play against the AI on four levels: Squire, Knight, Sovereign and Emperor",
+      "Switch between three themes: Luxury, Velvet and Emerald",
+      "Start a new game, undo a move or ask for a hint",
+      "Orbit and zoom the camera around the board",
     ],
     designDirection:
-      "A cyan-accented, sci-fi visual identity built mainly with Tailwind CSS utility classes — the goal was a landing page with a strong single visual concept rather than a general-purpose template.",
+      "A royal table-game look: procedurally built pieces and board, gold trim and a dark backdrop, with glowing markers for legal moves and particle bursts on captures.",
     keyFeatures: [
-      "Pricing tier layout",
-      "Crew profile section",
-      "Testimonials section",
-      "Animated mission-timeline component",
+      "Negamax AI with alpha-beta pruning, iterative deepening and a transposition table",
+      "The AI runs in a Web Worker so the interface stays responsive",
+      "Mandatory captures, multi-jumps, kings and draw detection",
+      "Live evaluation bar, keyboard shortcuts and animated moves",
     ],
     technicalImplementation:
-      "Built as a single-page site styled mainly with Tailwind CSS, focused on responsive layout and visual hierarchy across the pricing, crew, testimonial and timeline sections.",
+      "Built with React, TypeScript and Vite, with Three.js for the 3D scene. The rules and AI live in their own engine module, separate from the rendering, and the React panel receives updates from the game.",
     challenges:
-      "Designing a landing page around a single strong concept (space tourism) while keeping the pricing/crew/testimonial/timeline sections visually distinct from each other on one page.",
+      "Porting a Python / Panda3D game to the web while keeping the same look, and letting the AI search without freezing the page.",
     result:
-      "A polished, single-concept landing page live on GitHub Pages, used in the portfolio to show Tailwind-driven visual design work distinct from the e-commerce projects.",
+      "A playable 3D game that shows logic and algorithm work alongside interface design.",
   },
 };

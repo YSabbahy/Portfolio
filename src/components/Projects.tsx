@@ -4,7 +4,7 @@ import { useProjectGridStagger } from "../hooks/useProjectGridStagger";
 import Reveal from "./Reveal";
 import ProjectCard from "./ProjectCard";
 
-const FILTERS = ["All", "E-commerce", "React", "Landing Page", "Interactive"];
+const FILTERS = ["All", "E-commerce", "React", "Game", "Interactive"];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -28,8 +28,8 @@ export default function Projects() {
         <span className="section-eyebrow">Selected Work</span>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">Projects</h2>
         <p className="text-gray-400 mt-3 max-w-xl">
-          Four real front-end builds — from full e-commerce flows to a concept-driven landing
-          page. Every project has a full case study.
+          Four real front-end builds — from full e-commerce flows to a 3D checkers game. Every
+          project has a full case study.
         </p>
         <div className="filter-row" role="group" aria-label="Filter projects by category">
           {FILTERS.map((filter) => (

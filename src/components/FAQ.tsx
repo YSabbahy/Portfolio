@@ -4,19 +4,19 @@ import Reveal from "./Reveal";
 const FAQS = [
   {
     q: "What technologies do you use?",
-    a: "HTML5, CSS3 and JavaScript (ES6+) and TypeScript as the foundation, React with Tailwind CSS for component-based projects, plus Vite and React Router for tooling and routing. C++ for programming/problem-solving.",
+    a: "HTML5, CSS3 and JavaScript (ES6+) and TypeScript as the foundation, React with Tailwind CSS for component-based projects, Three.js for 3D, plus Vite and React Router for tooling and routing. C++ for programming/problem-solving.",
   },
   {
     q: "What kind of front-end projects do you build?",
-    a: "Mostly e-commerce storefronts (catalog, cart, checkout, wishlist, account flows) and concept-driven landing pages / interactive experiences with a strong single visual identity.",
+    a: "Mostly e-commerce storefronts (catalog, cart, checkout, wishlist, account flows) and interactive experiences with a strong single visual identity, including a 3D browser game.",
   },
   {
     q: "Do you work on e-commerce sites?",
-    a: "Yes — Essence and RaceCore are both full e-commerce builds, covering catalog, cart, checkout and account flows on the front end.",
+    a: "Yes. RaceCore covers catalog, cart, checkout and demo accounts on the front end. Essence covers catalog, wishlist, order form and sign-in, with no cart or payments.",
   },
   {
     q: "Are your projects front-end only?",
-    a: "Yes, currently. The e-commerce projects simulate cart, checkout and account state on the client (localStorage) rather than a real backend — the READMEs are upfront about that.",
+    a: "Mostly. RaceCore simulates cart, checkout and accounts in the browser. Essence has a small ASP.NET Core API with SQLite that runs locally; its online demo is front-end only.",
   },
   {
     q: "How can someone contact you?",

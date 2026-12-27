@@ -41,7 +41,7 @@ export default function About() {
             <span className="about-block-label">What I Build</span>
             <p className="text-base text-gray-400 leading-relaxed max-w-2xl">
               Front-end interfaces and UI-focused experiences — e-commerce storefronts with real
-              cart, checkout and account flows, and concept-driven landing pages with a strong
+              cart, checkout and account flows, and interactive experiences and games with a strong
               single visual identity. React and Tailwind on the surface, careful attention to
               feel underneath.
             </p>

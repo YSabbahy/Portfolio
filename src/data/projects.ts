@@ -42,8 +42,8 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      'A sci-fi terminal interface over real ancient-Egyptian history — decoded "data archive" files on the Sphinx, the pyramids and the Rosetta Stone, with a bilingual FAQ assistant and ambient sound.',
-    tags: ["React", "TypeScript", "Interactive"],
+      'A sci-fi terminal interface over real Egyptian history — a searchable archive of 375 sites across 9 regions, with a name-entry intro, a bilingual FAQ assistant and background music.',
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Interactive"],
   },
   {
     id: "essence",
@@ -56,21 +56,21 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      "A demo luxury fragrance storefront — catalog with search, sorting and quick view, wishlist, dark mode and order form, with a .NET API (sign-in included) that runs locally.",
+      "A demo luxury fragrance storefront — catalog with discounts, search, sorting and quick view, wishlist, My Signature, dark mode and order form, with a .NET API (sign-in included) that runs locally.",
     tags: ["React", "TypeScript", "Vite", "E-commerce"],
   },
   {
-    id: "orbitax",
-    name: "OrbitaX",
-    liveUrl: "https://ysabbahy.github.io/OrbitaX/",
-    codeUrl: "https://github.com/YSabbahy/OrbitaX",
-    image: `${BASE}images/orbitax-thumb.webp`,
-    imageSrcSet: `${BASE}images/orbitax-thumb-720.webp 720w, ${BASE}images/orbitax-thumb.webp 1365w`,
-    imageAlt: "OrbitaX — sci-fi space-tourism landing page",
+    id: "royal-checkers",
+    name: "Royal Checkers",
+    liveUrl: "https://ysabbahy.github.io/royal-checkers/",
+    codeUrl: "https://github.com/YSabbahy/royal-checkers",
+    image: `${BASE}images/royal-checkers-thumb.webp`,
+    imageSrcSet: `${BASE}images/royal-checkers-thumb-720.webp 720w, ${BASE}images/royal-checkers-thumb.webp 1365w`,
+    imageAlt: "Royal Checkers — 3D checkers board and game panel",
     width: 1365,
     height: 626,
     description:
-      "A sci-fi space-tourism landing page — pricing tiers, crew profiles, testimonials and a live mission-timeline section, styled with a cyan Tailwind theme.",
-    tags: ["Tailwind CSS", "Landing Page"],
+      "A 3D checkers game against a Minimax / Alpha-Beta AI — four difficulty levels, three themes, undo and hints, built with React, TypeScript and Three.js.",
+    tags: ["React", "TypeScript", "Three.js", "Game"],
   },
 ];

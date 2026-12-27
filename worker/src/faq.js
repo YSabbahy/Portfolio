@@ -25,9 +25,9 @@ const FAQ = [
       /^(عمل|عنده) (ايه )?مشاريع( ايه)?$/,
       /^(projects|his projects|show projects|show me his work|what has he built)$/,
     ],
-    ar: "عند يوسف صباحي 4 مشاريع شخصية:\n- RaceCore: متجر تجريبي بـ React للسوبر بايكس ومعدات السباق.\n- Kemet Protocol: تجربة تفاعلية عن تاريخ مصر القديمة بـ CSS و JavaScript.\n- Essence: متجر عطور بـ React و TypeScript.\n- OrbitaX: صفحة هبوط لسياحة الفضاء بـ Tailwind CSS.",
-    en: "Youssef has 4 personal projects:\n- RaceCore: a React storefront demo for superbikes and racing gear.\n- Kemet Protocol: an interactive ancient-Egypt experience in CSS and JavaScript.\n- Essence: a fragrance store in React and TypeScript.\n- OrbitaX: a space-tourism landing page in Tailwind CSS.",
-    actions: ["racecore", "kemet-protocol", "essence", "orbitax"].map(project),
+    ar: "عند يوسف صباحي 4 مشاريع شخصية:\n- RaceCore: متجر تجريبي بـ React للسوبر بايكس ومعدات السباق.\n- Kemet Protocol: أرشيف تفاعلي لـ 375 موقع من تاريخ مصر بـ React و TypeScript.\n- Essence: متجر عطور بـ React و TypeScript.\n- Royal Checkers: لعبة داما 3D ضد AI بـ React و Three.js.",
+    en: "Youssef has 4 personal projects:\n- RaceCore: a React storefront demo for superbikes and racing gear.\n- Kemet Protocol: an interactive archive of 375 Egyptian sites in React and TypeScript.\n- Essence: a fragrance store in React and TypeScript.\n- Royal Checkers: a 3D checkers game with an AI opponent, in React and Three.js.",
+    actions: ["racecore", "kemet-protocol", "essence", "royal-checkers"].map(project),
   },
   {
     match: [

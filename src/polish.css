@@ -63,13 +63,13 @@
 .reveal {
   transition-duration: 0.6s;
 }
-/* 9. intro pyramid */
+/* 9. intro portrait */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 6000;
   background: var(--bg);
-  animation: introOut 0.8s ease 3.6s forwards;
+  animation: introOut 0.7s ease 2.8s forwards;
 }
 .intro canvas {
   width: 100%;
@@ -157,4 +157,12 @@ footer.footer-block {
     right: -16%;
     bottom: 8%;
   }
+}
+
+/* denser, clearer dots around the pointer */
+.dot-grid {
+  background-image: radial-gradient(var(--glass-40) 1px, transparent 1.5px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(600px circle at var(--mx) var(--my), #000 0%, transparent 75%);
+  mask-image: radial-gradient(600px circle at var(--mx) var(--my), #000 0%, transparent 75%);
 }
