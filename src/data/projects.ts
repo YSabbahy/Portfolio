@@ -66,6 +66,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "royal-checkers",
+    video: `${BASE}videos/royal.mp4`,
     name: "Royal Checkers",
     liveUrl: "https://ysabbahy.github.io/royal-checkers/",
     codeUrl: "https://github.com/YSabbahy/royal-checkers",
@@ -77,18 +78,5 @@ export const PROJECTS: Project[] = [
     description:
       "A 3D checkers game against a Minimax / Alpha-Beta AI — four difficulty levels, three themes, undo and hints, built with React, TypeScript and Three.js.",
     tags: ["React", "TypeScript", "Three.js", "Game"],
-  },
-  {
-    id: "royal-checkers",
-    name: "Royal Checkers",
-    video: `${BASE}videos/royal.mp4`,
-    image: `${BASE}images/royal-thumb.webp`,
-    imageAlt: "Royal Checkers — 3D checkers game against an AI opponent",
-    width: 1365,
-    height: 627,
-    noCaseStudy: true,
-    description:
-      "A 3D-look checkers game written in Python, with a minimax and alpha-beta AI opponent, four difficulty levels, three themes, undo and hints.",
-    tags: ["Python", "Game AI"],
   },
 ];
