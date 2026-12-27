@@ -7,7 +7,7 @@
 // (the GitHub activity API, Google Fonts) go straight to the network. The
 // previous version cached them cache-first, so the "live" GitHub activity feed
 // kept showing the response from the visitor's first ever visit.
-const CACHE = "portfolio-shell-v4";
+const CACHE = "portfolio-shell-v5";
 const SHELL = ["/Portfolio/", "/Portfolio/index.html", "/Portfolio/offline.html"];
 
 self.addEventListener("install", (event) => {
@@ -32,6 +32,8 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // let cross-origin hit the network
+  // Video is streamed with range requests; leave it to the browser.
+  if (request.headers.has("range") || url.pathname.endsWith(".mp4")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

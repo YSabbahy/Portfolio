@@ -18,7 +18,7 @@ function Clip({ src, poster, label }: { src: string; poster?: string; label: str
       ([e]) => {
         if (!e.isIntersecting) return;
         v.preload = "auto";
-        v.src = src;
+        if (!v.src) v.src = src;
         load.disconnect();
       },
       { rootMargin: "600px 0px" },
