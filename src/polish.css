@@ -159,10 +159,16 @@ footer.footer-block {
   }
 }
 
-/* denser, clearer dots around the pointer */
+/* a few more dots than the original, just as faint */
 .dot-grid {
-  background-image: radial-gradient(var(--glass-40) 1px, transparent 1.5px);
-  background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(600px circle at var(--mx) var(--my), #000 0%, transparent 75%);
-  mask-image: radial-gradient(600px circle at var(--mx) var(--my), #000 0%, transparent 75%);
+  background-size: 34px 34px;
+}
+
+/* phones: keep the React chip down by the shoulder, away from the ear */
+@media (max-width: 640px) {
+  #portraitWrap .chip-1 {
+    top: auto;
+    bottom: 18%;
+    left: -18%;
+  }
 }
