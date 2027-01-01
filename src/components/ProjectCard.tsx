@@ -6,23 +6,37 @@ import { useCardTilt } from "../hooks/useCardTilt";
 import { useClickSound } from "../hooks/useClickSound";
 import { useViewTransitionNav } from "../hooks/useViewTransitionNav";
 
-// Poster first; the clip is fetched only once the card is on screen.
+// Poster first; the clip is fetched as the card gets close, and only decodes
+// while it is on screen or about to be.
 function Clip({ src, poster, label }: { src: string; poster?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
     const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     if (!v || saveData || prefersReducedMotion) return;
-    const io = new IntersectionObserver(
+    const load = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        v.preload = "auto";
+        if (!v.src) v.src = src;
+        load.disconnect();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    const play = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return v.pause();
         if (!v.src) v.src = src;
         v.play().catch(() => {});
       },
-      { threshold: 0.4 },
+      { rootMargin: "100px 0px" },
     );
-    io.observe(v);
-    return () => io.disconnect();
+    load.observe(v);
+    play.observe(v);
+    return () => {
+      load.disconnect();
+      play.disconnect();
+    };
   }, [src]);
   return <video ref={ref} aria-label={label} poster={poster} muted loop playsInline preload="none" />;
 }
