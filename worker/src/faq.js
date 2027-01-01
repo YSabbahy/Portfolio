@@ -82,8 +82,8 @@ const FAQ = [
   },
   {
     match: [/^(يقدر |بيعرف )?(يعمل )?(backend|back end|باك اند)$/, /^(does|can) he (do |build )?(backend|back-end)$/],
-    ar: "شغله المعروض front-end بس. السلة والدفع والحسابات في مشاريعه محاكاة على المتصفح، من غير backend.",
-    en: "His portfolio shows front-end work only. Cart, checkout and accounts in his projects are simulated in the browser.",
+    ar: "تركيزه front-end، وعنده شغل back-end كمان: API مشروع Essence بـ Node.js و Express و PostgreSQL، والـ Worker بتاع المساعد ده. مفيش دفع حقيقي في مشاريعه.",
+    en: "His focus is front-end. His back-end work is the Node.js, Express and PostgreSQL API for Essence and the Cloudflare Worker behind this assistant. No project takes real payments.",
     actions: contact,
   },
   {

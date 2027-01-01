@@ -12,9 +12,6 @@ const DEFAULT_ORIGINS = [
   "http://localhost:4173",
 ];
 
-// Fallback counters when no KV namespace is bound (per-isolate, best effort).
-const memory = new Map();
-
 function allowedOrigins(env) {
   return env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()) : DEFAULT_ORIGINS;
 }
@@ -37,20 +34,43 @@ function json(data, status, headers) {
   });
 }
 
-async function bump(env, key, ttl) {
-  if (env.RATE_KV) {
-    const current = parseInt((await env.RATE_KV.get(key)) || "0", 10) + 1;
-    await env.RATE_KV.put(key, String(current), { expirationTtl: ttl });
-    return current;
+// One Durable Object holds every counter. take() is synchronous (no await between
+// the read and the write), so concurrent requests cannot slip past a limit.
+export class RateLimiter {
+  constructor(ctx) {
+    this.kv = ctx.storage.kv;
   }
-  const now = Date.now();
-  const entry = memory.get(key);
-  if (!entry || entry.expires < now) {
-    memory.set(key, { count: 1, expires: now + ttl * 1000 });
-    return 1;
+
+  take(ip, dailyCap, now = Date.now()) {
+    const hour = Math.floor(now / 3.6e6);
+    const day = Math.floor(now / 8.64e7);
+    const s = this.kv.get("state") || {};
+    const total = s.day === day ? s.total : 0;
+    const ips = s.hour === hour ? s.ips : {};
+    const used = ips[ip] || 0;
+    // A refused request is not counted against either limit.
+    if (used >= HOURLY_LIMIT) return "rate_limited";
+    if (total >= dailyCap) return "busy";
+    this.kv.put("state", { day, hour, total: total + 1, ips: { ...ips, [ip]: used + 1 } });
+    return "ok";
   }
-  entry.count += 1;
-  return entry.count;
+
+  async fetch(request) {
+    const { ip, dailyCap } = await request.json();
+    return Response.json({ verdict: this.take(ip, dailyCap) });
+  }
+}
+
+// Used only when the binding is missing (offline tests): per isolate, best effort.
+const map = new Map();
+const localLimiter = new RateLimiter({ storage: { kv: { get: (k) => map.get(k), put: (k, v) => map.set(k, v) } } });
+
+async function takeSlot(env, ip) {
+  const dailyCap = parseInt(env.DAILY_CAP || DAILY_CAP, 10);
+  if (!env.RATE_LIMITER) return localLimiter.take(ip, dailyCap);
+  const stub = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName("global"));
+  const res = await stub.fetch("https://limiter/take", { method: "POST", body: JSON.stringify({ ip, dailyCap }) });
+  return (await res.json()).verdict;
 }
 
 function cleanMessages(raw) {
@@ -179,14 +199,15 @@ export default {
     if (fixed) return json(fixed, 200, headers);
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const hour = Math.floor(Date.now() / 3.6e6);
-    const day = Math.floor(Date.now() / 8.64e7);
-    if ((await bump(env, `rl:${ip}:${hour}`, 3600)) > HOURLY_LIMIT) {
-      return json({ error: "rate_limited" }, 429, headers);
+    // If the limiter itself fails, refuse instead of calling a model unmetered.
+    let verdict;
+    try {
+      verdict = await takeSlot(env, ip);
+    } catch (err) {
+      console.log("limiter failed: " + err.message);
+      return json({ error: "busy" }, 503, headers);
     }
-    if ((await bump(env, `cap:${day}`, 86400)) > parseInt(env.DAILY_CAP || DAILY_CAP, 10)) {
-      return json({ error: "busy" }, 429, headers);
-    }
+    if (verdict !== "ok") return json({ error: verdict }, 429, headers);
 
     const result = await askWithFallback(env, messages);
     if (!result) return json({ error: "busy" }, 503, headers);

@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { PROJECTS } from "../data/projects";
+import { PROJECTS, WORKER_PROJECT } from "../data/projects";
 import { CASE_STUDIES } from "../data/caseStudies";
 import Reveal from "../components/Reveal";
 
 export default function CaseStudy() {
   const { id } = useParams();
-  const project = PROJECTS.find((p) => p.id === id);
+  const project = [...PROJECTS, WORKER_PROJECT].find((p) => p.id === id);
   const study = id ? CASE_STUDIES[id] : undefined;
 
   useEffect(() => {
@@ -74,14 +74,22 @@ export default function CaseStudy() {
         </div>
 
         <div className="flex flex-wrap gap-4 mt-8">
-          <a
+          {project.id === WORKER_PROJECT.id && (
+            <Link
+              to="/under-the-hood"
+              className="bg-red-600 hover:bg-red-500 text-white font-medium px-6 py-3 rounded-full text-sm transition-colors"
+            >
+              Trace a request
+            </Link>
+          )}
+          {project.liveUrl && <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-red-600 hover:bg-red-500 text-white font-medium px-6 py-3 rounded-full text-sm transition-colors shadow-lg shadow-red-900/40 active:scale-95"
           >
             Live Project ↗
-          </a>
+          </a>}
           <a
             href={project.codeUrl}
             target="_blank"

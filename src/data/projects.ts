@@ -20,6 +20,21 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "essence",
+    video: `${BASE}videos/essence.mp4`,
+    name: "Essence",
+    liveUrl: "https://essence-project.vercel.app/",
+    codeUrl: "https://github.com/YSabbahy/Essence-project",
+    image: `${BASE}images/essence-thumb-v3.webp`,
+    imageSrcSet: `${BASE}images/essence-thumb-v3-720.webp 720w, ${BASE}images/essence-thumb-v3.webp 1365w`,
+    imageAlt: "Essence — luxury fragrance e-commerce site",
+    width: 1365,
+    height: 627,
+    description:
+      "A demo luxury fragrance storefront — catalog with discounts, search, sorting and quick view, wishlist, My Signature, dark mode and order form, backed by a Node.js and PostgreSQL API with sign-in, atomic stock checks that prevent overselling, and idempotency keys that stop duplicate orders.",
+    tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "E-commerce", "Full-stack"],
+  },
+  {
     id: "racecore",
     video: `${BASE}videos/race-v2.mp4`,
     name: "RaceCore",
@@ -50,21 +65,6 @@ export const PROJECTS: Project[] = [
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Interactive"],
   },
   {
-    id: "essence",
-    video: `${BASE}videos/essence.mp4`,
-    name: "Essence",
-    liveUrl: "https://essence-project.vercel.app/",
-    codeUrl: "https://github.com/YSabbahy/Essence-project",
-    image: `${BASE}images/essence-thumb-v3.webp`,
-    imageSrcSet: `${BASE}images/essence-thumb-v3-720.webp 720w, ${BASE}images/essence-thumb-v3.webp 1365w`,
-    imageAlt: "Essence — luxury fragrance e-commerce site",
-    width: 1365,
-    height: 627,
-    description:
-      "A demo luxury fragrance storefront — catalog with discounts, search, sorting and quick view, wishlist, My Signature, dark mode and order form, backed by a Node.js and PostgreSQL API with stock control and sign-in.",
-    tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "E-commerce"],
-  },
-  {
     id: "royal-checkers",
     video: `${BASE}videos/royal.mp4`,
     name: "Royal Checkers",
@@ -80,3 +80,16 @@ export const PROJECTS: Project[] = [
     tags: ["React", "TypeScript", "Three.js", "Game"],
   },
 ];
+
+// Has a case study but is not one of the four showcase projects in the grid.
+export const WORKER_PROJECT: Project = {
+  id: "assistant-worker",
+  name: "Assistant Worker",
+  codeUrl: "https://github.com/YSabbahy/Portfolio/tree/main/worker",
+  imageAlt: "Assistant Worker",
+  width: 1365,
+  height: 627,
+  description: "The Cloudflare Worker behind Meet Youssef AI.",
+  tags: ["Cloudflare Workers", "Durable Objects", "JavaScript"],
+  placeholderGlyph: "{ }",
+};

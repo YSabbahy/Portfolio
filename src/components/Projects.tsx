@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { PROJECTS } from "../data/projects";
 import { useProjectGridStagger } from "../hooks/useProjectGridStagger";
 import Reveal from "./Reveal";
 import ProjectCard from "./ProjectCard";
 
-const FILTERS = ["All", "E-commerce", "React", "Game", "Interactive"];
+const FILTERS = ["All", "Full-stack", "E-commerce", "Game", "Interactive"];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -28,7 +29,7 @@ export default function Projects() {
         <span className="section-eyebrow">Selected Work</span>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">Projects</h2>
         <p className="text-gray-400 mt-3 max-w-xl">
-          Four real front-end builds — from full e-commerce flows to a 3D checkers game. Every
+          Four real builds — from a full-stack store to a 3D checkers game. Every
           project has a full case study.
         </p>
         <div className="filter-row" role="group" aria-label="Filter projects by category">
@@ -72,6 +73,9 @@ export default function Projects() {
         <p className="text-gray-500 text-sm mt-10">No projects in this category yet.</p>
       )}
       <Reveal className="mt-10 text-center">
+        <p className="mb-4">
+          <Link to="/project/assistant-worker" className="text-sm text-red-400">Back end: how the AI assistant Worker is built</Link>
+        </p>
         <a
           className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors font-mono"
           href="https://github.com/YSabbahy"

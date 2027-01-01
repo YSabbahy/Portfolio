@@ -62,21 +62,21 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["What are his skills?", "HTML, CSS, JavaScript, TypeScript, React, Tailwind and Three.js, with Vite, React Router and Git."],
-    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و TypeScript و React و Tailwind و Three.js، ومعاهم Vite و React Router و Git."],
+    en: ["What are his skills?", "HTML, CSS, JavaScript, TypeScript, React, Tailwind and Three.js on the front end; Node.js, Express, PostgreSQL and REST APIs on the back end; plus Vite, React Router and Git."],
+    ar: ["ايه مهاراته؟", "HTML و CSS و JavaScript و TypeScript و React و Tailwind و Three.js في الـ front-end، و Node.js و Express و PostgreSQL و REST APIs في الـ back-end، ومعاهم Vite و React Router و Git."],
     actions: [toSection("skills")],
   },
   {
     cat: "skills",
     en: ["Does he know React?", "Yes. RaceCore, Kemet Protocol, Essence, Royal Checkers and this portfolio are built with React."],
     ar: ["يعرف React؟", "أيوه، RaceCore و Kemet Protocol و Essence و Royal Checkers والبورتفوليو ده معمولين بـ React."],
-    actions: [project("racecore")],
+    actions: ["racecore", "kemet-protocol", "essence", "royal-checkers"].map(project),
   },
   {
     cat: "skills",
     en: ["Does he do back-end?", "His focus is front-end. For Essence he also has a Node.js, Express and PostgreSQL API."],
     ar: ["بيشتغل back-end؟", "تركيزه front-end، ومشروع Essence ليه كمان API بـ Node.js و Express و PostgreSQL."],
-    actions: [toSection("skills")],
+    actions: [project("essence"), toSection("skills")],
   },
   {
     cat: "skills",
@@ -88,7 +88,7 @@ export const QA: QaItem[] = [
     cat: "skills",
     en: ["Competitive programming?", "On Codeforces he is a Pupil, max rating 1356, with 100+ problems solved."],
     ar: ["بيلعب problem solving؟", "على Codeforces مستواه Pupil، وأعلى rating وصله 1356، وحل أكتر من 100 مسألة."],
-    actions: [link("github")],
+    actions: [link("codeforces")],
   },
   {
     cat: "projects",
@@ -208,13 +208,13 @@ export const QA: QaItem[] = [
     cat: "skills",
     en: ["Does he know Tailwind?", "Yes. RaceCore, Kemet Protocol and this portfolio use Tailwind CSS."],
     ar: ["يعرف Tailwind؟", "أيوه، RaceCore و Kemet Protocol والبورتفوليو ده بيستخدموا Tailwind CSS."],
-    actions: [project("racecore")],
+    actions: ["racecore", "kemet-protocol"].map(project),
   },
   {
     cat: "skills",
     en: ["Does he know TypeScript?", "Yes. This portfolio, RaceCore, Essence, Kemet Protocol and Royal Checkers are written in TypeScript."],
     ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و RaceCore و Essence و Kemet Protocol و Royal Checkers مكتوبين بـ TypeScript."],
-    actions: [email, whatsapp],
+    actions: ["racecore", "kemet-protocol", "essence", "royal-checkers"].map(project),
   },
   {
     cat: "skills",

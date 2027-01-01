@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 const FAQS = [
   {
     q: "What technologies do you use?",
-    a: "HTML5, CSS3 and JavaScript (ES6+) and TypeScript as the foundation, React with Tailwind CSS for component-based projects, Three.js for 3D, plus Vite and React Router for tooling and routing. C++ for programming/problem-solving.",
+    a: "HTML5, CSS3 and JavaScript (ES6+) and TypeScript as the foundation, React with Tailwind CSS for component-based projects, Three.js for 3D, Node.js, Express and PostgreSQL for back-end APIs, plus Vite and React Router for tooling and routing. C++ for programming/problem-solving.",
   },
   {
     q: "What kind of front-end projects do you build?",

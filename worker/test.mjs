@@ -34,4 +34,7 @@ assert.equal((await call("something else", "https://evil.example")).status, 403)
 let last;
 for (let i = 0; i < 26; i++) last = await call("something else", ORIGIN, "9.9.9.9");
 assert.equal(last.status, 429);
+// A burst of simultaneous requests must stop exactly at the hourly limit.
+const burst = await Promise.all(Array.from({ length: 60 }, () => call("something else", ORIGIN, "7.7.7.7")));
+assert.equal(burst.filter((r) => r.status === 200).length, 25);
 console.log("worker tests passed");

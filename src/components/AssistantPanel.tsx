@@ -114,6 +114,7 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
           resume_pdf: { label: lang === "ar" ? "تحميل الـ CV" : "Download resume", run: () => window.open(`${BASE}resume.pdf`, "_blank", "noopener") },
           resume_page: { label: lang === "ar" ? "الـ CV التفاعلي" : "Interactive resume", run: () => (navigate("/resume"), afterNav()) },
           github: { label: "GitHub ↗", run: () => window.open("https://github.com/YSabbahy", "_blank", "noopener") },
+          codeforces: { label: "Codeforces ↗", run: () => window.open("https://codeforces.com/profile/YSabbahy", "_blank", "noopener") },
           linkedin: {
             label: "LinkedIn ↗",
             run: () => window.open("https://www.linkedin.com/in/youssef-sabbahy-cs", "_blank", "noopener"),

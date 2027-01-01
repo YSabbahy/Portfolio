@@ -12,7 +12,7 @@ export const JOURNEY = [
   {
     phase: "Phase 03 — Real Projects",
     title: "RaceCore, Kemet Protocol, Essence, Royal Checkers",
-    desc: "Applied everything to four full, deployed builds — from multi-page e-commerce sites including a fully-routed React storefront a sci-fi interactive experience and a 3D checkers game.",
+    desc: "Applied everything to four full, deployed builds — from multi-page e-commerce sites including a fully-routed React storefront, a sci-fi interactive experience and a 3D checkers game.",
   },
   {
     phase: "Phase 04 — Refinement",
