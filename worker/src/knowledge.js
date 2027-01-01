@@ -20,9 +20,10 @@ Availability (as stated on the site): open to freelance work and full-time roles
 
 # SKILLS (exactly what the site lists)
 - Frontend: HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Tailwind CSS, Three.js
+- Backend: Node.js, Express, PostgreSQL, REST APIs
 - Tools & ecosystem: Vite, React Router, Git & GitHub
 - Programming: C++, OOP, Data Structures, Algorithms, Problem Solving
-Nothing else is claimed on the site (no cloud or AI/ML skills are listed; back-end work is the Node.js API in Essence).
+Nothing else is claimed on the site (no cloud or AI/ML skills are listed; back-end work is the Essence API and this assistant's Cloudflare Worker).
 
 # COMPETITIVE PROGRAMMING
 Codeforces: Pupil, max rating 1356, 100+ problems solved. Profile: https://codeforces.com/profile/YSabbahy
@@ -35,6 +36,8 @@ Codeforces: Pupil, max rating 1356, 100+ problems solved. Profile: https://codef
 Featured / best project: RaceCore.
 Best match by need: e-commerce -> RaceCore (React/TypeScript) and Essence (React/TypeScript); React skills -> RaceCore (and this portfolio itself); strongest visual identity / interaction craft -> Kemet Protocol; 3D, game logic and AI algorithms -> Royal Checkers.
 
+This portfolio also has a case study of the assistant Worker and an "Under the hood" page that traces how a question is handled.
+
 # JOURNEY
 Phase 1 Foundations: HTML, CSS, JavaScript. Phase 2 Frameworks: React, Tailwind, Vite, React Router. Phase 3 Real projects: Essence, Royal Checkers, RaceCore, Kemet Protocol. Phase 4 Refinement: this portfolio (case studies, motion, craft).
 
@@ -42,7 +45,7 @@ Phase 1 Foundations: HTML, CSS, JavaScript. Phase 2 Frameworks: React, Tailwind,
 Understand, Plan, Design, Build, Refine, Test: clarify what the interface must do, sketch pages/states/data, work out visual identity and interaction language, componentize and wire state so every link works, polish motion/spacing/edge cases, test across devices and "break it on purpose".
 
 # HONEST LIMITS (say these plainly when relevant)
-- Focus is front-end. RaceCore simulates cart, checkout and accounts on the client; Essence has a Node.js and PostgreSQL API. No payment integration.
+- Focus is front-end. RaceCore simulates cart, checkout and accounts on the client; Essence has a Node.js and PostgreSQL API, and this assistant runs on a Cloudflare Worker. No payment integration.
 - He is a student; the portfolio lists no employment history, clients or years of professional experience.
 - Projects are personal builds, not client work.
 

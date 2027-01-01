@@ -110,6 +110,33 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
       "A complete luxury e-commerce front end with its own API — every core page exists and is styled, not just the homepage.",
   },
 
+  "assistant-worker": {
+    overview:
+      "A Cloudflare Worker built to answer typed questions about me while keeping API keys out of the browser. The chat on this site currently offers preset questions only, so it does not call the Worker.",
+    type: "Back end (Serverless API)",
+    technologies: ["JavaScript", "Cloudflare Workers", "Durable Objects", "Workers AI"],
+    experience: [
+      "A common question gets a written answer with no model call",
+      "A new question, in English or Arabic, goes to a model with a fixed set of facts",
+      "Replies can suggest opening a project, a section or a contact link",
+    ],
+    designDirection:
+      "Spend as little as possible and fail predictably: fixed answers first, strict limits next, and a model only when needed.",
+    keyFeatures: [
+      "Provider fallback: Gemini, then Groq, then Workers AI",
+      "25 messages per hour per IP and 100 per day in total",
+      "Model actions are checked against an allowlist before the site sees them",
+      "Origin check, message trimming and a 12-second timeout on the Gemini and Groq calls",
+      "Offline tests, including a burst of simultaneous requests",
+    ],
+    technicalImplementation:
+      "The Worker trims the conversation, looks for a fixed answer, then asks a Durable Object for a slot. Only then does it call a model, with the facts about me in the system prompt and a small set of tools that become buttons.",
+    challenges:
+      "The first rate limiter read a counter from KV and then wrote it back, so requests arriving together could all read the same number and pass. I moved the counters into one Durable Object that reads and writes them with nothing in between.",
+    result:
+      "In a local test of 40 simultaneous requests from one address, 25 got through and 15 were refused.",
+  },
+
   "royal-checkers": {
     overview:
       "Royal Checkers is a 3D checkers game in the browser: you play against the House on a marble board with a gold frame, with a side panel showing piece counts and who is ahead. It is a web port of a game first written in Python with Panda3D.",

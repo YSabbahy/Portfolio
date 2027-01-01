@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -6,6 +8,7 @@ export default function Footer() {
         <span>
           © <span id="year">{year}</span> Youssef Sabbahy. All rights reserved.
         </span>
+        <Link to="/under-the-hood" className="hover:text-white">Under the hood</Link>
         <span>Built with React, Tailwind CSS &amp; a lot of easing curves.</span>
       </div>
     </footer>

@@ -1,368 +1,171 @@
-%PDF-1.3
-%âãÏÓ
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/PageMode /UseNone
-/Pages 2 0 R
-/Type /Catalog
+/F1 2 0 R /F2 3 0 R
 >>
 endobj
 2 0 obj
 <<
-/Count 1
-/Kids [ 3 0 R ]
-/Type /Pages
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
 >>
 endobj
 3 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R ]
-/Contents 16 0 R
-/MediaBox [ 0 0 595.2756 841.89 ]
-/Parent 2 0 R
-/Resources <<
-/Font 17 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
 >>
 endobj
 4 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (mailto\072yh1410\100fayoum\056edu\056eg)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 728.89 351.57 740.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (mailto:yh1410@fayoum.edu.eg)
+>> /Border [ 0 0 0 ] /Rect [ 54 747.3698 158.736 758.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057linkedin\056com\057in\057youssef\055sabbahy\055cs)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 714.89 235.83 726.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://linkedin.com/in/youssef-sabbahy-cs)
+>> /Border [ 0 0 0 ] /Rect [ 54 735.0898 205.5168 748.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057ysabbahy\056github\056io\057Portfolio\057)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 700.89 306.83 712.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://github.com/YSabbahy)
+>> /Border [ 0 0 0 ] /Rect [ 54 721.3698 147.9168 732.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057codeforces\056com\057profile\057YSabbahy)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 535.89 341.72 547.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://ysabbahy.github.io/Portfolio/)
+>> /Border [ 0 0 0 ] /Rect [ 155.7504 721.3698 273.6768 732.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057YSabbahy\057Racecore)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 451.89 221.4 463.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://github.com/YSabbahy/Racecore)
+>> /Border [ 0 0 0 ] /Rect [ 54 464.3698 191.664 475.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 9 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057ysabbahy\056github\056io\057Racecore\057)
->>
-/Border [ 0 0 0 ]
-/Rect [ 239.4 451.89 403.36 463.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://ysabbahy.github.io/Racecore/)
+>> /Border [ 0 0 0 ] /Rect [ 235.9488 464.3698 362.4096 475.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 10 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057YSabbahy\057Kemet\137Protocol)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 388.89 249.75 400.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://github.com/YSabbahy/Kemet_Protocol)
+>> /Border [ 0 0 0 ] /Rect [ 54 406.3698 218.88 417.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 11 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057ysabbahy\056github\056io\057Kemet\137Protocol\057)
->>
-/Border [ 0 0 0 ]
-/Rect [ 267.75 388.89 460.06 400.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://ysabbahy.github.io/Kemet_Protocol/)
+>> /Border [ 0 0 0 ] /Rect [ 263.1648 406.3698 416.8416 417.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057YSabbahy\057Essence\055project)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 325.89 250.3 337.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://github.com/YSabbahy/Essence-project)
+>> /Border [ 0 0 0 ] /Rect [ 54 348.3698 219.408 359.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 13 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057ysabbahy\056github\056io\057Essence\055project\057)
->>
-/Border [ 0 0 0 ]
-/Rect [ 268.3 325.89 461.16 337.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://essence-project.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 263.6928 348.3698 381.072 359.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 14 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057YSabbahy\057royal\055checkers)
->>
-/Border [ 0 0 0 ]
-/Rect [ 78 276.89 243.62 288.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://github.com/YSabbahy/royal-checkers)
+>> /Border [ 0 0 0 ] /Rect [ 54 303.3698 212.9952 314.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 15 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057ysabbahy\056github\056io\057royal\055checkers\057)
->>
-/Border [ 0 0 0 ]
-/Rect [ 261.62 276.89 447.8 288.89 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://ysabbahy.github.io/royal-checkers/)
+>> /Border [ 0 0 0 ] /Rect [ 257.28 303.3698 405.072 314.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 16 0 obj
 <<
-/Length 4140
->>
-stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-0 0 0 rg
-BT /F2 22 Tf 26.4 TL ET
-BT 1 0 0 1 78 769.89 Tm (Youssef Sabbahy) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 747.89 Tm (Front-end Developer \(React\)) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 731.89 Tm (yh1410@fayoum.edu.eg | +20 101 515 5161 | Fayoum, Egypt) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 717.89 Tm (linkedin.com/in/youssef-sabbahy-cs) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 703.89 Tm (github.com/YSabbahy | ysabbahy.github.io/Portfolio) Tj T* ET
-.725 .11 .11 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 78 679.89 Tm (ABOUT) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 662.89 Tm (Computer Science student and front-end developer building React interfaces with close attention to) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 648.89 Tm (detail: transitions, spacing, and how a UI responds to the user.) Tj T* ET
-.725 .11 .11 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 78 624.89 Tm (SKILLS) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 607.89 Tm (React, TypeScript, JavaScript \(ES6+\), Tailwind CSS, Three.js, HTML5, CSS3) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 593.89 Tm (Vite, React Router, Git & GitHub) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 579.89 Tm (C++, OOP, Data Structures, Algorithms, Problem Solving) Tj T* ET
-.725 .11 .11 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 78 555.89 Tm (COMPETITIVE PROGRAMMING) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 538.89 Tm (Codeforces: Pupil \(max rating 1356\), 100+ problems solved) Tj T* ET
-.725 .11 .11 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 78 514.89 Tm (PROJECTS) Tj T* ET
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-BT 1 0 0 1 78 497.89 Tm (RaceCore | React, Vite, Tailwind CSS, React Router) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 482.89 Tm (Storefront demo for superbikes and racing gear: catalog with filtering and search, product pages,) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 468.89 Tm (cart, validated checkout, wishlist and demo accounts \(client-side only\).) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 454.89 Tm (github.com/YSabbahy/Racecore) Tj T* ET
-BT 1 0 0 1 239.4 454.89 Tm (Demo: ysabbahy.github.io/Racecore/) Tj T* ET
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-BT 1 0 0 1 78 434.89 Tm (Kemet Protocol | React, TypeScript, Vite, Tailwind CSS) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 419.89 Tm (Sci-fi archive of 375 Egyptian sites across 9 regions, with search, region filtering and a bilingual) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 405.89 Tm (\(English/Arabic\) FAQ assistant.) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 391.89 Tm (github.com/YSabbahy/Kemet_Protocol) Tj T* ET
-BT 1 0 0 1 267.75 391.89 Tm (Demo: ysabbahy.github.io/Kemet_Protocol/) Tj T* ET
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-BT 1 0 0 1 78 371.89 Tm (Essence | React, TypeScript, Vite, ASP.NET Core) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 356.89 Tm (Fragrance storefront demo with search, sorting, quick view, wishlist and order form. Includes a) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 342.89 Tm (small API with cookie sign-in and SQLite \(runs locally; the live demo is front-end only\).) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 328.89 Tm (github.com/YSabbahy/Essence-project) Tj T* ET
-BT 1 0 0 1 268.3 328.89 Tm (Demo: ysabbahy.github.io/Essence-project/) Tj T* ET
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-BT 1 0 0 1 78 308.89 Tm (Royal Checkers | React, TypeScript, Vite, Three.js) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 293.89 Tm (3D checkers game against a Minimax / Alpha-Beta AI, with four levels, three themes, undo and hints.) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 279.89 Tm (github.com/YSabbahy/royal-checkers) Tj T* ET
-BT 1 0 0 1 261.62 279.89 Tm (Demo: ysabbahy.github.io/royal-checkers/) Tj T* ET
-.725 .11 .11 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 78 249.89 Tm (EDUCATION) Tj T* ET
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 78 232.89 Tm (B.Sc. Computer Science, Fayoum University \(in progress\)) Tj T* ET
- 
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 
+  14 0 R 15 0 R ] /Contents 20 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
 
-endstream
+>> /Type /Page
+>>
 endobj
 17 0 obj
 <<
-/F1 18 0 R
-/F2 19 0 R
+/PageMode /UseNone /Pages 19 0 R /Type /Catalog
 >>
 endobj
 18 0 obj
 <<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
+/Author (Youssef Sabbahy) /CreationDate (D:20270101021008+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20270101021008+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Youssef Sabbahy - Resume) /Trapped /False
 >>
 endobj
 19 0 obj
 <<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
+/Count 1 /Kids [ 16 0 R ] /Type /Pages
 >>
 endobj
 20 0 obj
 <<
-/Author (Youssef Sabbahy)
-/CreationDate (D\07220261226222158\05300\04700\047)
-/Creator (anonymous)
-/Keywords ()
-/ModDate (D\07220261226222158\05300\04700\047)
-/Producer (ReportLab PDF Library \055 \050opensource\051)
-/Subject (unspecified)
-/Title (Youssef Sabbahy \055 Resume)
-/Trapped /False
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1645
 >>
+stream
+Gatm<D/\Dn&H:Nn0qV55)?PHiKhk2fmBYI_9%&u*WcU"V$#YqdB05K)h2f<j!c5L#RYk.EO:lnPo#ro9N:EQt0<]c$.DSL\NAD*X(5*(bI+O/C!lj3856p%kA]KR4cZ>/.qo?2KD`#WV1-WLehUWZa9[QfI>"rM,<>qn9&;="u!<JV7a`;M0iB;jD)@&4rHKh5H][KI,?+]X"mrlm9gSLMu.5G1A=TkYhOX22a'(0Kj7]=$_[!MC,cb.!SXRbl)jX)g_Xd5RI2?-jAPpfOs7>8qEdTI%YKd-`;CSDKGK7@/;^H*k]3\ZRq\[FuXDXEKR_QsI_n][gRD=FX3WcCp;<=\:n=^?CQr;hbc?5E.\nW2i^2gA:<X*#-EH79YiWK;EL&h\!/Fo.`#LpT&SoXngU$r=$E6`]J>DUVqd/[S"lbmTMQ$RfX*AY=,WYtP6c1+p#BN4-*`(HfP#`)*`QG_V\(KJE^,#RSjG-jE(T[)#08>2W^]GV[o66VU4:.;nQ'#?4GH>'!;c9CW,fDC6Qpb!d'pZX#4%'T,K6$A-%)`*^PDpbo[m#ctI=rWaqm&Ag^:Qil:sB*"8[a6TqiO]9q7mc0seFE`NK&?R=?E/]AKs'&+8gj=_>96ba0EQkn/CUi5=.,GC,K[>K(g+*b8DT=t_9F"ltL!m5:_9IZ9ZZ-PnE&t8T@]+^gIk?CA,\d>:\Rs-UCGTCdlG,F3n:u;h;Tu9BO*=[FRn-5LLa>Vk,j,.s7n4%o?V_\%-(7)lAO1HiYW+=1@Ngm0WBj(4H,<Gb7.Q02XKcpB-1'jlE]O[XiT0kQVR,U[g$nQQEcl8Bk'qot,:(,m8?D:]9T,Dg8C`t&"A,t_!O(>D)V05Zjq6Yh!"'Da^`mPfXlc2Ti'Vu7O$[X,G+.kJK!"_.1[?jHZB:4W-3'6^Xm#Pc6D'Ij(6dYQLen<pK.7$B"Z7$F.03GA,1$&eMQ`.<=\:-]N5u#r,\eO_8sL2T_;NO3ZVKH\\o^WS,31K>,W8>n7,ekDP(Z=ns%6UW/fB)QVfU4N=sdKSc(U)J:b%>r/*$h-Y^u#LiXl9T-*+XFX((t^eu(FkL.N@RN7K"rh68g[3*<"dn9,W*lu#p8p=jr"l5NBa2Ys'M(!1g5AW=[pI=t=Zf,#D8&,7C3CB<g/V]+n]aT1)%i=qPD.Hk8'NiR&'P%d:UlJ(4+7:=D\Jr:"GFCLcZaHpIJ.*8".?__H)Cj6%M.HD,`[%/R=s)WH`VW.&=.e[Aq9,gpW[,9>c?KKBJa'LQa=ib&fdak'Pr=>"Q[+$0hYWl/%j&VR?IZWr=J1;h_"32]McK[N5bZYu?.'Ah;#'rj;I3d+(7RG$<PDUYX3=_d@Uq&0XjH_Sg7_$5gNJBg:;m&'T6W\eke]L<K:sN+@0kdC`g[BSDXk)1*UT!$*Wo(WCp2YqHO&&p<P!$2eWjTJ.he6k9KiL,gEfNCg7;+i+>3#*90N>DTJSsJ'8W"mMR./=A(:`EC2tKH?8#q#/l6gh(JDk#j4pt4Y8BbcNR@m9Ak(&P^r`*KkW/_I;BD,\k#G7*+BqVSH*bdi9H"k1=JQ?\J#@8LD`i$;@@5tg3ZC:7MT$?+U6F[&=iV.DiZi9UtDDQ1qSEgp`#G.>,,W=*D^Y_'0i'5#I[6s~>endstream
 endobj
 xref
 0 21
 0000000000 65535 f 
-0000000015 00000 n 
-0000000083 00000 n 
-0000000142 00000 n 
-0000000431 00000 n 
-0000000610 00000 n 
-0000000816 00000 n 
-0000001014 00000 n 
-0000001211 00000 n 
-0000001404 00000 n 
-0000001604 00000 n 
-0000001808 00000 n 
-0000002019 00000 n 
-0000002223 00000 n 
-0000002434 00000 n 
-0000002638 00000 n 
-0000002848 00000 n 
-0000007041 00000 n 
-0000007085 00000 n 
-0000007193 00000 n 
-0000007306 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000493 00000 n 
+0000000681 00000 n 
+0000000854 00000 n 
+0000001043 00000 n 
+0000001224 00000 n 
+0000001412 00000 n 
+0000001599 00000 n 
+0000001794 00000 n 
+0000001983 00000 n 
+0000002170 00000 n 
+0000002359 00000 n 
+0000002551 00000 n 
+0000002850 00000 n 
+0000002920 00000 n 
+0000003214 00000 n 
+0000003275 00000 n 
 trailer
 <<
+/ID 
+[<42f138bab6852b5ac5ec4c494a20a748><42f138bab6852b5ac5ec4c494a20a748>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 18 0 R
+/Root 17 0 R
 /Size 21
-/Root 1 0 R
-/Info 20 0 R
-/ID [ <7538f8bb43bccec4d1ef401c87589e4b> <7538f8bb43bccec4d1ef401c87589e4b> ]
 >>
 startxref
-7621
+5012
 %%EOF

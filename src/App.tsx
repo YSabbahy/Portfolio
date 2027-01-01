@@ -20,6 +20,7 @@ import { AppearanceProvider } from "./context/AppearanceProvider";
 // CaseStudy and Resume are secondary routes — split them into their own
 // chunks so a first-time visitor on "/" never pays for their JS.
 const CaseStudy = lazy(() => import("./pages/CaseStudy"));
+const UnderTheHood = lazy(() => import("./pages/UnderTheHood"));
 const Resume = lazy(() => import("./pages/Resume"));
 
 export default function App() {
@@ -44,6 +45,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/project/:id" element={<CaseStudy />} />
+              <Route path="/under-the-hood" element={<UnderTheHood />} />
               <Route path="/resume" element={<Resume />} />
             </Routes>
           </Suspense>
