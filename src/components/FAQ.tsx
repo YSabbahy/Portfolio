@@ -12,11 +12,11 @@ const FAQS = [
   },
   {
     q: "Do you work on e-commerce sites?",
-    a: "Yes. RaceCore covers catalog, cart, checkout, wishlist and demo accounts on the front end. Essence covers catalog, wishlist, order form and sign-in, with no cart or payments.",
+    a: "Yes. RaceCore covers catalog, cart, checkout and demo accounts on the front end. Essence covers catalog, wishlist, order form and sign-in, with no cart or payments.",
   },
   {
     q: "Are your projects front-end only?",
-    a: "Mostly. RaceCore simulates cart, checkout and accounts in the browser. Essence has a small ASP.NET Core API with SQLite that runs locally; its online demo is front-end only.",
+    a: "Mostly. RaceCore simulates cart, checkout and accounts in the browser. Essence also has its own Node.js and PostgreSQL API with orders, stock and accounts.",
   },
   {
     q: "How can someone contact you?",

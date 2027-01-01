@@ -5,6 +5,11 @@ export const SKILL_GROUPS = [
     items: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Tailwind CSS", "Three.js"],
   },
   {
+    id: "backend",
+    title: "Backend",
+    items: ["Node.js", "Express", "PostgreSQL", "REST APIs"],
+  },
+  {
     id: "tools",
     title: "Tools & Ecosystem",
     items: ["Vite", "React Router", "Git & GitHub"],

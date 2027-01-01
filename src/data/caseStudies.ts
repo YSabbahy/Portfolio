@@ -46,11 +46,11 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
 
   racecore: {
     overview:
-      "RaceCore is a fully-wired React and TypeScript storefront demo for superbikes and racing gear. The README's own framing is the most honest way to put it: every link in the header, footer, mobile menu and product cards goes to a real page — nothing is a dead `#` link.",
+      "RaceCore is a fully-wired React storefront demo for superbikes and racing gear. The README's own framing is the most honest way to put it: every link in the header, footer, mobile menu and product cards goes to a real page — nothing is a dead `#` link.",
     type: "React E-commerce (Frontend Demo)",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Vitest"],
+    technologies: ["React", "Vite", "Tailwind CSS", "React Router"],
     experience: [
-      "Shop (/shop) — a catalog of 12 products (superbikes, riding gear and parts) with category, subcategory, a search query (?q=) and price sorting",
+      "Shop (/shop) — full catalog with category, subcategory, a search query (?q=) and price sorting",
       "Product pages (/product/:slug) — image gallery, quantity picker, add to cart, wishlist toggle, related products",
       "Cart (/cart) — persists in the browser via localStorage, with quantity editing and live totals",
       "Checkout (/checkout) → Order Confirmation — a validated form that generates an order ID",
@@ -66,11 +66,10 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
       "Zero dead links across header, footer, mobile menu and product cards",
       "Full catalog with filtering, subcategories and price sorting",
       "Cart, wishlist and demo account state persisted client-side via localStorage",
-      "Validated checkout flow that produces an order confirmation, with free shipping above $200",
-      "23 Vitest tests covering cart totals, shop filtering and the error boundary",
+      "Validated checkout flow that produces an order confirmation",
     ],
     technicalImplementation:
-      "Written in React and TypeScript. Routing is handled with React Router, and every page except Home is lazy-loaded. Cart, wishlist and account state live in a StoreContext and persist to localStorage. There is intentionally no backend: checkout does not charge a real card, and the account system is on-device only. The README notes that wiring in real payments, auth or an inventory database is a matter of swapping the demo logic in StoreContext.tsx, Checkout.tsx and Account.tsx for real API calls. A GitHub Actions workflow runs the tests and the build before deploying to GitHub Pages.",
+      "Routing is handled with React Router across every page listed above. Cart, wishlist and account state live in a StoreContext and persist to localStorage. There is intentionally no backend: checkout does not charge a real card, and the account system is on-device only. The README notes that wiring in real payments, auth or an inventory database is a matter of swapping the demo logic in StoreContext.jsx, Checkout.jsx and Account.jsx for real API calls.",
     challenges:
       "Making a frontend-only demo feel complete — every navigational path (header, footer, mobile menu, product cards) had to lead to a real, working page instead of a placeholder, which is normally the first thing left unfinished in a portfolio e-commerce project.",
     result:
@@ -81,7 +80,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
     overview:
       "Essence is a full luxury fragrance storefront — a cohesive, multi-page e-commerce experience from the product catalog to the order form.",
     type: "E-commerce",
-    technologies: ["React", "TypeScript", "Vite", ".NET API (not hosted)"],
+    technologies: ["React", "TypeScript", "Vite", "Node.js", "Express", "PostgreSQL"],
     experience: [
       "A product catalog styled for a luxury fragrance brand",
       "Dark mode",
@@ -89,7 +88,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
       "Search, price sorting and quick view",
       "Men's, women's, discounts and My Signature collections",
       "Order, contact and newsletter forms",
-      "Sign up, sign in and sign out (when run locally)",
+      "Sign up, sign in and sign out (needs the API)",
     ],
     designDirection:
       "A premium, editorial presentation befitting a fragrance brand — the multi-page structure was built to feel like a cohesive site rather than a single scrolling landing page.",
@@ -97,14 +96,17 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
       "Catalog of 15 perfumes with discount badges",
       "Dark mode toggle",
       "Wishlist, search, sorting and quick view",
-      "Cookie authentication with ASP.NET Identity (local run)",
+      "Stock control: the last item can only be sold once",
+      "Idempotency keys, so a retried order is saved once",
+      "Accounts with hashed passwords, lockout and an admin role",
+      "Rate limiting and API tests run in GitHub Actions",
     ],
     technicalImplementation:
-      "The whole site is built with React, TypeScript and Vite. The repository includes an ASP.NET Core API (.NET 10, Entity Framework Core, SQLite) for products, orders, contact messages, newsletter sign-ups and accounts, which is not hosted, so the live demo shows a built-in product list. Sign-in uses ASP.NET Identity with an HttpOnly cookie and works when the project is run locally. There is no payment processing.",
+      "The front end is React, TypeScript and Vite. The API is Node.js and Express with PostgreSQL: it handles products, orders, contact messages, newsletter sign-ups and accounts. Sessions use an HttpOnly cookie and passwords are hashed with scrypt. There is no payment processing.",
     challenges:
-      "Moving a multi-page plain JavaScript site to typed React components with client-side routing.",
+      "Keeping orders correct when many arrive at once: stock never goes below zero and a repeated request does not create a second order.",
     result:
-      "A complete, browsable luxury e-commerce front end — every core page exists and is styled, not just the homepage.",
+      "A complete luxury e-commerce front end with its own API — every core page exists and is styled, not just the homepage.",
   },
 
   "royal-checkers": {

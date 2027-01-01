@@ -21,7 +21,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "racecore",
-    video: `${BASE}videos/race-v2.mp4`,
+    video: `${BASE}videos/race.mp4`,
     name: "RaceCore",
     liveUrl: "https://ysabbahy.github.io/Racecore/",
     codeUrl: "https://github.com/YSabbahy/Racecore",
@@ -31,8 +31,8 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      "A fully-wired React and TypeScript storefront for superbikes and racing gear — full catalog with filtering and search, product pages, cart, checkout, wishlist and demo account flows, built with Vite, Tailwind and React Router.",
-    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "E-commerce"],
+      "A fully-wired React storefront for superbikes and racing gear — full catalog with filtering and search, product pages, cart, checkout, wishlist and demo account flows, built with Vite, Tailwind and React Router.",
+    tags: ["React", "Vite", "Tailwind CSS", "React Router", "E-commerce"],
   },
   {
     id: "kemet-protocol",
@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
     id: "essence",
     video: `${BASE}videos/essence.mp4`,
     name: "Essence",
-    liveUrl: "https://ysabbahy.github.io/Essence-project/",
+    liveUrl: "https://essence-project.vercel.app/",
     codeUrl: "https://github.com/YSabbahy/Essence-project",
     image: `${BASE}images/essence-thumb-v3.webp`,
     imageSrcSet: `${BASE}images/essence-thumb-v3-720.webp 720w, ${BASE}images/essence-thumb-v3.webp 1365w`,
@@ -61,8 +61,8 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      "A demo luxury fragrance storefront — catalog with discounts, search, sorting and quick view, wishlist, My Signature, dark mode and order form, with a .NET API (sign-in included) that runs locally.",
-    tags: ["React", "TypeScript", "Vite", "E-commerce"],
+      "A demo luxury fragrance storefront — catalog with discounts, search, sorting and quick view, wishlist, My Signature, dark mode and order form, backed by a Node.js and PostgreSQL API with stock control and sign-in.",
+    tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "E-commerce"],
   },
   {
     id: "royal-checkers",

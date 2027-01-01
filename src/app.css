@@ -350,21 +350,3 @@ h2{letter-spacing:-.025em}
 @media (min-width:1024px){.project-featured-row .project-media-link{display:flex;flex-direction:column}.project-featured-row .project-media-link .project-media{flex:1;height:auto}}
 
 @media (max-width:767px){.code-line-content{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}
-
-/* Featured card: clip beside the text, filling the card's height without cropping.
-   The text is kept compact so it is never taller than the clip. */
-.project-featured-row .project-card--featured .project-media-link{display:block;height:auto;min-height:0}
-.project-featured-row .project-card--featured .project-media-link .project-media{height:auto;min-height:0;aspect-ratio:960/442}
-@media (min-width:1024px){
-.project-featured-row .project-card--featured{display:block;max-width:760px;margin-inline:auto}
-}
-@media (min-width:1200px){
-.project-featured-row .project-card--featured{display:grid;grid-template-columns:2fr 1fr;align-items:center;max-width:none}
-.project-featured-row .project-card--featured .project-body{padding:14px 20px}
-.project-featured-row .project-card--featured .project-badge{margin-bottom:4px}
-.project-featured-row .project-card--featured h3{font-size:1.5rem;line-height:2rem}
-.project-featured-row .project-card--featured .project-body>p{font-size:.8rem;line-height:1.45;margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.project-featured-row .project-card--featured .project-tags{margin-top:8px;gap:5px}
-.project-featured-row .project-card--featured .project-tags span{font-size:.68rem;padding:2px 8px}
-.project-featured-row .project-card--featured .project-links{margin-top:10px;padding-top:10px}
-}

@@ -74,8 +74,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["Does he do back-end?", "His focus is front-end. Essence also includes a small ASP.NET Core API that runs locally."],
-    ar: ["بيشتغل back-end؟", "تركيزه front-end. ومشروع Essence فيه كمان API صغير بـ ASP.NET Core بيشتغل محليًا."],
+    en: ["Does he do back-end?", "His focus is front-end. For Essence he also has a Node.js, Express and PostgreSQL API."],
+    ar: ["بيشتغل back-end؟", "تركيزه front-end، ومشروع Essence ليه كمان API بـ Node.js و Express و PostgreSQL."],
     actions: [toSection("skills")],
   },
   {
@@ -98,8 +98,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["His best project?", "The featured one is RaceCore, a React and TypeScript storefront for superbikes and racing gear."],
-    ar: ["أحسن مشروع؟", "المشروع المميز RaceCore، متجر بـ React و TypeScript للسوبر بايكس ومعدات السباق."],
+    en: ["His best project?", "The featured one is RaceCore, a React storefront for superbikes and racing gear."],
+    ar: ["أحسن مشروع؟", "المشروع المميز RaceCore، متجر بـ React للسوبر بايكس ومعدات السباق."],
     actions: [project("racecore")],
   },
   {
@@ -110,8 +110,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["What is Essence?", "A luxury fragrance store demo in React and TypeScript, with search, sorting, quick view and a wishlist. Its .NET API adds sign-in and orders when run locally."],
-    ar: ["ايه هو Essence؟", "متجر عطور تجريبي بـ React و TypeScript، فيه بحث وترتيب وعرض سريع ومفضلة. ومعاه API بـ .NET بيشغّل تسجيل الدخول والطلبات محليًا."],
+    en: ["What is Essence?", "A luxury fragrance store demo in React and TypeScript, with search, sorting, quick view and a wishlist. Its Node.js and PostgreSQL API handles orders, stock and accounts."],
+    ar: ["ايه هو Essence؟", "متجر عطور تجريبي بـ React و TypeScript، فيه بحث وترتيب وعرض سريع ومفضلة. ومعاه API بـ Node.js و PostgreSQL للأوردرات والمخزون والحسابات."],
     actions: [project("essence")],
   },
   {
@@ -212,8 +212,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["Does he know TypeScript?", "Yes. This portfolio, RaceCore, Essence, Kemet Protocol and Royal Checkers are written in TypeScript."],
-    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و RaceCore و Essence و Kemet Protocol و Royal Checkers مكتوبين بـ TypeScript."],
+    en: ["Does he know TypeScript?", "Yes. This portfolio, Essence, Kemet Protocol and Royal Checkers are written in TypeScript."],
+    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و Essence و Kemet Protocol و Royal Checkers مكتوبين بـ TypeScript."],
     actions: [email, whatsapp],
   },
   {
@@ -236,8 +236,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["Can I try them live?", "Yes, all four have live demos. Essence's online demo is front-end only."],
-    ar: ["ينفع أجربهم؟", "أيوه، الأربعة ليهم ديمو. وديمو Essence الأونلاين واجهة بس، من غير سيرفر."],
+    en: ["Can I try them live?", "Yes, all four have live demos."],
+    ar: ["ينفع أجربهم؟", "أيوه، الأربعة ليهم ديمو أونلاين."],
     actions: ["racecore", "kemet-protocol", "essence", "royal-checkers"].map(project),
   },
   {
