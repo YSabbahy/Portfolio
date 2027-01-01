@@ -46,8 +46,8 @@ const FAQ = [
       /^(ايه التقنيات (اللي )?(بيستخدمها|بيعرفها)|بيشتغل بايه)$/,
       /^what (technologies|tech stack) does he (use|know)$/,
     ],
-    ar: "مهاراته: HTML و CSS و JavaScript و React و Tailwind، ومعاهم Vite و React Router و Git. وفي البرمجة: C++ و OOP و Data Structures و Algorithms.",
-    en: "His skills: HTML, CSS, JavaScript, React and Tailwind, with Vite, React Router and Git. Programming: C++, OOP, data structures and algorithms.",
+    ar: "مهاراته: HTML و CSS و JavaScript و TypeScript و React و Tailwind، ومعاهم Vite و React Router و Git. وفي البرمجة: C++ و OOP و Data Structures و Algorithms.",
+    en: "His skills: HTML, CSS, JavaScript, TypeScript, React and Tailwind, with Vite, React Router and Git. Programming: C++, OOP, data structures and algorithms.",
     actions: [{ name: "navigate_to_section", input: { section: "skills" } }],
   },
   {
@@ -82,8 +82,8 @@ const FAQ = [
   },
   {
     match: [/^(يقدر |بيعرف )?(يعمل )?(backend|back end|باك اند)$/, /^(does|can) he (do |build )?(backend|back-end)$/],
-    ar: "تركيزه front-end، وعنده شغل back-end كمان: API مشروع Essence بـ Node.js و Express و PostgreSQL، والـ Worker بتاع المساعد ده. مفيش دفع حقيقي في مشاريعه.",
-    en: "His focus is front-end. His back-end work is the Node.js, Express and PostgreSQL API for Essence and the Cloudflare Worker behind this assistant. No project takes real payments.",
+    ar: "تركيزه front-end، وعنده شغل back-end كمان: API مشروع Essence بـ Node.js و Express و PostgreSQL، والـ Cloudflare Worker. مفيش دفع حقيقي في مشاريعه.",
+    en: "His focus is front-end. His back-end work is the Node.js, Express and PostgreSQL API for Essence and a Cloudflare Worker. No project takes real payments.",
     actions: contact,
   },
   {

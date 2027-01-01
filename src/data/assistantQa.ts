@@ -74,8 +74,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["Does he do back-end?", "His focus is front-end. For Essence he also has a Node.js, Express and PostgreSQL API."],
-    ar: ["بيشتغل back-end؟", "تركيزه front-end، ومشروع Essence ليه كمان API بـ Node.js و Express و PostgreSQL."],
+    en: ["Does he do back-end?", "Yes, though his focus is front-end. Essence has a Node.js, Express and PostgreSQL API."],
+    ar: ["بيشتغل back-end؟", "أيوه، بس تركيزه front-end. ومشروع Essence ليه API بـ Node.js و Express و PostgreSQL."],
     actions: [project("essence"), toSection("skills")],
   },
   {
@@ -98,9 +98,9 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["His best project?", "The featured one is RaceCore, a React and TypeScript storefront for superbikes and racing gear."],
-    ar: ["أحسن مشروع؟", "المشروع المميز RaceCore، متجر بـ React و TypeScript للسوبر بايكس ومعدات السباق."],
-    actions: [project("racecore")],
+    en: ["His best project?", "The featured one is Essence, a React and TypeScript fragrance store with a Node.js and PostgreSQL API."],
+    ar: ["أحسن مشروع؟", "المشروع المميز Essence، متجر عطور بـ React و TypeScript ومعاه API بـ Node.js و PostgreSQL."],
+    actions: [project("essence")],
   },
   {
     cat: "projects",
@@ -128,14 +128,14 @@ export const QA: QaItem[] = [
   },
   {
     cat: "hire",
-    en: ["Can he build an online store?", "He can build the front-end: catalog, cart and checkout screens. His demos take no real payments."],
-    ar: ["ينفع يعمل متجر إلكتروني؟", "يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. مشاريعه التجريبية من غير دفع حقيقي."],
+    en: ["Can he build an online store?", "Yes, the front-end: catalog, cart and checkout screens. His demos take no real payments."],
+    ar: ["ينفع يعمل متجر إلكتروني؟", "أيوه، يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. مشاريعه التجريبية من غير دفع حقيقي."],
     actions: [project("racecore"), email],
   },
   {
     cat: "hire",
-    en: ["Can he build a game?", "He built Royal Checkers, a 3D browser game with its own AI."],
-    ar: ["يعمل ألعاب؟", "عمل Royal Checkers، لعبة 3D في المتصفح ليها AI خاص بيها."],
+    en: ["Can he build a game?", "Yes. He built Royal Checkers, a 3D browser game with its own AI."],
+    ar: ["يعمل ألعاب؟", "أيوه، عمل Royal Checkers، لعبة 3D في المتصفح ليها AI خاص بيها."],
     actions: [project("royal-checkers"), email],
   },
   {
@@ -170,8 +170,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "contact",
-    en: ["Can I see his resume?", "You can view or download it below."],
-    ar: ["ممكن أشوف الـ CV؟", "تقدر تشوفه أو تنزله من تحت."],
+    en: ["Can I see his resume?", "Yes, you can view or download it below."],
+    ar: ["ممكن أشوف الـ CV؟", "أيوه، تقدر تشوفه أو تنزله من تحت."],
     actions: [resumePdf, resumePage],
   },
   {
@@ -242,8 +242,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "hire",
-    en: ["Can he build a portfolio site?", "This site is his own portfolio, built with React. Send him what you need."],
-    ar: ["يعمل موقع بورتفوليو؟", "الموقع ده البورتفوليو بتاعه ومعمول بـ React. ابعتله طلبك."],
+    en: ["Can he build a portfolio site?", "Yes. This site is his own portfolio, built with React. Send him what you need."],
+    ar: ["يعمل موقع بورتفوليو؟", "أيوه، الموقع ده البورتفوليو بتاعه ومعمول بـ React. ابعتله طلبك."],
     actions: [email, whatsapp],
   },
   {

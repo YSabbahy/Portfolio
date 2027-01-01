@@ -89,7 +89,7 @@ export const WORKER_PROJECT: Project = {
   imageAlt: "Assistant Worker",
   width: 1365,
   height: 627,
-  description: "The Cloudflare Worker behind Meet Youssef AI.",
+  description: "The Cloudflare Worker built to answer typed questions about Youssef.",
   tags: ["Cloudflare Workers", "Durable Objects", "JavaScript"],
   placeholderGlyph: "{ }",
 };

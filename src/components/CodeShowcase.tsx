@@ -3,7 +3,6 @@ import { Highlight, themes } from "prism-react-renderer";
 import Reveal from "./Reveal";
 import cardTiltSource from "../hooks/useCardTilt.ts?raw";
 import revealSource from "../hooks/useReveal.ts?raw";
-import countUpSource from "../hooks/useCountUp.ts?raw";
 
 // Real source, pulled straight from the hooks these effects actually run —
 // via Vite's `?raw` import, so this can never drift out of sync with the code.
@@ -28,17 +27,6 @@ const SNIPPETS = [
       "One IntersectionObserver per element, and it unobserves itself the moment it fires — no dangling observers once a section has revealed.",
       "Falls back to 'always visible' when IntersectionObserver isn't supported, instead of leaving content permanently invisible.",
       "threshold and rootMargin are tuned so sections reveal a little before they hit the edge of the viewport, not right at it.",
-    ],
-  },
-  {
-    id: "useCountUp",
-    file: "useCountUp.ts",
-    tagline: "The animated stat counters near the top of this page.",
-    code: countUpSource,
-    notes: [
-      "A hasRun ref guards the animation so it plays exactly once, even if the section scrolls back into view later.",
-      "Eased by hand with a cubic ease-out curve — the count itself is the animated value, not a CSS transition standing in for it.",
-      "Respects prefers-reduced-motion by jumping straight to the final number instead of animating toward it.",
     ],
   },
 ];
@@ -75,8 +63,8 @@ export default function CodeShowcase() {
           Not a demo. This is what's actually running here.
         </h2>
         <p className="text-gray-400 mt-3 max-w-xl">
-          Three hooks pulled straight from this site's source — the tilt on the project cards,
-          the reveal-on-scroll you've been watching, the counters up top.
+          Two hooks pulled straight from this site's source — the tilt on the project cards
+          and the reveal-on-scroll you've been watching.
         </p>
       </Reveal>
       <Reveal className="code-showcase">

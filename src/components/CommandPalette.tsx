@@ -36,7 +36,7 @@ export default function CommandPalette() {
       { id: "code", label: "Code", hint: "Section", action: () => goHome("#code") },
       {
         id: "ask-ai",
-        label: "Ask Youssef's AI",
+        label: "Ask about Youssef",
         hint: "Assistant",
         action: () => window.dispatchEvent(new Event("open-assistant")),
       },

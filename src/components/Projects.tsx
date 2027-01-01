@@ -74,7 +74,7 @@ export default function Projects() {
       )}
       <Reveal className="mt-10 text-center">
         <p className="mb-4">
-          <Link to="/project/assistant-worker" className="text-sm text-red-400">Back end: how the AI assistant Worker is built</Link>
+          <Link to="/project/assistant-worker" className="text-sm text-red-400">Back end: how the Cloudflare Worker is built</Link>
         </p>
         <a
           className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors font-mono"

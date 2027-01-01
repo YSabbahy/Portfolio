@@ -23,10 +23,7 @@ npx wrangler secret put GROQ_API_KEY
 npx wrangler deploy
 ```
 
-بعدها حط اللينك + `/chat` في `.env.production` في جذر المشروع:
-```
-VITE_ASSISTANT_URL=https://portfolio-assistant.<اسمك>.workers.dev/chat
-```
+الشات اللي في الموقع حاليًا أسئلة وإجابات جاهزة (`src/data/assistantQa.ts`) ومش بينادي الـ Worker.
 
 ## الحدود والحماية
 - طلبات من الـ origins اللي في `ALLOWED_ORIGINS` بس. ده بيمنع المواقع التانية من المتصفح، لكنه مش authentication.
