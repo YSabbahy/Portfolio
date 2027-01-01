@@ -98,8 +98,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
-    en: ["His best project?", "The featured one is RaceCore, a React storefront for superbikes and racing gear."],
-    ar: ["أحسن مشروع؟", "المشروع المميز RaceCore، متجر بـ React للسوبر بايكس ومعدات السباق."],
+    en: ["His best project?", "The featured one is RaceCore, a React and TypeScript storefront for superbikes and racing gear."],
+    ar: ["أحسن مشروع؟", "المشروع المميز RaceCore، متجر بـ React و TypeScript للسوبر بايكس ومعدات السباق."],
     actions: [project("racecore")],
   },
   {
@@ -212,8 +212,8 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["Does he know TypeScript?", "Yes. This portfolio, Essence, Kemet Protocol and Royal Checkers are written in TypeScript."],
-    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و Essence و Kemet Protocol و Royal Checkers مكتوبين بـ TypeScript."],
+    en: ["Does he know TypeScript?", "Yes. This portfolio, RaceCore, Essence, Kemet Protocol and Royal Checkers are written in TypeScript."],
+    ar: ["يعرف TypeScript؟", "أيوه. البورتفوليو ده و RaceCore و Essence و Kemet Protocol و Royal Checkers مكتوبين بـ TypeScript."],
     actions: [email, whatsapp],
   },
   {

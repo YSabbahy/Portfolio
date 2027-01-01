@@ -21,7 +21,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "racecore",
-    video: `${BASE}videos/race.mp4`,
+    video: `${BASE}videos/race-v2.mp4`,
     name: "RaceCore",
     liveUrl: "https://ysabbahy.github.io/Racecore/",
     codeUrl: "https://github.com/YSabbahy/Racecore",
@@ -31,8 +31,8 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      "A fully-wired React storefront for superbikes and racing gear — full catalog with filtering and search, product pages, cart, checkout, wishlist and demo account flows, built with Vite, Tailwind and React Router.",
-    tags: ["React", "Vite", "Tailwind CSS", "React Router", "E-commerce"],
+      "A fully-wired React and TypeScript storefront for superbikes and racing gear — full catalog with filtering and search, product pages, cart, checkout, wishlist and demo account flows, built with Vite, Tailwind and React Router.",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "E-commerce"],
   },
   {
     id: "kemet-protocol",
