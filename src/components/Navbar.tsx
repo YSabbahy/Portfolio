@@ -72,11 +72,21 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="cmdk-trigger hidden sm:inline-flex"
+            className="cmdk-trigger cmdk-trigger--desktop"
             aria-label="Open command palette"
             onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
           >
             <span aria-hidden="true">⌘</span>K
+          </button>
+          <button
+            type="button"
+            className="cmdk-trigger cmdk-trigger--mobile"
+            aria-label="Search portfolio"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+            </svg>
           </button>
           <ThemeSwitcher />
           <button

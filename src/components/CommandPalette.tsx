@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PROJECTS } from "../data/projects";
-import { prefersReducedMotion } from "../hooks/mediaFlags";
 import { useMode } from "../hooks/useMode";
 import { useClickSound } from "../hooks/useClickSound";
 
@@ -60,21 +59,6 @@ export default function CommandPalette() {
           a.click();
         },
       },
-      ...(prefersReducedMotion
-        ? []
-        : [
-            {
-              id: "replay-intro",
-              label: "Replay Intro",
-              hint: "Animation",
-              action: () => {
-                navigate("/");
-                requestAnimationFrame(() =>
-                  requestAnimationFrame(() => window.dispatchEvent(new Event("replay-intro")))
-                );
-              },
-            },
-          ]),
       {
         id: "theme",
         label: `Switch to ${mode === "light" ? "Dark" : "Light"} Mode`,

@@ -102,6 +102,17 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
               </div>
             )}
             <div className="project-media-overlay" />
+            {(project.index || project.video) && (
+              <div className="project-media-hud" aria-hidden="true">
+                {project.index && <span className="project-hud-index">{project.index}</span>}
+                {project.video && (
+                  <span className="project-hud-live">
+                    <span className="project-hud-dot" />
+                    Preview
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         );
         return project.liveUrl ? (
@@ -153,6 +164,15 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         >
           {project.description}
         </p>
+        {featured && project.highlights && project.highlights.length > 0 && (
+          <div className="project-highlights">
+            {project.highlights.map((item) => (
+              <span key={item} className="project-highlight-pill">
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="project-tags">
           {project.tags.map((tag) => (
             <span key={tag}>{tag}</span>

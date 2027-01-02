@@ -84,7 +84,7 @@
 }
 @keyframes introOut {
   to {
-    background-color: transparent;
+    opacity: 0;
     pointer-events: none;
   }
 }
@@ -101,6 +101,9 @@
 }
 .floating-nav::before {
   opacity: 1;
+}
+.intro {
+  z-index: 2147483000 !important;
 }
 .cursor-dot,
 .cursor-ring {

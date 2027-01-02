@@ -64,6 +64,28 @@ export default function About() {
           </div>
         </div>
       </Reveal>
+      <Reveal className="impact-strip" aria-label="Key highlights">
+        <div className="impact-item">
+          <span className="impact-num">04</span>
+          <span className="impact-label">Deployed Builds</span>
+          <span className="impact-sub">2 full-stack stores · 3D game · archive</span>
+        </div>
+        <div className="impact-item">
+          <span className="impact-num">375</span>
+          <span className="impact-label">Historical Sites</span>
+          <span className="impact-sub">Indexed in Kemet Protocol</span>
+        </div>
+        <div className="impact-item">
+          <span className="impact-num">1356</span>
+          <span className="impact-label">Codeforces Max</span>
+          <span className="impact-sub">Pupil · algorithms &amp; DS</span>
+        </div>
+        <div className="impact-item">
+          <span className="impact-num">2028</span>
+          <span className="impact-label">CS Class</span>
+          <span className="impact-sub">Fayoum University, Egypt</span>
+        </div>
+      </Reveal>
     </section>
   );
 }

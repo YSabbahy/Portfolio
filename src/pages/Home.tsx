@@ -2,6 +2,7 @@ import { Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Hero from "../components/Hero";
 import ScrollCue from "../components/ScrollCue";
+import CapabilityMarquee from "../components/CapabilityMarquee";
 import About from "../components/About";
 import Projects from "../components/Projects";
 import Skills from "../components/Skills";
@@ -43,6 +44,7 @@ export default function Home() {
     <>
       <Hero />
       <ScrollCue />
+      <CapabilityMarquee />
       <About />
       <Projects />
       <Skills />
