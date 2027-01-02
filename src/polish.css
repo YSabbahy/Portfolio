@@ -69,25 +69,35 @@
   inset: 0;
   z-index: 6000;
   background: var(--bg);
-  animation: introOut 0.5s ease 1.9s forwards;
+}
+.intro.is-ready {
+  background: transparent;
 }
 .intro canvas {
+  display: block;
   width: 100%;
   height: 100%;
 }
 .intro-skip {
   position: absolute;
   bottom: 24px;
-  right: 24px;
+  left: 24px;
   color: var(--muted);
   font-size: 0.85rem;
   padding: 8px 14px;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
-@keyframes introOut {
-  to {
-    opacity: 0;
-    pointer-events: none;
-  }
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  color: var(--text);
+  border-color: var(--border);
+}
+html.is-intro-playing .portrait-media img {
+  opacity: 0;
 }
 /* plain white name, full-strength navbar beam */
 .name-gradient {

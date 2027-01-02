@@ -1,6 +1,5 @@
 import { useEffect, type RefObject } from 'react';
 import { prefersReducedMotion } from './mediaFlags';
-import { playIntro } from './introState';
 
 const FRAME_INTERVAL = 25;
 const LINE_ALPHA_BUCKETS = 8;
@@ -185,7 +184,7 @@ export function useHeroParticles(canvasRef: RefObject<HTMLCanvasElement | null>)
         return;
       }
       const small = isSmall();
-      const covered = playIntro && now < 2800 && document.querySelector('.intro');
+      const covered = Boolean(document.querySelector('.intro'));
       if (!covered && now - lastFrame >= (small ? SMALL_SCREEN_FRAME_INTERVAL : FRAME_INTERVAL)) {
         lastFrame = now;
         draw(small ? 1.5 : 1);
