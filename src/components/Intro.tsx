@@ -1,56 +1,28 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  INTRO_FLY_DUR,
-  INTRO_FLY_START,
-  INTRO_LOAD_TIMEOUT_MS,
-  INTRO_MS,
-  INTRO_NAME_FADE_DUR,
-  INTRO_NAME_FADE_START,
-  INTRO_SCAN_DUR,
-  INTRO_SCAN_START,
-  playIntro,
-} from "../hooks/introState";
+import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "../hooks/mediaFlags";
 
-// A reload on Home starts from the top again, with the intro.
+// A reload starts from the top again, with the intro.
 const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-if (playIntro && nav?.type === "reload") {
+if (nav?.type === "reload") {
   window.history.scrollRestoration = "manual";
   window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
-  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  window.scrollTo(0, 0);
 }
+const isHome = window.location.pathname.replace(/\/$/, "") === import.meta.env.BASE_URL.replace(/\/$/, "");
+export const playIntro = !prefersReducedMotion && isHome;
+export const INTRO_MS = 3500;
 
 // The portrait is typed out of the kind of code that built this site.
-const CODE = "const[on,setOn]=useState(true);useEffect(()=>{Essence();RaceCore();KemetProtocol();RoyalCheckers()},[]);return<Youssef/>;";
+const CODE = "const[on,setOn]=useState(true);useEffect(()=>{RaceCore();KemetProtocol();Essence();OrbitaX()},[]);return<Youssef/>;";
 
 export default function Intro() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [runId, setRunId] = useState(playIntro ? 1 : 0);
-  const [ready, setReady] = useState(false);
-  const on = runId > 0;
-
-  const dismiss = useCallback(() => {
-    setReady(false);
-    setRunId(0);
-  }, []);
+  const [on, setOn] = useState(playIntro);
 
   useEffect(() => {
-    const onReplay = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      setReady(false);
-      setRunId((n) => n + 1);
-    };
-    window.addEventListener("replay-intro", onReplay);
-    return () => window.removeEventListener("replay-intro", onReplay);
-  }, []);
-
-  useEffect(() => {
-    if (!on) return;
     const cv = ref.current;
     const g = cv?.getContext("2d");
-    if (!cv || !g) {
-      dismiss();
-      return;
-    }
+    if (!on || !cv || !g) return;
     const w = window.innerWidth, h = window.innerHeight;
     const small = w < 700;
     const dpr = Math.min(window.devicePixelRatio, small ? 1.5 : 2);
@@ -62,19 +34,13 @@ export default function Intro() {
 
     const clamp = (x: number) => Math.min(Math.max(x, 0), 1);
     const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
+    const start = performance.now();
     let raf = 0;
-    let end = 0;
-    let cancelled = false;
-
-    // Never trap the visitor on the overlay if the image fails or stalls.
-    const loadGuard = window.setTimeout(dismiss, INTRO_LOAD_TIMEOUT_MS);
+    const end = window.setTimeout(() => setOn(false), INTRO_MS);
 
     const img = new Image();
-    img.onerror = dismiss;
+    img.onerror = () => setOn(false);
     img.onload = () => {
-      if (cancelled) return;
-      clearTimeout(loadGuard);
-
       // Sample the portrait: one particle for every visible cell.
       const cols = small ? 52 : 72;
       const rows = Math.round((cols * img.height) / img.width);
@@ -103,7 +69,7 @@ export default function Intro() {
 
       const ratio = img.height / img.width;
       const bigW = Math.min(w * 0.86, (h * 0.62) / ratio);
-      const big = { x: (w - bigW) / 2, y: h * 0.42 - (bigW * ratio) / 2, w: bigW, h: bigW * ratio };
+      const big = { x: (w - bigW) / 2, y: h * 0.42 - (bigW * ratio) / 2, w: bigW };
 
       // Every glyph is rendered once here; each frame only copies pixels.
       const gs = Math.ceil((bigW / cols) * 1.35 * dpr);
@@ -122,31 +88,24 @@ export default function Intro() {
       chars.forEach((ch, n) => put(n, ch, `rgb(${rgb})`));
       const themed = [...CODE].map((ch) => chars.indexOf(ch));
       dots.forEach((d, i) => put(chars.length + i, CODE[i % CODE.length], d.color));
-      const caption = Math.min(big.y + big.h + 46, h - 80);
+      const caption = Math.min(big.y + bigW * ratio + 46, h - 80);
       const font = css.getPropertyValue("--font-display") || "system-ui, sans-serif";
 
-      // Start both the canvas timeline and CSS introOut fade once ready.
-      setReady(true);
-      const start = performance.now();
-      end = window.setTimeout(dismiss, INTRO_MS);
-
       const draw = (now: number) => {
-        if (cancelled) return;
         const s = (now - start) / 1000;
-        // The real photo in the hero is always visible beneath the fade — glide straight onto it.
+        // The real photo in the hero is where the particles land.
         const hero = document.querySelector(".portrait-media img")?.getBoundingClientRect();
-        const heroVisible = hero && hero.width > 0 && hero.height > 0 && hero.bottom > 0 && hero.top < h;
-        const to = heroVisible ? { x: hero.left, y: hero.top, w: hero.width, h: hero.height } : big;
-        const fly = ease((s - INTRO_FLY_START) / INTRO_FLY_DUR);
+        const to = hero && hero.width > 0 && hero.top < h ? { x: hero.left, y: hero.top, w: hero.width } : big;
+        const fly = ease((s - 2.35) / 0.9);
         const box = {
           x: big.x + (to.x - big.x) * fly,
           y: big.y + (to.y - big.y) * fly,
           w: big.w + (to.w - big.w) * fly,
-          h: big.h + (to.h - big.h) * fly,
         };
+        const boxH = box.w * ratio;
         const cell = box.w / cols;
         // A scan line turns the code into the real photo.
-        const scan = clamp((s - INTRO_SCAN_START) / INTRO_SCAN_DUR);
+        const scan = clamp((s - 1.75) / 0.6);
 
         g.clearRect(0, 0, w, h);
         for (let i = 0; i < dots.length; i++) {
@@ -154,20 +113,18 @@ export default function Intro() {
           if (d.v < scan) continue;
           const k = ease((s - d.delay * 0.6) / 0.9);
           const x = d.fx + (box.x + d.u * box.w - d.fx) * k;
-          const y = d.fy + (box.y + d.v * box.h - d.fy) * k;
+          const y = d.fy + (box.y + d.v * boxH - d.fy) * k;
           const n = k > 0.92 ? chars.length + i : themed[i % CODE.length];
           g.drawImage(atlas, (n % per) * gs, Math.floor(n / per) * gs, gs, gs, x, y, cell * 1.35, cell * 1.35);
         }
         if (scan > 0) {
-          g.drawImage(img, 0, 0, img.width, img.height * scan, box.x, box.y, box.w, box.h * scan);
+          g.drawImage(img, 0, 0, img.width, img.height * scan, box.x, box.y, box.w, boxH * scan);
           if (scan < 1) {
             g.fillStyle = `rgb(${rgb})`;
-            g.fillRect(box.x, box.y + scan * box.h, box.w, 2);
+            g.fillRect(box.x, box.y + scan * boxH, box.w, 2);
           }
         }
-        const name =
-          ease((s - 0.9) / 0.4) *
-          (1 - ease((s - INTRO_NAME_FADE_START) / INTRO_NAME_FADE_DUR));
+        const name = ease((s - 0.9) / 0.4) * (1 - fly);
         if (name > 0) {
           g.globalAlpha = name;
           g.fillStyle = ink;
@@ -185,21 +142,17 @@ export default function Intro() {
     img.src = `${import.meta.env.BASE_URL}images/profile-cutout.webp`;
 
     return () => {
-      cancelled = true;
       img.onload = img.onerror = null;
       cancelAnimationFrame(raf);
-      clearTimeout(loadGuard);
       clearTimeout(end);
     };
-  }, [dismiss, on, runId]);
+  }, [on]);
 
   if (!on) return null;
   return (
-    <div key={runId} className={`intro${ready ? " is-ready" : ""}`} onClick={dismiss}>
+    <div className="intro" onClick={() => setOn(false)}>
       <canvas ref={ref} />
-      <button type="button" className="intro-skip">
-        Skip
-      </button>
+      <button type="button" className="intro-skip">Skip</button>
     </div>
   );
 }

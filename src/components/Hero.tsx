@@ -81,7 +81,7 @@ export default function Hero() {
             </MagneticButton>
             <MagneticButton
               href="#contact"
-              className="bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 font-medium px-6 py-3 rounded-full text-sm transition-colors active:scale-95"
+              className="hero-btn-secondary font-medium px-6 py-3 rounded-full text-sm transition-colors active:scale-95"
             >
               Contact Me
             </MagneticButton>

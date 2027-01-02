@@ -17,6 +17,14 @@ export default function Projects() {
     return PROJECTS.filter((project) => project.tags.includes(activeFilter));
   }, [activeFilter]);
 
+  const counts = useMemo(() => {
+    const map: Record<string, number> = { All: PROJECTS.length };
+    for (const f of FILTERS.slice(1)) {
+      map[f] = PROJECTS.filter((p) => p.tags.includes(f)).length;
+    }
+    return map;
+  }, []);
+
   const [featuredProject, ...otherProjects] = filtered;
 
   return (
@@ -26,12 +34,24 @@ export default function Projects() {
       id="projects"
     >
       <Reveal className="mb-6">
-        <span className="section-eyebrow">Selected Work</span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">Projects</h2>
-        <p className="text-gray-400 mt-3 max-w-xl">
-          Four real builds — from a full-stack store to a 3D checkers game. Every
-          project has a full case study.
-        </p>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <span className="section-eyebrow">Selected Work</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3">Projects</h2>
+            <p className="text-gray-400 mt-3 max-w-xl">
+              Four shipped builds — from full-stack storefronts to a 3D checkers engine. Every
+              project includes live previews and a deep case study.
+            </p>
+          </div>
+          <a
+            className="inline-flex items-center gap-2 text-xs text-gray-400 hover:text-white transition-colors font-mono self-start md:self-auto pb-1 border-b border-white/10 hover:border-red-500"
+            href="https://github.com/YSabbahy"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            All repositories on GitHub <span>↗</span>
+          </a>
+        </div>
         <div className="filter-row" role="group" aria-label="Filter projects by category">
           {FILTERS.map((filter) => (
             <button
@@ -41,7 +61,8 @@ export default function Projects() {
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
             >
-              {filter}
+              <span>{filter}</span>
+              <span className="filter-count">{counts[filter]}</span>
             </button>
           ))}
         </div>
@@ -72,20 +93,34 @@ export default function Projects() {
       ) : (
         <p className="text-gray-500 text-sm mt-10">No projects in this category yet.</p>
       )}
-      <Reveal className="mt-10 text-center">
-        <p className="mb-4">
-          <Link to="/project/assistant-worker" className="text-sm text-red-400">
-            Back-end architecture study: Cloudflare Worker &amp; Durable Objects →
-          </Link>
-        </p>
-        <a
-          className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors font-mono"
-          href="https://github.com/YSabbahy"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          View all repositories on GitHub <span>→</span>
-        </a>
+      <Reveal className="mt-8">
+        <Link to="/project/assistant-worker" className="arch-spotlight group">
+          <div className="arch-spotlight-glyph" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              <path d="M13 10.5l-2.5 3.5h2l-.5 2.5 2.5-3.5h-2l.5-2.5Z" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div className="arch-spotlight-body">
+            <span className="arch-spotlight-eyebrow">Back-end Architecture Study</span>
+            <strong className="arch-spotlight-title">Cloudflare Worker &amp; Durable Objects</strong>
+            <span className="arch-spotlight-desc">
+              How the live portfolio assistant routes, rate-limits, and answers questions at the edge.
+            </span>
+          </div>
+          <span className="arch-spotlight-cta">
+            Read Study <span aria-hidden="true">→</span>
+          </span>
+        </Link>
       </Reveal>
     </section>
   );

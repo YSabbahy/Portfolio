@@ -2,6 +2,7 @@ const BASE = import.meta.env.BASE_URL;
 
 export type Project = {
   id: string;
+  index?: string;
   name: string;
   liveUrl?: string;
   codeUrl?: string;
@@ -13,6 +14,7 @@ export type Project = {
   width: number;
   height: number;
   description: string;
+  highlights?: string[];
   tags: string[];
   placeholderClass?: string;
   placeholderGlyph?: string;
@@ -21,6 +23,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "essence",
+    index: "01",
     video: `${BASE}videos/essence.mp4`,
     name: "Essence",
     liveUrl: "https://essence-project.vercel.app/",
@@ -31,26 +34,30 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      "A demo luxury fragrance storefront — catalog with discounts, search, sorting and quick view, wishlist, My Signature, dark mode and order form, backed by a Node.js and PostgreSQL API with sign-in, atomic stock checks that prevent overselling, and idempotency keys that stop duplicate orders.",
+      "Luxury fragrance storefront with live search, quick view, wishlist, My Signature quiz, and checkout — backed by a Node.js & PostgreSQL API with atomic stock checks and idempotent orders.",
+    highlights: ["Full-Stack", "Atomic Stock", "Idempotent API"],
     tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "E-commerce", "Full-stack"],
   },
   {
     id: "racecore",
+    index: "02",
     video: `${BASE}videos/race-v2.mp4`,
     name: "RaceCore",
-    liveUrl: "https://ysabbahy.github.io/Racecore/",
+    liveUrl: "https://racecore.vercel.app",
     codeUrl: "https://github.com/YSabbahy/Racecore",
     image: `${BASE}images/racecore-thumb.webp`,
     imageSrcSet: `${BASE}images/racecore-thumb-720.webp 720w, ${BASE}images/racecore-thumb.webp 1365w`,
-    imageAlt: "RaceCore — superbikes and racing gear e-commerce storefront",
+    imageAlt: "RaceCore — full-stack superbikes and racing gear e-commerce storefront",
     width: 1365,
     height: 627,
     description:
-      "A fully-wired React and TypeScript storefront for superbikes and racing gear — full catalog with filtering and search, product pages, cart, checkout, wishlist and demo account flows, built with Vite, Tailwind and React Router.",
-    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "E-commerce"],
+      "Full-stack motorsport store with 54 products, a Build Your Kit builder, admin dashboard, and Express 5 + PostgreSQL API.",
+    highlights: ["54 Products", "Kit Builder", "Neon Postgres"],
+    tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "E-commerce", "Full-stack"],
   },
   {
     id: "kemet-protocol",
+    index: "03",
     video: `${BASE}videos/kemet.mp4`,
     name: "Kemet Protocol",
     liveUrl: "https://ysabbahy.github.io/Kemet_Protocol/",
@@ -61,11 +68,13 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 627,
     description:
-      'A sci-fi terminal interface over real Egyptian history — a searchable archive of 375 sites across 9 regions, with a name-entry intro, a bilingual FAQ assistant and background music.',
+      "Sci-fi terminal archive over 375 real Egyptian sites across 9 regions, with bilingual FAQ and ambient audio.",
+    highlights: ["375 Sites", "Bilingual FAQ", "Sci-Fi UI"],
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Interactive"],
   },
   {
     id: "royal-checkers",
+    index: "04",
     video: `${BASE}videos/royal.mp4`,
     name: "Royal Checkers",
     liveUrl: "https://ysabbahy.github.io/royal-checkers/",
@@ -76,7 +85,8 @@ export const PROJECTS: Project[] = [
     width: 1365,
     height: 626,
     description:
-      "A 3D checkers game against a Minimax / Alpha-Beta AI — four difficulty levels, three themes, undo and hints, built with React, TypeScript and Three.js.",
+      "3D checkers powered by Three.js against a Minimax / Alpha-Beta AI — four levels, three themes, undo and hints.",
+    highlights: ["Three.js 3D", "Alpha-Beta AI", "4 Levels"],
     tags: ["React", "TypeScript", "Three.js", "Game"],
   },
 ];

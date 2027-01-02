@@ -30,11 +30,6 @@
 .project-card--featured .project-media {
   height: 460px;
 }
-@media (hover: hover) and (pointer: fine) {
-  .project-media img {
-    filter: grayscale(0.15) brightness(1.06);
-  }
-}
 @media (max-width: 900px) {
   .project-card--featured .project-media {
     height: 320px;
@@ -54,11 +49,14 @@
 }
 /* 8. tighter spacing, calmer eyebrows, one motion speed */
 .section-block {
-  padding-top: 5rem !important;
-  padding-bottom: 5rem !important;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
 }
 .section-eyebrow {
-  color: #ee7373;
+  color: var(--color-red-400, var(--red));
+}
+:root[data-mode='light'] .section-eyebrow {
+  color: var(--color-red-600, var(--red));
 }
 .reveal {
   transition-duration: 0.6s;
@@ -69,60 +67,34 @@
   inset: 0;
   z-index: 6000;
   background: var(--bg);
-}
-.intro.is-ready {
-  animation: introOut 0.7s ease 2.2s forwards;
+  animation: introOut 0.7s ease 2.8s forwards;
 }
 .intro canvas {
-  display: block;
   width: 100%;
   height: 100%;
 }
 .intro-skip {
   position: absolute;
   bottom: 24px;
-  left: 24px;
+  right: 24px;
   color: var(--muted);
   font-size: 0.85rem;
   padding: 8px 14px;
-  border-radius: 9999px;
-  background: transparent;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-.intro.is-ready .intro-skip {
-  animation: introSkipOut 0.2s ease 2.2s forwards;
-}
-.intro-skip:hover,
-.intro-skip:focus-visible {
-  color: var(--text);
-  border-color: var(--border);
 }
 @keyframes introOut {
   to {
-    background-color: transparent;
+    opacity: 0;
     pointer-events: none;
   }
 }
-@keyframes introSkipOut {
-  to {
-    opacity: 0;
-  }
-}
-/* The hero photo waits as a faint target; the flying copy lands on it and it lights up */
-:root:has(.intro) .portrait-media img {
-  opacity: 0.3;
-  transition: none;
-}
 /* plain white name, full-strength navbar beam */
 .name-gradient {
-  background: none !important;
-  color: var(--text) !important;
-  -webkit-text-fill-color: var(--text) !important;
+  background: none;
+  color: var(--text);
+  -webkit-text-fill-color: var(--text);
 }
 .floating-nav::before {
-  opacity: 1 !important;
+  opacity: 1;
 }
 .intro {
   z-index: 2147483000 !important;
@@ -148,12 +120,10 @@ footer.footer-block {
 }
 /* Project images in full colour */
 @media (hover: hover) and (pointer: fine) {
-  .project-card .project-media img {
-    filter: none !important;
-  }
+  .project-card .project-media img,
   .project-card:hover .project-media img,
   .project-card:focus-within .project-media img {
-    filter: none !important;
+    filter: none;
   }
 }
 
@@ -256,4 +226,29 @@ a.buildlog-repo:hover {
     -webkit-line-clamp: 6;
   }
 }
+
+/* Match case-study hero frame to 1365x627 thumbnails so edge logos (e.g. ESSENCE) never crop */
+.cs-hero-media {
+  aspect-ratio: 1365 / 627;
+}
+.cs-hero-media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Wrap long lines in Real Code viewer to avoid horizontal scrollbars on desktop */
+.code-line-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Keep tilted card media cleanly clipped inside rounded borders */
+.project-card {
+  isolation: isolate;
+}
+.project-media video {
+  display: block;
+}
+
 

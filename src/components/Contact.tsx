@@ -1,17 +1,62 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Reveal from "./Reveal";
 import MagneticButton from "./MagneticButton";
 
+const EMAIL = "yh1410@fayoum.edu.eg";
+
+function useCairoTime() {
+  const format = () => {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Cairo",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      }).format(new Date());
+    } catch {
+      return null;
+    }
+  };
+  const [time, setTime] = useState<string | null>(format);
+  useEffect(() => {
+    const id = window.setInterval(() => setTime(format()), 30000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const localTime = useCairoTime();
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
     <section
-      className="section-block px-6 md:px-16 max-w-7xl mx-auto relative z-10 py-16 sm:py-20 md:py-28"
+      className="section-block px-6 md:px-16 max-w-7xl mx-auto relative z-10 py-14 sm:py-16 md:py-24"
       data-index="08"
       id="contact"
     >
       <Reveal className="contact-panel">
-        <div className="max-w-2xl">
-          <span className="section-eyebrow">Get in touch</span>
+        <div className="max-w-2xl relative z-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="section-eyebrow">Get in touch</span>
+            {localTime && (
+              <span className="contact-clock" aria-label={`Local time in Fayoum, Egypt: ${localTime}`}>
+                <span className="contact-clock-dot" aria-hidden="true" />
+                Fayoum, EG · {localTime}
+              </span>
+            )}
+          </div>
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mt-3 leading-tight">
             Let's build your next interface.
           </h2>
@@ -19,9 +64,9 @@ export default function Contact() {
             Open to freelance work and full-time roles. The fastest way to reach me is email or
             WhatsApp.
           </p>
-          <div className="flex flex-wrap gap-4 mt-8">
+          <div className="flex flex-wrap gap-3 mt-8">
             <MagneticButton
-              href="mailto:yh1410@fayoum.edu.eg"
+              href={`mailto:${EMAIL}`}
               className="bg-red-600 hover:bg-red-500 text-white font-medium px-6 py-3 rounded-full text-sm transition-colors shadow-lg shadow-red-900/40 active:scale-95"
             >
               Email Me
@@ -30,10 +75,18 @@ export default function Contact() {
               href="https://wa.me/201015155161"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 font-medium px-6 py-3 rounded-full text-sm transition-colors active:scale-95"
+              className="contact-btn-secondary font-medium px-6 py-3 rounded-full text-sm transition-colors active:scale-95"
             >
               WhatsApp
             </MagneticButton>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="contact-copy-btn"
+              aria-live="polite"
+            >
+              {copied ? "Copied ✓" : "Copy Email"}
+            </button>
           </div>
           <p className="mt-6 text-sm text-gray-400 font-mono">
             <Link to="/resume" className="resume-inline-link">
@@ -41,8 +94,8 @@ export default function Contact() {
             </Link>
           </p>
         </div>
-        <div className="contact-links">
-          <a className="contact-link" href="mailto:yh1410@fayoum.edu.eg">
+        <div className="contact-links relative z-10">
+          <a className="contact-link" href={`mailto:${EMAIL}`}>
             <span className="contact-link-label">Email</span>
             <span className="contact-link-value">
               yh1410@<wbr />

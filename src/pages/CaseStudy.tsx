@@ -48,12 +48,14 @@ export default function CaseStudy() {
           the project card's title, so it needs to be visible immediately on
           mount rather than waiting on the scroll-reveal IntersectionObserver. */}
       <div>
-        <Link
-          to="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors font-mono mb-10"
-        >
-          ← All projects
-        </Link>
+        <div className="mb-10">
+          <Link
+            to="/#projects"
+            className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors font-mono"
+          >
+            ← All projects
+          </Link>
+        </div>
         <span className="section-eyebrow">{study.type}</span>
         <h1
           className="font-display text-4xl sm:text-6xl font-bold text-white mt-3 leading-tight"
@@ -164,7 +166,9 @@ export default function CaseStudy() {
       </div>
 
       <Reveal className="cs-next">
-        <span className="section-eyebrow">Next project</span>
+        <div>
+          <span className="section-eyebrow">Next project</span>
+        </div>
         <Link to={`/project/${nextProject.id}`} className="cs-next-link">
           {nextProject.name} →
         </Link>

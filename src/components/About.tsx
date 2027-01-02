@@ -13,7 +13,7 @@ export default function About() {
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3 leading-tight">
             Interfaces, built with intent.
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-1 gap-4 pt-8">
+          <div className="grid grid-cols-1 gap-4 pt-8">
             <div className="about-fact">
               <span className="about-fact-label">Focus</span>
               <span className="about-fact-value">Front-end Engineering</span>
@@ -40,10 +40,10 @@ export default function About() {
           <div className="about-block">
             <span className="about-block-label">What I Build</span>
             <p className="text-base text-gray-400 leading-relaxed max-w-2xl">
-              Front-end interfaces and UI-focused experiences — e-commerce storefronts with working
-              cart, checkout and account flows (demo, no real payments), and interactive experiences and games with a strong
-              single visual identity. React and Tailwind on the surface, careful attention to
-              feel underneath.
+              Front-end interfaces and full-stack web apps — e-commerce storefronts with real
+              APIs, accounts, inventory checks and checkout flows (demo, no real payments), plus
+              interactive experiences and games with a strong single visual identity. React and
+              Tailwind on the surface, careful attention to feel underneath.
             </p>
           </div>
           <div className="about-block">
@@ -62,6 +62,28 @@ export default function About() {
               interaction design and the details that separate a demo from a product.
             </p>
           </div>
+        </div>
+      </Reveal>
+      <Reveal className="impact-strip" aria-label="Key highlights">
+        <div className="impact-item">
+          <span className="impact-num">04</span>
+          <span className="impact-label">Deployed Builds</span>
+          <span className="impact-sub">2 full-stack stores · 3D game · archive</span>
+        </div>
+        <div className="impact-item">
+          <span className="impact-num">375</span>
+          <span className="impact-label">Historical Sites</span>
+          <span className="impact-sub">Indexed in Kemet Protocol</span>
+        </div>
+        <div className="impact-item">
+          <span className="impact-num">1356</span>
+          <span className="impact-label">Codeforces Max</span>
+          <span className="impact-sub">Pupil · algorithms &amp; DS</span>
+        </div>
+        <div className="impact-item">
+          <span className="impact-num">2028</span>
+          <span className="impact-label">CS Class</span>
+          <span className="impact-sub">Fayoum University, Egypt</span>
         </div>
       </Reveal>
     </section>

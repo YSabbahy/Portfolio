@@ -57,7 +57,7 @@ with sync_playwright() as p:
     check("filter: back to All shows all 4 cards VISIBLE (user's bug)",
           len(cards) == 4 and all(c["opacity"] > 0.9 for c in cards), cards)
 
-    for label, expected in [("Full-stack", ["Essence"]), ("Game", ["Royal Checkers"]),
+    for label, expected in [("Full-stack", ["Essence", "RaceCore"]), ("Game", ["Royal Checkers"]),
                             ("Interactive", ["Kemet Protocol"]), ("E-commerce", ["Essence", "RaceCore"]),
                             ("All", ["Essence", "Kemet Protocol", "RaceCore", "Royal Checkers"]),
                             ("Interactive", ["Kemet Protocol"]), ("All", ["Essence", "Kemet Protocol", "RaceCore", "Royal Checkers"])]:

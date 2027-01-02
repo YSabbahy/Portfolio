@@ -46,35 +46,35 @@ export const CASE_STUDIES: Record<string, CaseStudyData | undefined> = {
 
   racecore: {
     overview:
-      "RaceCore is a fully-wired React and TypeScript storefront demo for superbikes and racing gear. The README's own framing is the most honest way to put it: every link in the header, footer, mobile menu and product cards goes to a real page — nothing is a dead `#` link.",
-    type: "React E-commerce (Frontend Demo)",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Vitest"],
+      "RaceCore is a full-stack motorcycle and racing gear e-commerce store pairing a React + TypeScript storefront with an Express 5 and PostgreSQL (Neon) API deployed on Vercel. Every link in the header, footer, mobile menu and product cards routes to a real page — with real database-backed products, accounts, orders and an admin dashboard (no real card payments).",
+    type: "Full-stack E-commerce",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Express", "PostgreSQL", "Zod", "Vitest", "Vercel"],
     experience: [
-      "Shop (/shop) — a catalog of 12 products (superbikes, riding gear and parts) with category, subcategory, a search query (?q=) and price sorting",
-      "Product pages (/product/:slug) — image gallery, quantity picker, add to cart, wishlist toggle, related products",
-      "Cart (/cart) — persists in the browser via localStorage, with quantity editing and live totals",
-      "Checkout (/checkout) → Order Confirmation — a validated form that generates an order ID",
-      "Wishlist (/wishlist) — the heart icon on any product saves it here",
-      "A search overlay from the header icon that filters the shop live",
-      "Account (/account) — demo sign in / sign up, stored on-device only",
-      "Contact, Events (with working Register buttons), Track Days, Warranty, a searchable Dealers page, and footer info pages (/info/:slug)",
-      "A proper custom 404 page for any unknown route",
+      "Shop (/shop) — 54 products across superbikes (5), riding gear (31) and parts (18), with category/subcategory filtering, search (?q=) and price sorting",
+      "Build Your Kit (/kit) — pick a riding style and budget, get a matched gear set, swap any piece, track the total against your budget and add the entire kit to cart",
+      "Product pages (/product/:slug) — gallery, quantity picker, add to cart, wishlist toggle and related products, keyed by slug so state resets cleanly between items",
+      "Cart (/cart) & Wishlist (/wishlist) — persisted in localStorage with live totals and free shipping above $200",
+      "Checkout (/checkout) → Order Confirmation — saves real orders to PostgreSQL with Idempotency-Key deduplication, server-side pricing and stock validation (card data is rejected)",
+      "Account (/account) — real sign up, sign in and sign out using scrypt password hashing, DB-backed HttpOnly session cookies and account lockout after failed attempts",
+      "Admin dashboard (/admin) — role-gated product CRUD (with soft delete) and order status management (pending, confirmed, shipped, delivered, cancelled)",
+      "Contact, Newsletter, Events, Track Days, Warranty, searchable Dealers page, footer info pages (/info/:slug) and a custom 404 page",
     ],
     designDirection:
-      "A black-and-red motorsport palette with bold, condensed headline type over full-bleed bike photography — built around real navigation rather than mockup screens, so clicking anything in the site actually goes somewhere.",
+      "A black-and-red motorsport palette with bold condensed headline typography over full-bleed superbike photography — built around real end-to-end flows and zero dead links instead of static mockup screens.",
     keyFeatures: [
-      "Zero dead links across header, footer, mobile menu and product cards",
-      "Full catalog with filtering, subcategories and price sorting",
-      "Cart, wishlist and demo account state persisted client-side via localStorage",
-      "Validated checkout flow that produces an order confirmation, with free shipping above $200",
-      "23 Vitest tests covering cart totals, shop filtering and the error boundary",
+      "Build Your Kit budget gear builder powered by a pure, unit-tested function (src/lib/kit.ts)",
+      "54-product catalog backed by PostgreSQL with category, subcategory, search and price sorting",
+      "Transactional checkout with Idempotency-Key, sorted row locks, atomic stock checks and server-side prices in cents",
+      "Authentication with scrypt hashes, SHA-256 session tokens, HttpOnly cookies, lockout and admin RBAC",
+      "Hardened API: Zod strict schemas, Helmet headers, Origin allowlist and Postgres-backed rate limiting",
+      "52 automated tests (41 frontend Vitest tests + 11 Supertest API integration tests) plus lazy-loaded routes",
     ],
     technicalImplementation:
-      "Written in React and TypeScript. Routing is handled with React Router, and every page except Home is lazy-loaded. Cart, wishlist and account state live in a StoreContext and persist to localStorage. There is intentionally no backend: checkout does not charge a real card, and the account system is on-device only. The README notes that wiring in real payments, auth or an inventory database is a matter of swapping the demo logic in StoreContext.tsx, Checkout.tsx and Account.tsx for real API calls. A GitHub Actions workflow runs the tests and the build before deploying to GitHub Pages.",
+      "The storefront runs on React 19, TypeScript, Vite, Tailwind CSS and React Router, with every route except Home lazy-loaded for fast initial paint. The backend in server/ is an Express 5 REST API connected to PostgreSQL (Neon pooled connection) deployed on Vercel. Prices and shipping are calculated strictly on the server inside a database transaction that locks products in sorted ID order to prevent deadlocks, enforces stock >= qty atomically, and compares a request hash per Idempotency-Key so retries return the original order rather than duplicating it. Passwords use Node's scrypt with timingSafeEqual, sessions expire after 7 days in Postgres, and form/auth rate limits are stored in Postgres. Note: this is an educational project with no real payment processing — card numbers are never accepted by the server.",
     challenges:
-      "Making a frontend-only demo feel complete — every navigational path (header, footer, mobile menu, product cards) had to lead to a real, working page instead of a placeholder, which is normally the first thing left unfinished in a portfolio e-commerce project.",
+      "Moving RaceCore from a client-side demo to a safe full-stack store — ensuring concurrent checkouts can never oversell stock or deadlock, rejecting tampered client prices and card data, enforcing idempotent order retries, and keeping the initial frontend bundle lean across 16 routes.",
     result:
-      "A demo storefront where the frontend is fully navigable end-to-end. By the project's own design, it's structured so a real backend (Stripe for payments, a proper auth provider, a database) could be wired in later without restructuring the frontend.",
+      "A live, deployed full-stack e-commerce build on Vercel (racecore.vercel.app) covering catalog browsing, a pure-function kit builder, real auth, order transactions, admin tooling and automated frontend + backend tests.",
   },
 
   essence: {

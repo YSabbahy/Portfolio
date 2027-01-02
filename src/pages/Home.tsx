@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Hero from "../components/Hero";
 import ScrollCue from "../components/ScrollCue";
+import CapabilityMarquee from "../components/CapabilityMarquee";
 import About from "../components/About";
 import Projects from "../components/Projects";
 import Skills from "../components/Skills";
@@ -10,10 +11,11 @@ import BuildLog from "../components/BuildLog";
 import Contact from "../components/Contact";
 
 import Process from "../components/Process";
+import { lazyWithRetry } from "../utils/lazyWithRetry";
 // CodeShowcase pulls in prism-react-renderer just to syntax-highlight a few
 // snippets far below the fold — split it into its own chunk so that weight
 // never blocks the hero/LCP paint on first load.
-const CodeShowcase = lazy(() => import("../components/CodeShowcase"));
+const CodeShowcase = lazyWithRetry(() => import("../components/CodeShowcase"), "CodeShowcase");
 
 function findAnchorTarget(hash: string) {
   try {
@@ -42,6 +44,7 @@ export default function Home() {
     <>
       <Hero />
       <ScrollCue />
+      <CapabilityMarquee />
       <About />
       <Projects />
       <Skills />

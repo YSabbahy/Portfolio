@@ -181,7 +181,12 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
               {idx === 0 ? (
                 lang === "ar" ? GREETING_AR : m.content
               ) : m.role === "assistant" && idx > typed ? (
-                <TypedText text={m.content} onStep={follow} index={idx} onDone={setTyped} />
+                <>
+                  <span className="sr-only">{m.content}</span>
+                  <span aria-hidden="true">
+                    <TypedText text={m.content} onStep={follow} index={idx} onDone={setTyped} />
+                  </span>
+                </>
               ) : (
                 m.content
               )}

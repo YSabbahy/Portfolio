@@ -74,9 +74,9 @@ export const QA: QaItem[] = [
   },
   {
     cat: "skills",
-    en: ["Does he do back-end?", "Yes, though his focus is front-end. Essence has a Node.js, Express and PostgreSQL API, and this portfolio includes a Cloudflare Worker architecture study with Durable Object rate limiting."],
-    ar: ["بيشتغل back-end؟", "أيوه، بس تركيزه front-end. مشروع Essence ليه API بـ Node.js و Express و PostgreSQL، والبورتفوليو كمان فيه دراسة معمارية لـ Cloudflare Worker مع rate limiting بـ Durable Objects."],
-    actions: [project("essence"), toSection("skills")],
+    en: ["Does he do back-end?", "Yes, though his focus is front-end. Both RaceCore and Essence have Node.js, Express and PostgreSQL APIs, and this portfolio includes a Cloudflare Worker architecture study with Durable Object rate limiting."],
+    ar: ["بيشتغل back-end؟", "أيوه، بس تركيزه front-end. مشروعا RaceCore و Essence ليهم APIs بـ Node.js و Express و PostgreSQL، والبورتفوليو كمان فيه دراسة معمارية لـ Cloudflare Worker مع rate limiting بـ Durable Objects."],
+    actions: [project("racecore"), project("essence"), toSection("skills")],
   },
   {
     cat: "skills",
@@ -116,6 +116,12 @@ export const QA: QaItem[] = [
   },
   {
     cat: "projects",
+    en: ["What is RaceCore?", "A full-stack motorcycle and racing gear store with 54 products and a Build Your Kit budget builder, backed by an Express 5 and PostgreSQL (Neon) API with session-cookie auth, admin panel and idempotent orders."],
+    ar: ["ايه هو RaceCore؟", "متجر متكامل (full-stack) للموتوسيكلات ومعدات السباق فيه 54 منتج وأداة Build Your Kit، ومعاه API بـ Express 5 و PostgreSQL (Neon) بتسجيل دخول بـ cookies ولوحة admin وأوردرات بـ idempotency keys."],
+    actions: [project("racecore")],
+  },
+  {
+    cat: "projects",
     en: ["What is Royal Checkers?", "A 3D checkers game against a Minimax / Alpha-Beta AI, built with React, TypeScript and Three.js."],
     ar: ["ايه هو Royal Checkers؟", "لعبة داما 3D ضد AI بخوارزمية Minimax و Alpha-Beta، معمولة بـ React و TypeScript و Three.js."],
     actions: [project("royal-checkers")],
@@ -128,9 +134,9 @@ export const QA: QaItem[] = [
   },
   {
     cat: "hire",
-    en: ["Can he build an online store?", "Yes, the front-end: catalog, cart and checkout screens. His demos take no real payments."],
-    ar: ["ينفع يعمل متجر إلكتروني؟", "أيوه، يقدر يعمل الواجهة: المنتجات والسلة وصفحات الدفع. مشاريعه التجريبية من غير دفع حقيقي."],
-    actions: [project("racecore"), email],
+    en: ["Can he build an online store?", "Yes — both the React storefront and an Express + PostgreSQL API (catalog, auth, stock checks, orders and admin). His demos take no real card payments."],
+    ar: ["ينفع يعمل متجر إلكتروني؟", "أيوه — الواجهة بـ React والـ API بـ Express و PostgreSQL (منتجات وحسابات ومخزون وأوردرات و admin). مشاريعه التجريبية من غير دفع حقيقي."],
+    actions: [project("racecore"), project("essence"), email],
   },
   {
     cat: "hire",

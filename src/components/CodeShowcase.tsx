@@ -3,6 +3,7 @@ import { Highlight, themes } from "prism-react-renderer";
 import Reveal from "./Reveal";
 import cardTiltSource from "../hooks/useCardTilt.ts?raw";
 import revealSource from "../hooks/useReveal.ts?raw";
+import lineFillSource from "../hooks/useLineFill.ts?raw";
 
 // Real source, pulled straight from the hooks these effects actually run —
 // via Vite's `?raw` import, so this can never drift out of sync with the code.
@@ -27,6 +28,17 @@ const SNIPPETS = [
       "One IntersectionObserver per element, and it unobserves itself the moment it fires — no dangling observers once a section has revealed.",
       "Falls back to 'always visible' when IntersectionObserver isn't supported, instead of leaving content permanently invisible.",
       "threshold and rootMargin are tuned so sections reveal a little before they hit the edge of the viewport, not right at it.",
+    ],
+  },
+  {
+    id: "useLineFill",
+    file: "useLineFill.ts",
+    tagline: "The scroll-linked timeline fill driving the Journey section above.",
+    code: lineFillSource,
+    notes: [
+      "Tracks scroll progress via requestAnimationFrame and a passive listener — zero layout thrashing while scrolling.",
+      "Writes a single CSS custom property (--fill) so the GPU handles the glowing scaleY transform cleanly at 60fps.",
+      "Marks each milestone node as passed the moment the tip crosses it, creating tactile storytelling depth.",
     ],
   },
 ];
@@ -63,8 +75,8 @@ export default function CodeShowcase() {
           Not a demo. This is what's actually running here.
         </h2>
         <p className="text-gray-400 mt-3 max-w-xl">
-          Two hooks pulled straight from this site's source — the tilt on the project cards
-          and the reveal-on-scroll you've been watching.
+          Three hooks pulled straight from this site's source — the 3D card tilt, scroll reveal,
+          and live timeline fill you just watched.
         </p>
       </Reveal>
       <Reveal className="code-showcase">
@@ -120,6 +132,10 @@ export default function CodeShowcase() {
           </Highlight>
         </div>
         <div className="code-notes">
+          <div className="code-notes-meta">
+            <span className="code-notes-pill">TypeScript · Live Source</span>
+            <span className="code-notes-lines">{snippet.code.trim().split("\n").length} lines</span>
+          </div>
           <span className="code-notes-label">{snippet.tagline}</span>
           <ul>
             {snippet.notes.map((note) => (
