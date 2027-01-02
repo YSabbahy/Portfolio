@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react';
 import { prefersReducedMotion } from './mediaFlags';
-import { playIntro } from '../components/Intro';
+import { playIntro } from './introState';
 
 const FRAME_INTERVAL = 25;
 const LINE_ALPHA_BUCKETS = 8;

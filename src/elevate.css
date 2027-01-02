@@ -1,0 +1,658 @@
+/* Editorial & interactive elevation layer — preserves Intro.tsx & polish.css untouched */
+
+/* 1. Ultra-light film grain for tactile surface depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-mode="light"] body::after {
+  opacity: 0.014;
+}
+
+/* 2. Seamless portrait bottom fade on both dark & light themes */
+.portrait-media img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+html[data-mode="light"] .portrait-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(var(--red-rgb), 0.045) 100%);
+  border-color: rgba(var(--red-rgb), 0.22);
+  box-shadow: 0 28px 60px -28px rgba(15, 23, 42, 0.16);
+}
+
+/* 3. Secondary button contrast across dark & light modes */
+.hero-btn-secondary,
+.contact-btn-secondary {
+  background: var(--glass-4);
+  color: var(--text);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.hero-btn-secondary:hover,
+.contact-btn-secondary:hover {
+  background: var(--glass-6);
+  border-color: rgba(var(--red-rgb), 0.45);
+}
+html[data-mode="light"] .hero-btn-secondary,
+html[data-mode="light"] .contact-btn-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(23, 23, 26, 0.18);
+  color: #17171a;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.1);
+}
+html[data-mode="light"] .hero-btn-secondary:hover,
+html[data-mode="light"] .contact-btn-secondary:hover {
+  border-color: rgba(var(--red-rgb), 0.55);
+  background: #ffffff;
+}
+
+/* 4. Infinite capability marquee */
+.marquee-band {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, transparent, var(--glass-2) 15%, var(--glass-2) 85%, transparent);
+  padding: 1.05rem 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-viewport {
+  display: flex;
+  width: max-content;
+  gap: 0;
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  animation: marqueeScroll 32s linear infinite;
+}
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.marquee-item:hover {
+  color: var(--text);
+}
+.marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--red);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-viewport {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+  .marquee-track[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* 5. About 4-column editorial impact strip */
+.impact-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 3.5rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--glass-2);
+}
+@media (min-width: 768px) {
+  .impact-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.impact-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.5rem 1.4rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s ease;
+}
+.impact-item:hover {
+  background: var(--glass-4);
+}
+@media (min-width: 768px) {
+  .impact-item {
+    border-bottom: none;
+    padding: 1.75rem 1.6rem;
+  }
+  .impact-item:last-child {
+    border-right: none;
+  }
+}
+@media (max-width: 767px) {
+  .impact-item:nth-child(2n) {
+    border-right: none;
+  }
+  .impact-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+.impact-num {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  transition: color 0.3s ease;
+}
+.impact-item:hover .impact-num {
+  color: var(--red);
+}
+.impact-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-top: 0.25rem;
+}
+.impact-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* 6. Section padding rhythm tightening */
+.section-block {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+@media (min-width: 768px) {
+  .section-block {
+    padding-top: 4.5rem !important;
+    padding-bottom: 4.5rem !important;
+  }
+}
+
+/* 7. Projects — live HUD badges, highlight strip, uncut descriptions & architecture spotlight */
+.project-media-hud {
+  position: absolute;
+  inset: 14px 14px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+.project-hud-index {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(8, 8, 10, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+.project-hud-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(8, 8, 10, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+.project-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+  animation: hudPulse 2s ease-in-out infinite;
+}
+@keyframes hudPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.project-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.project-highlight-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--red);
+  background: rgba(var(--red-rgb), 0.09);
+  border: 1px solid rgba(var(--red-rgb), 0.24);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.project-others .project-card .project-body > p,
+.project-featured-row .project-card--featured .project-body > p {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.project-card--featured {
+  box-shadow: 0 32px 80px -40px rgba(var(--red-rgb), 0.28);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.filter-count {
+  font-size: 0.64rem;
+  opacity: 0.68;
+  font-variant-numeric: tabular-nums;
+}
+.filter-chip.is-active .filter-count {
+  opacity: 0.92;
+}
+
+.arch-spotlight {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(120deg, rgba(var(--red-rgb), 0.07), var(--glass-2) 48%, var(--glass-1));
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.arch-spotlight:hover {
+  border-color: rgba(var(--red-rgb), 0.48);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 50px -28px rgba(var(--red-rgb), 0.35);
+}
+.arch-spotlight-glyph {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--red);
+  background: rgba(var(--red-rgb), 0.1);
+  border: 1px solid rgba(var(--red-rgb), 0.26);
+  flex-shrink: 0;
+}
+.arch-spotlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.arch-spotlight-eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.arch-spotlight-title {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.arch-spotlight-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.arch-spotlight-cta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--red);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.25s ease;
+}
+.arch-spotlight:hover .arch-spotlight-cta {
+  transform: translateX(4px);
+}
+@media (max-width: 640px) {
+  .arch-spotlight {
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1.15rem 1.2rem;
+  }
+  .arch-spotlight-cta {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* 8. Skills editorial header & tactile hover */
+.skill-group {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+.skill-group:hover {
+  transform: translateY(-2px);
+}
+.skill-group-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.skill-group-title {
+  margin-bottom: 0 !important;
+}
+.skill-group-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.skill-group-num {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: rgba(var(--red-rgb), 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 9. Journey sticky timeline polish */
+.journey-track {
+  margin-top: 0;
+}
+.journey-item {
+  padding-bottom: 34px;
+}
+.journey-item:last-child {
+  padding-bottom: 4px;
+}
+
+/* 10. Process grid accent line animation */
+.process-grid {
+  margin-top: 28px;
+}
+.process-step {
+  padding: 24px 22px;
+  position: relative;
+}
+.process-step-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.process-step-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.process-step-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.process-step:hover .process-step-rule::after {
+  transform: scaleX(1);
+}
+.process-step:hover .process-num {
+  color: var(--red);
+}
+
+/* 11. CodeShowcase metadata pill */
+.code-window {
+  border-color: var(--border);
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.75);
+}
+.code-notes-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.code-notes-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: rgba(var(--red-rgb), 0.1);
+  border: 1px solid rgba(var(--red-rgb), 0.24);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+.code-notes-lines {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 12. BuildLog grouped activity & shimmer skeleton */
+.buildlog-panel {
+  margin-top: 28px;
+}
+.buildlog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.buildlog-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.buildlog-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  background: var(--glass-4);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+.buildlog-commit-msg {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.buildlog-skeletons {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px;
+}
+.buildlog-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.buildlog-skeleton-row:last-child {
+  border-bottom: none;
+}
+.buildlog-skeleton-dot,
+.buildlog-skeleton-bar,
+.buildlog-skeleton-time {
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--glass-3), var(--glass-6), var(--glass-3));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.buildlog-skeleton-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+.buildlog-skeleton-bar {
+  height: 12px;
+  width: 48%;
+}
+.buildlog-skeleton-time {
+  height: 10px;
+  width: 52px;
+  margin-left: auto;
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* 13. Contact spotlight, live Cairo clock & copy email button */
+.contact-panel {
+  position: relative;
+  overflow: hidden;
+}
+.contact-panel::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(var(--red-rgb), 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  background: var(--glass-3);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-variant-numeric: tabular-nums;
+}
+.contact-clock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+.contact-copy-btn {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 9999px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.contact-copy-btn:hover {
+  color: var(--text);
+  border-color: rgba(var(--red-rgb), 0.55);
+  background: rgba(var(--red-rgb), 0.08);
+}
+
+/* 14. Desktop Cmd+K vs mobile search icon (unlayered to beat app.css) */
+.cmdk-trigger--desktop {
+  display: inline-flex;
+}
+.cmdk-trigger--mobile {
+  display: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 639px) {
+  .cmdk-trigger--desktop {
+    display: none;
+  }
+  .cmdk-trigger--mobile {
+    display: inline-flex;
+  }
+}
+
+/* 15. Clean anchor offset under floating navbar & footer divider */
+.section-block {
+  scroll-margin-top: 96px;
+}
+.footer-block {
+  border-top: 1px solid var(--border);
+}
