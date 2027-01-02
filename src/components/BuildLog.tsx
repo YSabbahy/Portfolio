@@ -33,6 +33,7 @@ export default function BuildLog() {
         if (cancelled) return;
         const pushEvents = (Array.isArray(data) ? (data as GitHubEvent[]) : [])
           .filter((e) => e.type === "PushEvent" || e.type === "CreateEvent")
+          .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
           .slice(0, 5);
         if (pushEvents.length === 0) {
           setStatus("empty");

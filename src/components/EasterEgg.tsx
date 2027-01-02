@@ -12,6 +12,7 @@ export default function EasterEgg() {
 
   useEffect(() => {
     let buffer = "";
+    let hideTimer: number | undefined;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       // Browser autofill can fire keydown events with no `key` at all.
@@ -25,16 +26,21 @@ export default function EasterEgg() {
       }
       buffer = (buffer + e.key.toLowerCase()).slice(-SECRET.length);
       if (buffer === SECRET) {
+        buffer = "";
         setActive(true);
-        if (typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          window.setTimeout(() => setActive(false), 2600);
-        } else {
-          window.setTimeout(() => setActive(false), 400);
-        }
+        if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+        const delay =
+          typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? 2600
+            : 400;
+        hideTimer = window.setTimeout(() => setActive(false), delay);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+    };
   }, []);
 
   useEffect(() => {

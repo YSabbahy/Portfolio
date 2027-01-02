@@ -25,8 +25,8 @@ const FAQ = [
       /^(عمل|عنده) (ايه )?مشاريع( ايه)?$/,
       /^(projects|his projects|show projects|show me his work|what has he built)$/,
     ],
-    ar: "عند يوسف صباحي 4 مشاريع شخصية:\n- RaceCore: متجر تجريبي بـ React و TypeScript للسوبر بايكس ومعدات السباق.\n- Kemet Protocol: أرشيف تفاعلي لـ 375 موقع من تاريخ مصر بـ React و TypeScript.\n- Essence: متجر عطور بـ React و TypeScript.\n- Royal Checkers: لعبة داما 3D ضد AI بـ React و Three.js.",
-    en: "Youssef has 4 personal projects:\n- RaceCore: a React and TypeScript storefront demo for superbikes and racing gear.\n- Kemet Protocol: an interactive archive of 375 Egyptian sites in React and TypeScript.\n- Essence: a fragrance store in React and TypeScript.\n- Royal Checkers: a 3D checkers game with an AI opponent, in React and Three.js.",
+    ar: "عند يوسف صباحي 4 مشاريع شخصية:\n- RaceCore: متجر full-stack بـ React و TypeScript و Express و PostgreSQL للسوبر بايكس ومعدات السباق.\n- Kemet Protocol: أرشيف تفاعلي لـ 375 موقع من تاريخ مصر بـ React و TypeScript.\n- Essence: متجر عطور بـ React و TypeScript و Node.js و PostgreSQL.\n- Royal Checkers: لعبة داما 3D ضد AI بـ React و Three.js.",
+    en: "Youssef has 4 personal projects:\n- RaceCore: a full-stack React, TypeScript, Express and PostgreSQL store for superbikes and racing gear.\n- Kemet Protocol: an interactive archive of 375 Egyptian sites in React and TypeScript.\n- Essence: a full-stack fragrance store in React, TypeScript, Node.js and PostgreSQL.\n- Royal Checkers: a 3D checkers game with an AI opponent, in React and Three.js.",
     actions: ["racecore", "kemet-protocol", "essence", "royal-checkers"].map(project),
   },
   {
@@ -82,8 +82,8 @@ const FAQ = [
   },
   {
     match: [/^(يقدر |بيعرف )?(يعمل )?(backend|back end|باك اند)$/, /^(does|can) he (do |build )?(backend|back-end)$/],
-    ar: "تركيزه front-end، وعنده شغل back-end كمان: API مشروع Essence بـ Node.js و Express و PostgreSQL، والـ Cloudflare Worker. مفيش دفع حقيقي في مشاريعه.",
-    en: "His focus is front-end. His back-end work is the Node.js, Express and PostgreSQL API for Essence and a Cloudflare Worker. No project takes real payments.",
+    ar: "تركيزه front-end، وعنده شغل back-end كمان: APIs لمشروعي RaceCore و Essence بـ Node.js و Express و PostgreSQL، والـ Cloudflare Worker. مفيش دفع حقيقي في مشاريعه.",
+    en: "His focus is front-end. His back-end work includes Node.js, Express and PostgreSQL APIs for both RaceCore and Essence, plus a Cloudflare Worker. No project takes real payments.",
     actions: contact,
   },
   {

@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { prefersReducedMotion, supportsFineCursor } from "./mediaFlags";
 
 /**
@@ -10,6 +10,15 @@ export function useCardTilt() {
   const rectRef = useRef<DOMRect | null>(null);
   const posRef = useRef<{ x: number; y: number } | null>(null);
   const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, []);
 
   if (!supportsFineCursor || prefersReducedMotion) {
     return { ref: elRef };

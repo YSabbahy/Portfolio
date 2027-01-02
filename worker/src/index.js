@@ -18,13 +18,14 @@ function allowedOrigins(env) {
 
 function cors(origin, env) {
   const ok = origin && allowedOrigins(env).includes(origin);
-  return {
-    "Access-Control-Allow-Origin": ok ? origin : allowedOrigins(env)[0],
+  const headers = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
+  if (ok) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
 }
 
 function json(data, status, headers) {
@@ -228,7 +229,7 @@ export default {
     const actions = result.calls.map(validAction).filter(Boolean).slice(0, 4);
     const TEXTS = {open_project:["Here is the project. Open its case study or live demo below.","ده المشروع، تقدر تفتح تفاصيله أو الديمو من الأزرار تحت."],navigate_to_section:["You can find that in this section of the portfolio.","هتلاقي ده في القسم ده من الموقع."],open_link:["You can use the link below.","تقدر تستخدم اللينك اللي تحت."],draft_contact_message:["I drafted a message to Youssef. Review it, then send it.","جهزتلك رسالة ليوسف، راجعها وبعدين ابعتها."]};
     const ar = /[\u0600-\u06FF]/.test(messages[messages.length - 1].content) ? 1 : 0;
-    const ABOUT = {"racecore":["RaceCore is a React and TypeScript storefront demo for superbikes and racing gear, with catalog, search, cart and checkout, all client-side.","RaceCore متجر تجريبي بـ React و TypeScript للسوبر بايكس ومعدات السباق، فيه كتالوج وبحث وسلة و checkout، وكله من غير backend."],"kemet-protocol":["Kemet Protocol is a sci-fi archive of Egyptian history with 375 sites across 9 regions, built with React, TypeScript, Vite and Tailwind CSS.","Kemet Protocol أرشيف بستايل sci-fi عن تاريخ مصر، فيه 375 موقع في 9 مناطق، ومعمول بـ React و TypeScript و Vite و Tailwind CSS."],"essence":["Essence is a demo fragrance store built with React and TypeScript, with a catalog, wishlist, dark mode and order form. It has its own Node.js and PostgreSQL API.","Essence متجر عطور تجريبي معمول بـ React و TypeScript، فيه كتالوج و wishlist و dark mode وفورم طلب، وليه API بـ Node.js و PostgreSQL."],"royal-checkers":["Royal Checkers is a 3D checkers game against a Minimax / Alpha-Beta AI, built with React, TypeScript and Three.js, with four levels and three themes.","Royal Checkers لعبة داما 3D ضد AI بخوارزمية Minimax و Alpha-Beta، معمولة بـ React و TypeScript و Three.js، فيها 4 مستويات و 3 ثيمات."]};
+    const ABOUT = {"racecore":["RaceCore is a full-stack motorcycle and racing gear store with 54 products and a Build Your Kit builder, powered by React, TypeScript, Express 5 and PostgreSQL (Neon).","RaceCore متجر full-stack للموتوسيكلات ومعدات السباق فيه 54 منتج وأداة Build Your Kit، ومعمول بـ React و TypeScript و Express 5 و PostgreSQL (Neon)."],"kemet-protocol":["Kemet Protocol is a sci-fi archive of Egyptian history with 375 sites across 9 regions, built with React, TypeScript, Vite and Tailwind CSS.","Kemet Protocol أرشيف بستايل sci-fi عن تاريخ مصر، فيه 375 موقع في 9 مناطق، ومعمول بـ React و TypeScript و Vite و Tailwind CSS."],"essence":["Essence is a demo fragrance store built with React and TypeScript, with a catalog, wishlist, dark mode and order form. It has its own Node.js and PostgreSQL API.","Essence متجر عطور تجريبي معمول بـ React و TypeScript، فيه كتالوج و wishlist و dark mode وفورم طلب، وليه API بـ Node.js و PostgreSQL."],"royal-checkers":["Royal Checkers is a 3D checkers game against a Minimax / Alpha-Beta AI, built with React, TypeScript and Three.js, with four levels and three themes.","Royal Checkers لعبة داما 3D ضد AI بخوارزمية Minimax و Alpha-Beta، معمولة بـ React و TypeScript و Three.js، فيها 4 مستويات و 3 ثيمات."]};
     const project = actions.find((a) => a.name === "open_project");
     const reply = result.text || (project ? ABOUT[project.input.project_id][ar] : actions.length ? TEXTS[actions[0].name][ar] : "");
     if (!reply) return json({ error: "empty_reply" }, 502, headers);

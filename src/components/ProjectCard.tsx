@@ -8,8 +8,18 @@ import { useViewTransitionNav } from "../hooks/useViewTransitionNav";
 
 // Poster first; the clip is fetched as the card gets close, and only decodes
 // while it is on screen or about to be.
-function Clip({ src, poster, label }: { src: string; poster?: string; label: string }) {
+function pickPoster(poster?: string, srcSet?: string) {
+  if (!srcSet || typeof window === "undefined" || window.innerWidth >= 768) return poster;
+  const mobileCandidate = srcSet
+    .split(",")
+    .map((entry) => entry.trim().split(/\s+/))
+    .find(([, descriptor]) => descriptor === "720w")?.[0];
+  return mobileCandidate || poster;
+}
+
+function Clip({ src, poster, posterSrcSet }: { src: string; poster?: string; posterSrcSet?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const resolvedPoster = pickPoster(poster, posterSrcSet);
   useEffect(() => {
     const v = ref.current;
     const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
@@ -38,7 +48,7 @@ function Clip({ src, poster, label }: { src: string; poster?: string; label: str
       play.disconnect();
     };
   }, [src]);
-  return <video ref={ref} aria-label={label} poster={poster} muted loop playsInline preload="none" />;
+  return <video ref={ref} aria-hidden="true" poster={resolvedPoster} muted loop playsInline preload="none" />;
 }
 
 export default function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
@@ -70,7 +80,7 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         const media = (
           <div className="project-media" style={{ viewTransitionName: `pc-media-${project.id}` }}>
             {project.video ? (
-              <Clip src={project.video} poster={project.image} label={project.imageAlt} />
+              <Clip src={project.video} poster={project.image} posterSrcSet={project.imageSrcSet} />
             ) : project.image ? (
               <img
                 alt={project.imageAlt}
@@ -96,9 +106,11 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         );
         return project.liveUrl ? (
           <a
+            aria-hidden="true"
             className="project-media-link"
             href={project.liveUrl}
             rel="noopener noreferrer"
+            tabIndex={-1}
             target="_blank"
           >
             {media}
@@ -121,10 +133,11 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
             {project.name}
           </h3>
           {project.liveUrl && <a
-            aria-label={`Open ${project.name} live demo`}
+            aria-hidden="true"
             className="project-arrow"
             href={project.liveUrl}
             rel="noopener noreferrer"
+            tabIndex={-1}
             target="_blank"
             onClick={playClick}
           >
