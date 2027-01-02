@@ -71,7 +71,7 @@
   background: var(--bg);
 }
 .intro.is-ready {
-  background: transparent;
+  animation: introOut 0.7s ease 2.2s forwards;
 }
 .intro canvas {
   display: block;
@@ -91,13 +91,29 @@
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
+.intro.is-ready .intro-skip {
+  animation: introSkipOut 0.2s ease 2.2s forwards;
+}
 .intro-skip:hover,
 .intro-skip:focus-visible {
   color: var(--text);
   border-color: var(--border);
 }
-html.is-intro-playing .portrait-media img {
-  opacity: 0;
+@keyframes introOut {
+  to {
+    background-color: transparent;
+    pointer-events: none;
+  }
+}
+@keyframes introSkipOut {
+  to {
+    opacity: 0;
+  }
+}
+/* The hero photo waits as a faint target; the flying copy lands on it and it lights up */
+:root:has(.intro) .portrait-media img {
+  opacity: 0.3;
+  transition: none;
 }
 /* plain white name, full-strength navbar beam */
 .name-gradient {

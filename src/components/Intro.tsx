@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  INTRO_FADE_DUR,
-  INTRO_FADE_START,
   INTRO_FLY_DUR,
   INTRO_FLY_START,
   INTRO_LOAD_TIMEOUT_MS,
   INTRO_MS,
+  INTRO_NAME_FADE_DUR,
+  INTRO_NAME_FADE_START,
   INTRO_SCAN_DUR,
   INTRO_SCAN_START,
   playIntro,
 } from "../hooks/introState";
 
+// A reload on Home starts from the top again, with the intro.
 const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
 if (playIntro && nav?.type === "reload") {
   window.history.scrollRestoration = "manual";
@@ -23,13 +24,11 @@ const CODE = "const[on,setOn]=useState(true);useEffect(()=>{Essence();RaceCore()
 
 export default function Intro() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
   const [runId, setRunId] = useState(playIntro ? 1 : 0);
   const [ready, setReady] = useState(false);
   const on = runId > 0;
 
   const dismiss = useCallback(() => {
-    document.documentElement.classList.remove("is-intro-playing");
     setReady(false);
     setRunId(0);
   }, []);
@@ -37,7 +36,6 @@ export default function Intro() {
   useEffect(() => {
     const onReplay = () => {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      document.documentElement.classList.add("is-intro-playing");
       setReady(false);
       setRunId((n) => n + 1);
     };
@@ -46,16 +44,7 @@ export default function Intro() {
   }, []);
 
   useEffect(() => {
-    if (!on) {
-      document.documentElement.classList.remove("is-intro-playing");
-      return;
-    }
-    document.documentElement.classList.add("is-intro-playing");
-    try {
-      sessionStorage.setItem("portfolioIntroSeen", "1");
-    } catch {
-      /* storage blocked — ignore */
-    }
+    if (!on) return;
     const cv = ref.current;
     const g = cv?.getContext("2d");
     if (!cv || !g) {
@@ -66,9 +55,8 @@ export default function Intro() {
     const small = w < 700;
     const dpr = Math.min(window.devicePixelRatio, small ? 1.5 : 2);
     cv.width = w * dpr; cv.height = h * dpr; g.scale(dpr, dpr);
-    // Follows whichever theme & light/dark mode is active.
+    // Follows whichever of the three themes is active.
     const css = getComputedStyle(document.documentElement);
-    const bg = css.getPropertyValue("--bg").trim() || "#030303";
     const rgb = css.getPropertyValue("--red-rgb").trim() || "239,68,68";
     const ink = css.getPropertyValue("--text").trim() || "#fff";
 
@@ -77,7 +65,6 @@ export default function Intro() {
     let raf = 0;
     let end = 0;
     let cancelled = false;
-    let revealedHero = false;
 
     // Never trap the visitor on the overlay if the image fails or stalls.
     const loadGuard = window.setTimeout(dismiss, INTRO_LOAD_TIMEOUT_MS);
@@ -138,33 +125,19 @@ export default function Intro() {
       const caption = Math.min(big.y + big.h + 46, h - 80);
       const font = css.getPropertyValue("--font-display") || "system-ui, sans-serif";
 
-      // Start the clock only after the image and glyph atlas are ready so slow
-      // devices never skip straight into the fade-out mid-flight.
+      // Start both the canvas timeline and CSS introOut fade once ready.
       setReady(true);
       const start = performance.now();
-      end = window.setTimeout(dismiss, INTRO_MS + 120);
+      end = window.setTimeout(dismiss, INTRO_MS);
 
       const draw = (now: number) => {
         if (cancelled) return;
         const s = (now - start) / 1000;
-
-        // Only target the hero photo when it is actually visible inside the viewport.
+        // The real photo in the hero is always visible beneath the fade — glide straight onto it.
         const hero = document.querySelector(".portrait-media img")?.getBoundingClientRect();
         const heroVisible = hero && hero.width > 0 && hero.height > 0 && hero.bottom > 0 && hero.top < h;
         const to = heroVisible ? { x: hero.left, y: hero.top, w: hero.width, h: hero.height } : big;
-
-        const scan = clamp((s - INTRO_SCAN_START) / INTRO_SCAN_DUR);
         const fly = ease((s - INTRO_FLY_START) / INTRO_FLY_DUR);
-        const bgFade = ease((s - INTRO_FLY_START) / (INTRO_FLY_DUR * 0.9));
-        const fade = ease((s - INTRO_FADE_START) / INTRO_FADE_DUR);
-
-        // Reveal the real hero portrait right as the flying copy lands on it,
-        // then cross-fade the canvas copy out directly over it — zero double-vision.
-        if (!revealedHero && (fly >= 1 || !heroVisible && s >= INTRO_FADE_START)) {
-          revealedHero = true;
-          document.documentElement.classList.remove("is-intro-playing");
-        }
-
         const box = {
           x: big.x + (to.x - big.x) * fly,
           y: big.y + (to.y - big.y) * fly,
@@ -172,44 +145,29 @@ export default function Intro() {
           h: big.h + (to.h - big.h) * fly,
         };
         const cell = box.w / cols;
+        // A scan line turns the code into the real photo.
+        const scan = clamp((s - INTRO_SCAN_START) / INTRO_SCAN_DUR);
 
         g.clearRect(0, 0, w, h);
-
-        // Draw backdrop in canvas so it fades independently of the portrait.
-        if (bgFade < 1) {
-          g.globalAlpha = 1 - bgFade;
-          g.fillStyle = bg;
-          g.fillRect(0, 0, w, h);
-          g.globalAlpha = 1;
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          if (d.v < scan) continue;
+          const k = ease((s - d.delay * 0.6) / 0.9);
+          const x = d.fx + (box.x + d.u * box.w - d.fx) * k;
+          const y = d.fy + (box.y + d.v * box.h - d.fy) * k;
+          const n = k > 0.92 ? chars.length + i : themed[i % CODE.length];
+          g.drawImage(atlas, (n % per) * gs, Math.floor(n / per) * gs, gs, gs, x, y, cell * 1.35, cell * 1.35);
         }
-
-        if (skipRef.current) {
-          skipRef.current.style.opacity = String(1 - bgFade);
-        }
-
-        const portraitAlpha = heroVisible ? 1 - fade : 1 - ease((s - INTRO_FLY_START) / (INTRO_FLY_DUR + INTRO_FADE_DUR));
-        if (portraitAlpha > 0) {
-          g.globalAlpha = portraitAlpha;
-          for (let i = 0; i < dots.length; i++) {
-            const d = dots[i];
-            if (d.v < scan) continue;
-            const k = ease((s - d.delay * 0.42) / 0.62);
-            const x = d.fx + (box.x + d.u * box.w - d.fx) * k;
-            const y = d.fy + (box.y + d.v * box.h - d.fy) * k;
-            const n = k > 0.92 ? chars.length + i : themed[i % CODE.length];
-            g.drawImage(atlas, (n % per) * gs, Math.floor(n / per) * gs, gs, gs, x, y, cell * 1.35, cell * 1.35);
+        if (scan > 0) {
+          g.drawImage(img, 0, 0, img.width, img.height * scan, box.x, box.y, box.w, box.h * scan);
+          if (scan < 1) {
+            g.fillStyle = `rgb(${rgb})`;
+            g.fillRect(box.x, box.y + scan * box.h, box.w, 2);
           }
-          if (scan > 0) {
-            g.drawImage(img, 0, 0, img.width, img.height * scan, box.x, box.y, box.w, box.h * scan);
-            if (scan < 1) {
-              g.fillStyle = `rgb(${rgb})`;
-              g.fillRect(box.x, box.y + scan * box.h, box.w, 2);
-            }
-          }
-          g.globalAlpha = 1;
         }
-
-        const name = ease((s - 0.55) / 0.3) * (1 - ease((s - INTRO_FLY_START) / 0.3));
+        const name =
+          ease((s - 0.9) / 0.4) *
+          (1 - ease((s - INTRO_NAME_FADE_START) / INTRO_NAME_FADE_DUR));
         if (name > 0) {
           g.globalAlpha = name;
           g.fillStyle = ink;
@@ -220,12 +178,7 @@ export default function Intro() {
           g.fillText("I don't just write code. I make it feel alive.", w / 2, caption + 36);
           g.globalAlpha = 1;
         }
-
-        if (s * 1000 < INTRO_MS) {
-          raf = requestAnimationFrame(draw);
-        } else {
-          dismiss();
-        }
+        if (s * 1000 < INTRO_MS) raf = requestAnimationFrame(draw);
       };
       raf = requestAnimationFrame(draw);
     };
@@ -237,15 +190,14 @@ export default function Intro() {
       cancelAnimationFrame(raf);
       clearTimeout(loadGuard);
       clearTimeout(end);
-      document.documentElement.classList.remove("is-intro-playing");
     };
   }, [dismiss, on, runId]);
 
   if (!on) return null;
   return (
-    <div className={`intro${ready ? " is-ready" : ""}`} onClick={dismiss}>
+    <div key={runId} className={`intro${ready ? " is-ready" : ""}`} onClick={dismiss}>
       <canvas ref={ref} />
-      <button type="button" className="intro-skip" ref={skipRef}>
+      <button type="button" className="intro-skip">
         Skip
       </button>
     </div>
